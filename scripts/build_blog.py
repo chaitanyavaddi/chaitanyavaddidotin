@@ -241,7 +241,7 @@ def render_post_page(post):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261220c">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261220d">
 {GA4_SNIPPET}
   <script type="application/ld+json">
 {json_ld}
@@ -265,19 +265,19 @@ def render_post_page(post):
       </article>
       <div class="cta-box" style="margin-top:56px;">
         <div>
-          <h2>Need a senior AI and full-stack engineer to ship this in production?</h2>
-          <p>Most US and European teams lose months bouncing between junior freelancers and $15k/month agencies that hand off fragile prototypes. Book a free 20-minute architecture call to leave with a concrete 30-day build plan, because scoping the right stack upfront saves weeks of rework. Replies within 24 hours.</p>
+          <h2>Want to put AI to work in your business without wasting months?</h2>
+          <p>Business owners and operations leads often lose months of team hours to manual work, or pay $15k/month agencies for tools nobody ends up using. Book a free 20-minute build plan call and leave with a clear 30-day roadmap for putting practical AI to work in your business, because choosing the right first workflow to automate saves weeks of rework. Replies within 24 hours.</p>
         </div>
         <div class="cta-actions">
-          <a class="btn btn-primary btn-lg" href="https://cal.com/chaitanyavaddi/project-enquiry" target="_blank" rel="noopener">Book your free 20-minute architecture call</a>
-          <a class="btn btn-secondary btn-lg" href="mailto:hellochaitanyavaddi@gmail.com">Email your spec</a>
+          <a class="btn btn-primary btn-lg" href="https://cal.com/chaitanyavaddi/project-enquiry" target="_blank" rel="noopener">Book your free 20-minute build plan call</a>
+          <a class="btn btn-secondary btn-lg" href="mailto:hellochaitanyavaddi@gmail.com">Email your project brief</a>
         </div>
       </div>
     </div>
   </section>
 </main>
 {FOOTER_HTML}
-<script src="/assets/js/main.js?v=20261220c" defer></script>
+<script src="/assets/js/main.js?v=20261220d" defer></script>
 </body>
 </html>"""
 
@@ -321,7 +321,7 @@ def render_blog_index(posts):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261220c">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261220d">
 {GA4_SNIPPET}
 </head>
 <body class="page-glow">
@@ -341,7 +341,7 @@ def render_blog_index(posts):
   </section>
 </main>
 {FOOTER_HTML}
-<script src="/assets/js/main.js?v=20261220c" defer></script>
+<script src="/assets/js/main.js?v=20261220d" defer></script>
 </body>
 </html>"""
 
