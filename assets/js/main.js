@@ -1,4 +1,43 @@
 (() => {
+  // Hero stack logo rotator: a clipped vertical reel that slides through the core stack
+  const rotator = document.querySelector("[data-stack-rotator]");
+  const track = rotator && rotator.querySelector("[data-stack-track]");
+  if (rotator && track) {
+    const logos = Array.from(track.querySelectorAll("[data-stack-logo]"));
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (logos.length > 1) {
+      const firstClone = logos[0].cloneNode(true);
+      firstClone.setAttribute("aria-hidden", "true");
+      track.appendChild(firstClone);
+      let index = 0;
+      // Step by the exact visible height so neighbouring logos never peek in
+      const step = () => rotator.clientHeight;
+      const allLogos = Array.from(track.querySelectorAll("[data-stack-logo]"));
+      const sizeLogos = () => allLogos.forEach((el) => { el.style.height = step() + "px"; });
+      sizeLogos();
+      window.addEventListener("resize", () => {
+        sizeLogos();
+        track.classList.add("no-anim");
+        track.style.transform = "translateY(-" + index * step() + "px)";
+        void track.offsetHeight;
+        track.classList.remove("no-anim");
+      });
+      if (!reduceMotion) window.setInterval(() => {
+        index += 1;
+        track.style.transform = "translateY(-" + index * step() + "px)";
+        if (index === logos.length) {
+          window.setTimeout(() => {
+            track.classList.add("no-anim");
+            track.style.transform = "translateY(0px)";
+            index = 0;
+            void track.offsetHeight;
+            track.classList.remove("no-anim");
+          }, reduceMotion ? 0 : 680);
+        }
+      }, 2300);
+    }
+  }
+
   // Solid header background once the page is scrolled
   const header = document.querySelector(".site-header");
   if (header) {

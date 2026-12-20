@@ -1746,3 +1746,131 @@ body {
 @media (max-width: 760px) {
   .hero h1 { font-size: min(9.2vw, 52px); }
 }
+
+/* ===== UI fixes: accent CTA, mobile header, hero stack logos ===== */
+.btn-primary,
+.btn-primary:visited {
+  background: #b74e34;
+  color: #ffffff;
+  border-color: #a6452d;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 6px 16px -8px rgba(147, 54, 31, 0.55);
+}
+.btn-primary:hover {
+  background: #9e3f27;
+  border-color: #8c3722;
+  box-shadow: 0 8px 20px -8px rgba(147, 54, 31, 0.6);
+}
+.btn-primary:focus-visible {
+  outline: 3px solid rgba(183, 78, 52, 0.35);
+  outline-offset: 2px;
+}
+
+/* Hero headline lines + inline animated stack logo badge */
+.hero h1 .hero-line {
+  display: block;
+}
+
+.stack-rotator {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  width: 4.3em;
+  height: 0.92em;
+  margin: 0.1em 0 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(20, 20, 20, 0.08);
+  box-shadow: 0 10px 24px -14px rgba(73, 27, 14, 0.35), 0 1px 2px rgba(20, 20, 20, 0.05);
+  letter-spacing: -0.02em;
+  overflow: hidden;
+}
+.stack-track {
+  display: flex;
+  flex-direction: column;
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.stack-track.no-anim {
+  transition: none;
+}
+.stack-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.18em;
+  height: 0.92em;
+  padding: 0 0.28em 0 0.13em;
+  white-space: nowrap;
+  flex: none;
+}
+.stack-logo img {
+  width: 0.66em;
+  height: 0.66em;
+  border-radius: 0.16em;
+  object-fit: contain;
+  flex: none;
+}
+.stack-name {
+  font-size: 0.38em;
+  font-weight: 500;
+  color: #272624;
+  letter-spacing: -0.01em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack-track {
+    transition: none;
+  }
+}
+
+/* Mobile header: clean flex row, no overlap */
+@media (max-width: 768px) {
+  .nav-links,
+  .header-email {
+    display: none;
+  }
+  .mobile-menu-btn {
+    display: inline-flex;
+    flex: none;
+  }
+  .site-header .container.header-inner {
+    gap: 10px;
+    padding: 0 16px;
+  }
+  .header-inner .brand {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 8px;
+    font-size: 15px;
+  }
+  .header-inner .brand span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .header-actions {
+    flex: none;
+    gap: 8px;
+    margin-left: auto;
+  }
+  .header-actions .btn-primary {
+    height: 38px;
+    padding: 0 14px;
+    font-size: 13.5px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 360px) {
+  .header-inner .brand span {
+    font-size: 14px;
+  }
+  .header-actions .btn-primary {
+    padding: 0 11px;
+    font-size: 13px;
+  }
+}
+
+.mobile-drawer a.btn-primary {
+  color: #ffffff;
+  padding: 0 16px;
+  border-bottom: none;
+}
