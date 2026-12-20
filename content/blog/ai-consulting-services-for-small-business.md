@@ -95,6 +95,8 @@ They redesign real workflows around AI instead of bolting generic chatbots onto 
 
 ---
 
+{{walkthrough: /assets/blog/ai-consulting-services-for-small-business/walkthrough.html | Interactive 6-Slide Walkthrough: Small Business AI Consulting}}
+
 ## Chapter 2: What AI Consulting Services Actually Include (No Jargon Breakdown)
 
 If you ask ten firms what "AI consulting" means, you will get ten vague answers.

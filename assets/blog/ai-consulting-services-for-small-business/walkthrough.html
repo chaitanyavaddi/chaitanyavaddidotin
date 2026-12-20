@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Small Business AI Consulting: 6-Slide Visual Walkthrough</title>
+<style>
+  :root {
+    --bg: #fbfaf6;
+    --ink: #1e1e1e;
+    --muted: #52525b;
+    --line: #27272a;
+    --blue-bg: #dbeafe;
+    --blue-bd: #2563eb;
+    --green-bg: #dcfce7;
+    --green-bd: #16a34a;
+    --amber-bg: #fef3c7;
+    --amber-bd: #d97706;
+    --red-bg: #fee2e2;
+    --red-bd: #dc2626;
+    --purple-bg: #f3e8ff;
+    --purple-bd: #7c3aed;
+    --hand: "Patrick Hand", "Caveat", "Architects Daughter", "Comic Sans MS", cursive, sans-serif;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .deck {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg);
+    background-image: radial-gradient(#d6d3cb 1.1px, transparent 1.1px);
+    background-size: 20px 20px;
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  /* Top bar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 18px;
+    background: rgba(251, 250, 246, 0.94);
+    border-bottom: 1.5px dashed #c4c0b4;
+    flex-shrink: 0;
+    gap: 10px;
+  }
+
+  .brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--hand);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0.2px;
+  }
+
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--blue-bd);
+    border: 1.5px solid var(--ink);
+    flex-shrink: 0;
+  }
+
+  .slide-counter {
+    font-family: var(--hand);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--muted);
+    background: #fff;
+    border: 1.5px solid var(--ink);
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    padding: 2px 12px;
+    white-space: nowrap;
+  }
+
+  /* Stage */
+  .stage {
+    flex: 1;
+    position: relative;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 18px 26px 14px;
+    display: flex;
+    align-items: stretch;
+  }
+
+  .slide {
+    display: none;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    animation: fadeSlide 0.22s ease-out;
+  }
+
+  .slide.active {
+    display: flex;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Slide Typography */
+  .kicker {
+    display: inline-block;
+    align-self: flex-start;
+    font-family: var(--hand);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    padding: 3px 11px;
+    border: 1.5px solid var(--ink);
+    border-radius: 20px 6px 18px 8px / 8px 18px 6px 20px;
+    background: var(--amber-bg);
+    color: #92400e;
+  }
+
+  .slide-title {
+    font-family: var(--hand);
+    font-size: 31px;
+    line-height: 1.12;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0.1px;
+  }
+
+  .slide-title .hl {
+    background: linear-gradient(180deg, transparent 58%, #fef08a 58%, #fef08a 92%, transparent 92%);
+    padding: 0 3px;
+  }
+
+  .slide-sub {
+    font-size: 14.5px;
+    line-height: 1.45;
+    color: var(--muted);
+    max-width: 720px;
+  }
+
+  /* Sketchy Excalidraw Box */
+  .sketch-box {
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 16px 6px 14px 8px / 8px 14px 6px 16px;
+    box-shadow: 3px 3px 0 rgba(30, 30, 30, 0.9);
+    padding: 14px 16px;
+    position: relative;
+  }
+
+  .sketch-box.blue { background: var(--blue-bg); border-color: var(--blue-bd); box-shadow: 3px 3px 0 rgba(37, 99, 235, 0.32); }
+  .sketch-box.green { background: var(--green-bg); border-color: var(--green-bd); box-shadow: 3px 3px 0 rgba(22, 163, 74, 0.32); }
+  .sketch-box.amber { background: var(--amber-bg); border-color: var(--amber-bd); box-shadow: 3px 3px 0 rgba(217, 119, 6, 0.32); }
+  .sketch-box.red { background: var(--red-bg); border-color: var(--red-bd); box-shadow: 3px 3px 0 rgba(220, 38, 38, 0.28); }
+  .sketch-box.purple { background: var(--purple-bg); border-color: var(--purple-bd); box-shadow: 3px 3px 0 rgba(124, 58, 237, 0.28); }
+
+  /* Grid helpers */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+  .big-num {
+    font-family: var(--hand);
+    font-size: 42px;
+    line-height: 1;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .card-label {
+    font-family: var(--hand);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 5px;
+  }
+
+  .card-text {
+    font-size: 13.5px;
+    line-height: 1.42;
+    color: #27272a;
+  }
+
+  .note-strip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border: 1.8px dashed var(--ink);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  .note-strip strong { font-weight: 700; }
+
+  /* Slide 2 compare list */
+  .tag-badge {
+    display: inline-block;
+    font-family: var(--hand);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 12px;
+    border: 1.5px solid currentColor;
+    margin-bottom: 6px;
+  }
+
+  .price-line {
+    font-family: var(--hand);
+    font-size: 25px;
+    font-weight: 700;
+    margin: 2px 0 8px;
+  }
+
+  .mini-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  .mini-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  /* Slide 3 Workflow Diagram */
+  .workflow-row {
+    display: grid;
+    grid-template-columns: 1fr 26px 1fr 26px 1fr 26px 1fr;
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  .wf-node {
+    padding: 13px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-height: 162px;
+  }
+
+  .wf-step {
+    font-family: var(--hand);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  .wf-title {
+    font-family: var(--hand);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .wf-desc {
+    font-size: 12.8px;
+    line-height: 1.38;
+    color: #27272a;
+  }
+
+  .wf-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: auto;
+    padding-top: 6px;
+  }
+
+  .chip {
+    font-size: 11px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.82);
+    border: 1.2px solid rgba(30, 30, 30, 0.55);
+    border-radius: 6px;
+    padding: 2px 6px;
+  }
+
+  .wf-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .wf-arrow svg {
+    width: 24px;
+    height: 24px;
+    display: block;
+  }
+
+  /* Slide 4 ROI Equation */
+  .roi-eq {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr auto 1.25fr;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .roi-op {
+    font-family: var(--hand);
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--ink);
+  }
+
+  .roi-box {
+    text-align: center;
+    padding: 14px 10px;
+  }
+
+  .roi-val {
+    font-family: var(--hand);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .roi-lbl {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
+  /* Slide 5 Timeline */
+  .week-card {
+    padding: 13px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .week-num {
+    font-family: var(--hand);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  /* Slide 6 CTA */
+  .cta-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    background: #18181b;
+    color: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 14px 8px 16px 6px / 6px 16px 8px 14px;
+    padding: 14px 18px;
+    box-shadow: 3px 3px 0 rgba(37, 99, 235, 0.45);
+  }
+
+  .cta-text h3 {
+    font-family: var(--hand);
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  .cta-text p {
+    font-size: 13px;
+    color: #d4d4d8;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #facc15;
+    color: #18181b;
+    font-family: var(--hand);
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 9px 18px;
+    border-radius: 10px 4px 12px 6px;
+    border: 2px solid #fff;
+    white-space: nowrap;
+    transition: transform 0.12s ease;
+  }
+
+  .cta-btn:hover { transform: translateY(-1px); }
+
+  /* Bottom Controls */
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 18px;
+    background: rgba(251, 250, 246, 0.96);
+    border-top: 1.5px dashed #c4c0b4;
+    flex-shrink: 0;
+    gap: 10px;
+  }
+
+  .nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--hand);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 12px 4px 10px 6px;
+    padding: 6px 14px;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 var(--ink);
+    transition: transform 0.1s ease, background 0.12s ease;
+  }
+
+  .nav-btn:hover:not(:disabled) { background: var(--amber-bg); transform: translateY(-1px); }
+  .nav-btn:active:not(:disabled) { transform: translateY(1px); box-shadow: 1px 1px 0 var(--ink); }
+  .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+
+  .dots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    background: #fff;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.12s ease, background 0.12s ease;
+  }
+
+  .dot.active {
+    background: var(--blue-bd);
+    transform: scale(1.22);
+  }
+
+  /* Responsive Mobile */
+  @media (max-width: 680px) {
+    .topbar { padding: 8px 12px; }
+    .brand-pill { font-size: 14px; }
+    .slide-counter { font-size: 13px; padding: 2px 9px; }
+    .stage { padding: 10px 13px 10px; align-items: flex-start; }
+    .slide { gap: 8px; justify-content: flex-start; }
+    .slide-title { font-size: 22px; }
+    .slide-sub { font-size: 12.8px; line-height: 1.35; }
+    .sketch-box { padding: 10px 12px; }
+    .card-label { font-size: 16px; margin-bottom: 3px; }
+    .card-text { font-size: 12.5px; line-height: 1.34; }
+    .note-strip { padding: 8px 10px; font-size: 12.2px; line-height: 1.32; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; gap: 10px; }
+    .big-num { font-size: 28px; margin-bottom: 2px; }
+    .workflow-row { grid-template-columns: 1fr; gap: 6px; }
+    .wf-node { min-height: auto; padding: 11px 12px; }
+    .wf-arrow svg { transform: rotate(90deg); width: 20px; height: 20px; }
+    .roi-eq { grid-template-columns: 1fr; gap: 6px; }
+    .roi-op { font-size: 20px; line-height: 1; }
+    .cta-bar { flex-direction: column; align-items: flex-start; padding: 12px 14px; }
+    .cta-btn { width: 100%; justify-content: center; }
+    .controls { padding: 8px 12px; }
+    .nav-btn { font-size: 14px; padding: 5px 11px; }
+    .dots { gap: 6px; }
+    .dot { width: 10px; height: 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="deck" role="region" aria-label="Interactive Small Business AI Consulting Walkthrough">
+  <header class="topbar">
+    <div class="brand-pill">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>Visual Walkthrough: Small Business AI Guide</span>
+    </div>
+    <div class="slide-counter" id="slideCounter" aria-live="polite">Slide 1 of 6</div>
+  </header>
+
+  <main class="stage" id="stage">
+    <!-- SLIDE 1 -->
+    <section class="slide active" data-slide="1" aria-label="Slide 1: The 2026 Small Business AI Reality">
+      <span class="kicker">Slide 1 / The Reality</span>
+      <h1 class="slide-title">The 2026 Small Business <span class="hl">AI Reality</span></h1>
+      <p class="slide-sub">Most growing companies already pay for AI tools, yet over half stall before seeing real hours saved or revenue gained.</p>
+
+      <div class="grid-2">
+        <div class="sketch-box blue">
+          <div class="big-num" style="color:#1d4ed8;">66%</div>
+          <div class="card-label">US SMBs Already Use AI Tools</div>
+          <p class="card-text">Two in three small businesses now test ChatGPT, Copilot, or add-on AI features (U.S. Chamber of Commerce, 2026).</p>
+        </div>
+
+        <div class="sketch-box red">
+          <div class="big-num" style="color:#b91c1c;">50%+</div>
+          <div class="card-label">Stall in Pilot Mode</div>
+          <p class="card-text">Copy-pasting prompts into chat windows does not move the needle when AI is disconnected from your CRM, inbox, and billing.</p>
+        </div>
+      </div>
+
+      <div class="note-strip">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true" style="flex-shrink:0;">
+          <path d="M4 15C9 14 16 14 23 13" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M18 8L24 13L18 19" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div><strong>The real gap is implementation:</strong> Companies winning with AI connect one repetitive daily workflow end to end, measure hours saved, and expand from proof.</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide" data-slide="2" aria-label="Slide 2: The 3 Paths Compared">
+      <span class="kicker">Slide 2 / Your Options</span>
+      <h2 class="slide-title">The 3 Paths to <span class="hl">AI Implementation</span></h2>
+      <p class="slide-sub">Before you spend a dollar, compare real 2026 costs, speed to launch, and who actually writes the code.</p>
+
+      <div class="grid-3">
+        <div class="sketch-box red">
+          <span class="tag-badge" style="color:#b91c1c;">Path A: Slowest</span>
+          <div class="card-label">Full-Time US AI Hire</div>
+          <div class="price-line" style="color:#b91c1c;">$156k+ / yr</div>
+          <ul class="mini-list">
+            <li><span>&#10005;</span><span>3 to 5 months just to recruit</span></li>
+            <li><span>&#10005;</span><span>Taxes, benefits, and management overhead</span></li>
+            <li><span>&#10005;</span><span>Overkill if you need 2 to 3 workflows built</span></li>
+          </ul>
+        </div>
+
+        <div class="sketch-box amber">
+          <span class="tag-badge" style="color:#b45309;">Path B: Heavy Markup</span>
+          <div class="card-label">Traditional AI Agency</div>
+          <div class="price-line" style="color:#b45309;">$15k to $30k / mo</div>
+          <ul class="mini-list">
+            <li><span>&#10005;</span><span>6 weeks of paid "discovery" slide decks</span></li>
+            <li><span>&#10005;</span><span>Account managers between you and builders</span></li>
+            <li><span>&#10005;</span><span>Long retainers before anything goes live</span></li>
+          </ul>
+        </div>
+
+        <div class="sketch-box green">
+          <span class="tag-badge" style="color:#15803d;">Path C: Best Fit</span>
+          <div class="card-label">Focused Senior AI Partner</div>
+          <div class="price-line" style="color:#15803d;">From $2,000</div>
+          <ul class="mini-list">
+            <li><span>&#10003;</span><span>First live workflow in 2 to 4 weeks</span></li>
+            <li><span>&#10003;</span><span>Work directly with the senior builder</span></li>
+            <li><span>&#10003;</span><span>Fixed scope, full code ownership, clear ROI</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide" data-slide="3" aria-label="Slide 3: How a Real Business AI Workflow Works">
+      <span class="kicker">Slide 3 / Under the Hood</span>
+      <h2 class="slide-title">How a Real Business <span class="hl">AI Workflow</span> Works</h2>
+      <p class="slide-sub">No black box. Every reliable workflow follows four plain-English steps with a human safety check built in.</p>
+
+      <div class="workflow-row">
+        <div class="sketch-box blue wf-node">
+          <span class="wf-step" style="color:#1d4ed8;">Step 1</span>
+          <div class="wf-title">Trigger</div>
+          <p class="wf-desc">Real business event arrives automatically. Zero copy-pasting by your staff.</p>
+          <div class="wf-chips">
+            <span class="chip">New Lead</span>
+            <span class="chip">PDF Invoice</span>
+            <span class="chip">Email</span>
+          </div>
+        </div>
+
+        <div class="wf-arrow" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <path d="M3 15C9 13.5 16 14.5 23 14" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M18 9L24 14L18 19.5" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div class="sketch-box purple wf-node">
+          <span class="wf-step" style="color:#6d28d9;">Step 2</span>
+          <div class="wf-title">AI Processing</div>
+          <p class="wf-desc">Reads your SOPs, pricing sheet, and past history to extract data or draft a reply.</p>
+          <div class="wf-chips">
+            <span class="chip">Your Rules</span>
+            <span class="chip">Your Pricing</span>
+          </div>
+        </div>
+
+        <div class="wf-arrow" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <path d="M3 14C10 15 16 13.5 23 14" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M18 8.5L24 14L18 19" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div class="sketch-box amber wf-node">
+          <span class="wf-step" style="color:#b45309;">Step 3</span>
+          <div class="wf-title">Human Safety Check</div>
+          <p class="wf-desc">High-stakes actions pause for a 1-click approval before anything reaches a customer.</p>
+          <div class="wf-chips">
+            <span class="chip">1-Click Approve</span>
+            <span class="chip">Audit Log</span>
+          </div>
+        </div>
+
+        <div class="wf-arrow" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <path d="M3 14.5C9.5 13 17 15 23 14" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M18 9L24 14L18 19.5" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div class="sketch-box green wf-node">
+          <span class="wf-step" style="color:#15803d;">Step 4</span>
+          <div class="wf-title">Live Action</div>
+          <p class="wf-desc">Updates your real tools automatically and logs the hours saved every week.</p>
+          <div class="wf-chips">
+            <span class="chip">CRM</span>
+            <span class="chip">Email</span>
+            <span class="chip">Slack</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide" data-slide="4" aria-label="Slide 4: The 30-Second ROI Test">
+      <span class="kicker">Slide 4 / Back-of-the-Napkin Math</span>
+      <h2 class="slide-title">The 30-Second <span class="hl">ROI Test</span></h2>
+      <p class="slide-sub">Never approve an AI project on hype. Run this quick formula on one repetitive workflow first.</p>
+
+      <div class="roi-eq">
+        <div class="sketch-box blue roi-box">
+          <div class="roi-val" style="color:#1d4ed8;">10 hrs</div>
+          <div class="roi-lbl">Hours Saved / Week</div>
+        </div>
+        <div class="roi-op">&times;</div>
+        <div class="sketch-box purple roi-box">
+          <div class="roi-val" style="color:#6d28d9;">$35 / hr</div>
+          <div class="roi-lbl">Loaded Staff Cost</div>
+        </div>
+        <div class="roi-op">&times;</div>
+        <div class="sketch-box amber roi-box">
+          <div class="roi-val" style="color:#b45309;">52 wks</div>
+          <div class="roi-lbl">Weeks per Year</div>
+        </div>
+        <div class="roi-op">=</div>
+        <div class="sketch-box green roi-box">
+          <div class="roi-val" style="color:#15803d;">$18,200 / yr</div>
+          <div class="roi-lbl">Annual Value Unlocked</div>
+        </div>
+      </div>
+
+      <div class="note-strip">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true" style="flex-shrink:0;">
+          <circle cx="14" cy="14" r="10" stroke="#16a34a" stroke-width="2.4"/>
+          <path d="M9.5 14.5L12.8 17.5L18.8 10.5" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div><strong>Payback check:</strong> Against a <strong>$2,000 Starter Sprint</strong>, saving 10 hours a week pays for itself in under 6 weeks and returns 9x in Year 1.</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide" data-slide="5" aria-label="Slide 5: Your 30-Day AI Rollout">
+      <span class="kicker">Slide 5 / Execution Plan</span>
+      <h2 class="slide-title">Your <span class="hl">30-Day AI Rollout</span></h2>
+      <p class="slide-sub">No six-month strategy phases. Here is how a focused build goes from first call to measurable results.</p>
+
+      <div class="grid-4">
+        <div class="sketch-box blue week-card">
+          <span class="week-num" style="color:#1d4ed8;">Week 1</span>
+          <div class="card-label">Scope &amp; ROI Math</div>
+          <p class="card-text">Pick the single highest-payback bottleneck, map your current tools, and lock a fixed price and deliverable.</p>
+        </div>
+
+        <div class="sketch-box purple week-card">
+          <span class="week-num" style="color:#6d28d9;">Week 2</span>
+          <div class="card-label">Build &amp; Demo</div>
+          <p class="card-text">Connect your CRM, inbox, or docs, wire human approval rules, and walk through a working staging demo.</p>
+        </div>
+
+        <div class="sketch-box amber week-card">
+          <span class="week-num" style="color:#b45309;">Week 3</span>
+          <div class="card-label">Team Testing</div>
+          <p class="card-text">Run side by side on real daily tasks, fix edge cases fast, and train your staff in plain English.</p>
+        </div>
+
+        <div class="sketch-box green week-card">
+          <span class="week-num" style="color:#15803d;">Week 4</span>
+          <div class="card-label">Live &amp; Fix Window</div>
+          <p class="card-text">Go live in production, track actual hours saved, and rely on a 30-day post-launch fix window.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6 -->
+    <section class="slide" data-slide="6" aria-label="Slide 6: Start With One Workflow">
+      <span class="kicker">Slide 6 / Next Step</span>
+      <h2 class="slide-title">Start With <span class="hl">One Workflow</span></h2>
+      <p class="slide-sub">Pick the tier that matches your stage today. Every project starts small, proves ROI, and stays under your full ownership.</p>
+
+      <div class="grid-3">
+        <div class="sketch-box green">
+          <span class="tag-badge" style="color:#15803d;">1. Starter Sprint</span>
+          <div class="price-line" style="color:#15803d;">Starting at $2,000</div>
+          <p class="card-text">One focused AI workflow, automation, or assistant built and launched in 1 to 2 weeks.</p>
+        </div>
+
+        <div class="sketch-box blue">
+          <span class="tag-badge" style="color:#1d4ed8;">2. Core Build</span>
+          <div class="price-line" style="color:#1d4ed8;">Scoped on our call</div>
+          <p class="card-text">A custom AI system, multi-step agent, or internal business web app built end to end.</p>
+        </div>
+
+        <div class="sketch-box purple">
+          <span class="tag-badge" style="color:#6d28d9;">3. Ongoing Partner</span>
+          <div class="price-line" style="color:#6d28d9;">Monthly retainer</div>
+          <p class="card-text">Continuous AI workflows, new features, and direct senior engineering support every month.</p>
+        </div>
+      </div>
+
+      <div class="cta-bar">
+        <div class="cta-text">
+          <h3>Want a 30-day build plan for your business?</h3>
+          <p>Free 20-minute call with Chaitanya. Zero sales pitch, plain-English roadmap.</p>
+        </div>
+        <a class="cta-btn" href="https://cal.com/chaitanyavaddi/project-enquiry" target="_blank" rel="noopener noreferrer">
+          Book Free 20-Min Call &rarr;
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="controls">
+    <button class="nav-btn" id="prevBtn" type="button" aria-label="Previous slide">&larr; Prev</button>
+    <div class="dots" id="dots" role="tablist" aria-label="Slide navigation"></div>
+    <button class="nav-btn" id="nextBtn" type="button" aria-label="Next slide">Next &rarr;</button>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var counter = document.getElementById("slideCounter");
+  var prevBtn = document.getElementById("prevBtn");
+  var nextBtn = document.getElementById("nextBtn");
+  var dotsWrap = document.getElementById("dots");
+  var stage = document.getElementById("stage");
+  var total = slides.length;
+  var current = 0;
+
+  // Build progress dots
+  var dots = [];
+  for (var i = 0; i < total; i++) {
+    (function (idx) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "dot" + (idx === 0 ? " active" : "");
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-label", "Go to slide " + (idx + 1));
+      btn.addEventListener("click", function () { goTo(idx); });
+      dotsWrap.appendChild(btn);
+      dots.push(btn);
+    })(i);
+  }
+
+  function goTo(index) {
+    if (index < 0) index = 0;
+    if (index >= total) index = total - 1;
+    current = index;
+    slides.forEach(function (s, idx) {
+      s.classList.toggle("active", idx === current);
+    });
+    dots.forEach(function (d, idx) {
+      d.classList.toggle("active", idx === current);
+      d.setAttribute("aria-selected", idx === current ? "true" : "false");
+    });
+    counter.textContent = "Slide " + (current + 1) + " of " + total;
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+    stage.scrollTop = 0;
+  }
+
+  prevBtn.addEventListener("click", function () { goTo(current - 1); });
+  nextBtn.addEventListener("click", function () { goTo(current + 1); });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { e.preventDefault(); goTo(current + 1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); goTo(current - 1); }
+    else if (e.key === "Home") { e.preventDefault(); goTo(0); }
+    else if (e.key === "End") { e.preventDefault(); goTo(total - 1); }
+  });
+
+  // Basic touch swipe
+  var touchStartX = null;
+  stage.addEventListener("touchstart", function (e) {
+    if (e.touches && e.touches.length === 1) touchStartX = e.touches[0].clientX;
+  }, { passive: true });
+  stage.addEventListener("touchend", function (e) {
+    if (touchStartX === null || !e.changedTouches || !e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - touchStartX;
+    touchStartX = null;
+    if (Math.abs(dx) > 45) {
+      if (dx < 0) goTo(current + 1);
+      else goTo(current - 1);
+    }
+  }, { passive: true });
+
+  // Allow direct slide deep-link via ?slide=N or #slide=N
+  var match = (window.location.search + " " + window.location.hash).match(/slide=(\d+)/i);
+  if (match) {
+    var target = parseInt(match[1], 10) - 1;
+    if (!isNaN(target)) goTo(target);
+  } else {
+    goTo(0);
+  }
+})();
+</script>
+</body>
+</html>
