@@ -1,4 +1,12 @@
 (() => {
+  // Solid header background once the page is scrolled
+  const header = document.querySelector(".site-header");
+  if (header) {
+    const syncHeader = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+    syncHeader();
+    window.addEventListener("scroll", syncHeader, { passive: true });
+  }
+
   // GA4 conversion click tracking
   document.addEventListener("click", (e) => {
     const target = e.target;

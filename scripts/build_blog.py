@@ -26,11 +26,12 @@ GA4_SNIPPET = """  <!-- Google tag (gtag.js) -->
 HEADER_HTML = """<header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="/">
-      <span class="brand-mark">CV</span>
+      <img class="brand-avatar" src="/assets/img/avatar.webp" alt="Chaitanya Vaddi" width="30" height="30">
       <span>Chaitanya Vaddi</span>
     </a>
     <nav class="nav-links" aria-label="Primary">
       <a href="/#projects">Projects</a>
+      <a href="/#offers">Ways to work</a>
       <a href="/services.html">Services</a>
       <a href="/about.html">About</a>
       <a href="/blog/" class="active">Blog</a>
@@ -38,7 +39,7 @@ HEADER_HTML = """<header class="site-header">
     </nav>
     <div class="header-actions">
       <a class="header-email" href="mailto:hellochaitanyavaddi@gmail.com">Email</a>
-      <a class="btn btn-primary" href="https://cal.com/chaitanyavaddi/project-enquiry" target="_blank" rel="noopener">Book a call</a>
+      <a class="btn btn-primary" href="https://cal.com/chaitanyavaddi/project-enquiry" target="_blank" rel="noopener">Get a build plan</a>
       <button class="mobile-menu-btn" type="button" data-menu-btn aria-label="Toggle menu" aria-expanded="false">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
       </button>
@@ -46,11 +47,12 @@ HEADER_HTML = """<header class="site-header">
   </div>
   <div class="mobile-drawer" data-mobile-drawer>
     <a href="/#projects">Projects</a>
+    <a href="/#offers">Ways to work</a>
     <a href="/services.html">Services</a>
     <a href="/about.html">About</a>
     <a href="/blog/">Blog</a>
     <a href="/contact.html">Contact</a>
-    <a class="btn btn-primary" href="https://cal.com/chaitanyavaddi/project-enquiry" target="_blank" rel="noopener" style="width:100%;text-align:center;">Book a call</a>
+    <a class="btn btn-primary" href="https://cal.com/chaitanyavaddi/project-enquiry" target="_blank" rel="noopener" style="width:100%;text-align:center;">Get a build plan</a>
   </div>
 </header>"""
 
@@ -59,7 +61,7 @@ FOOTER_HTML = """<footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-brand">
         <a class="brand" href="/">
-          <span class="brand-mark">CV</span>
+          <img class="brand-avatar" src="/assets/img/avatar.webp" alt="Chaitanya Vaddi" width="30" height="30">
           <span>Chaitanya Vaddi</span>
         </a>
         <p>Senior Python, Django, FastAPI, and AI Systems Engineer based in Hyderabad, India. Working directly with founders and teams across the United States, United Kingdom, Canada, and Western Europe.</p>
@@ -75,7 +77,7 @@ FOOTER_HTML = """<footer class="site-footer">
         </div>
         <div class="footer-col">
           <h4>Connect</h4>
-          <a href="https://cal.com/chaitanyavaddi/project-enquiry" target="_blank" rel="noopener">Book a 30-min call</a>
+          <a href="https://cal.com/chaitanyavaddi/project-enquiry" target="_blank" rel="noopener">Get a build plan</a>
           <a href="mailto:hellochaitanyavaddi@gmail.com">hellochaitanyavaddi@gmail.com</a>
           <a href="https://github.com/chaitanyavaddi" target="_blank" rel="noopener">GitHub</a>
           <a href="https://www.linkedin.com/in/vaddichaitanya/" target="_blank" rel="noopener">LinkedIn</a>
@@ -223,7 +225,10 @@ def render_post_page(post):
   <title>{html.escape(seo_title)}</title>
   <meta name="description" content="{html.escape(meta_desc)}">
   <link rel="canonical" href="{html.escape(canonical)}">
-  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <meta property="og:type" content="article">
   <meta property="og:url" content="{html.escape(canonical)}">
   <meta property="og:title" content="{html.escape(seo_title)}">
@@ -260,12 +265,12 @@ def render_post_page(post):
       </article>
       <div class="cta-box" style="margin-top:56px;">
         <div>
-          <h2>Building something similar?</h2>
-          <p>Book a 30-minute call to discuss scope, timeline, and a fixed quote.</p>
+          <h2>Want a free architecture review of your MVP?</h2>
+          <p>Send your spec, repo, or staging link and I will reply within 24 hours with a short written review of your architecture, stack, and next steps, because most MVPs stall on unclear architecture, not code. No pitch, no obligation.</p>
         </div>
         <div class="cta-actions">
-          <a class="btn btn-primary btn-lg" href="https://cal.com/chaitanyavaddi/project-enquiry" target="_blank" rel="noopener">Book a call</a>
-          <a class="btn btn-secondary btn-lg" href="/blog/">All articles</a>
+          <a class="btn btn-primary btn-lg" href="https://cal.com/chaitanyavaddi/project-enquiry" target="_blank" rel="noopener">Get my free architecture review</a>
+          <a class="btn btn-secondary btn-lg" href="mailto:hellochaitanyavaddi@gmail.com">Email your spec</a>
         </div>
       </div>
     </div>
@@ -294,7 +299,7 @@ def render_blog_index(posts):
         <p>I publish grounded, hands-on guides on shipping production Python, Django, FastAPI, HTMX, and AI agent systems for US, UK, and European founders. No fluff, no filler.</p>
         <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
           <a class="btn btn-primary" href="/#projects">Watch live project demos</a>
-          <a class="btn btn-secondary" href="https://cal.com/chaitanyavaddi/project-enquiry" target="_blank" rel="noopener">Book a call</a>
+          <a class="btn btn-secondary" href="https://cal.com/chaitanyavaddi/project-enquiry" target="_blank" rel="noopener">Get a build plan</a>
         </div>
       </div>"""
     return f"""<!DOCTYPE html>
@@ -305,7 +310,10 @@ def render_blog_index(posts):
   <title>Blog | Python, Django, FastAPI &amp; AI Engineering Notes | Chaitanya Vaddi</title>
   <meta name="description" content="Practical engineering guides on building production web apps, SaaS MVPs, and AI agent workflows with Python, Django, FastAPI, HTMX, and Cloudflare.">
   <link rel="canonical" href="{SITE_URL}/blog/">
-  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{SITE_URL}/blog/">
   <meta property="og:title" content="Blog | Chaitanya Vaddi">
