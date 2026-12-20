@@ -139,6 +139,122 @@ def render_inline(s):
     s = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", s)
     return s
 
+def split_table_cells(row):
+    row = row.strip()
+    if row.startswith("|"):
+        row = row[1:]
+    if row.endswith("|") and not row.endswith("\\|"):
+        row = row[:-1]
+    cells, buf, k = [], "", 0
+    while k < len(row):
+        ch = row[k]
+        if ch == "\\" and k + 1 < len(row) and row[k + 1] == "|":
+            buf += "|"; k += 2; continue
+        if ch == "|":
+            cells.append(buf.strip()); buf = ""
+        else:
+            buf += ch
+        k += 1
+    cells.append(buf.strip())
+    return cells
+
+
+def is_table_row(s):
+    return s.startswith("|") and s.count("|") >= 2
+
+
+def is_table_separator(s):
+    if not is_table_row(s):
+        return False
+    cells = split_table_cells(s)
+    return bool(cells) and all(re.fullmatch(r":?-{1,}:?", c) for c in cells)
+
+
+def is_horizontal_rule(s):
+    return bool(re.fullmatch(r"(-\s*){3,}|(\*\s*){3,}|(_\s*){3,}", s))
+
+
+def render_table(rows, sep):
+    """Render a GFM pipe table as semantic HTML inside a horizontally scrollable wrapper."""
+    aligns = []
+    for c in split_table_cells(sep):
+        if c.startswith(":") and c.endswith(":"):
+            aligns.append("center")
+        elif c.endswith(":"):
+            aligns.append("right")
+        else:
+            aligns.append("")
+
+    def cell(tag, text, idx):
+        style = f' style="text-align:{aligns[idx]}"' if idx < len(aligns) and aligns[idx] else ""
+        scope = ' scope="col"' if tag == "th" else ""
+        return f"<{tag}{scope}{style}>{render_inline(text)}</{tag}>"
+
+    header = split_table_cells(rows[0])
+    out = ['<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>', "<thead><tr>"]
+    out += [cell("th", c, n) for n, c in enumerate(header)]
+    out.append("</tr></thead>")
+    if rows[1:]:
+        out.append("<tbody>")
+        for r in rows[1:]:
+            cells = split_table_cells(r)
+            cells += [""] * max(0, len(header) - len(cells))
+            out.append("<tr>" + "".join(cell("td", c, n) for n, c in enumerate(cells)) + "</tr>")
+        out.append("</tbody>")
+    out.append("</table></div>")
+    return "\n".join(out)
+
+
+def strip_markdown(text):
+    text = re.sub(r"!\[([^\]]*)\]\([^)]+\)", r"\1", text)
+    text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
+    text = re.sub(BT + r"([^" + BT + r"]+)" + BT, r"\1", text)
+    text = re.sub(r"\*\*([^*]+)\*\*", r"\1", text)
+    text = re.sub(r"\*([^*]+)\*", r"\1", text)
+    text = re.sub(r"<[^>]+>", "", text)
+    return html.unescape(re.sub(r"\s+", " ", text)).strip()
+
+
+def extract_faq(md):
+    """Collect (question, answer) pairs from a '## ... FAQ / Frequently Asked Questions' section.
+
+    Questions are ### headings; the answer is the text up to the next ### or ## heading,
+    with Markdown and HTML stripped so it is safe for FAQPage JSON-LD.
+    """
+    faqs, in_faq, question, answer = [], False, None, []
+    in_code = False
+    fence = BT * 3
+
+    def flush():
+        if question is not None:
+            text = strip_markdown(" ".join(answer))
+            if text:
+                faqs.append((strip_markdown(question), text))
+
+    for line in md.splitlines():
+        s = line.strip()
+        if s.startswith(fence):
+            in_code = not in_code
+            continue
+        if in_code:
+            continue
+        m2 = re.match(r"^##\s+(.*)$", s)
+        if m2:
+            flush(); question, answer = None, []
+            in_faq = bool(re.search(r"faq|frequently asked questions", m2.group(1), re.I))
+            continue
+        if not in_faq:
+            continue
+        m3 = re.match(r"^###\s+(.*)$", s)
+        if m3:
+            flush(); question, answer = m3.group(1), []
+            continue
+        if question is not None and s and not is_horizontal_rule(s):
+            answer.append(re.sub(r"^([-*]|\d+\.)\s+", "", s))
+    flush()
+    return faqs
+
+
 def markdown_to_html(md):
     lines = md.splitlines()
     out = []
@@ -151,7 +267,10 @@ def markdown_to_html(md):
         nonlocal in_ul, in_ol
         if in_ul: out.append("</ul>"); in_ul = False
         if in_ol: out.append("</ol>"); in_ol = False
-    for line in lines:
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        i += 1
         if line.strip().startswith(fence):
             close_lists()
             if not in_code:
@@ -165,6 +284,27 @@ def markdown_to_html(md):
         stripped = line.strip()
         if not stripped:
             close_lists(); continue
+        if is_table_row(stripped) and i < len(lines) and is_table_separator(lines[i].strip()):
+            close_lists()
+            table_lines = [stripped]
+            sep = lines[i].strip()
+            i += 1
+            while i < len(lines) and is_table_row(lines[i].strip()):
+                table_lines.append(lines[i].strip())
+                i += 1
+            out.append(render_table(table_lines, sep))
+            continue
+        if is_horizontal_rule(stripped):
+            close_lists()
+            out.append("<hr>")
+            continue
+        m_img = re.match(r"^!\[([^\]]*)\]\(([^)]+)\)$", stripped)
+        if m_img:
+            close_lists()
+            src = html.escape(m_img.group(2), quote=True)
+            alt = html.escape(m_img.group(1), quote=True)
+            out.append(f'<figure class="post-figure"><img src="{src}" alt="{alt}" loading="lazy" decoding="async"></figure>')
+            continue
         m_h = re.match(r"^(#{1,4})\s+(.*)$", stripped)
         if m_h:
             close_lists()
@@ -206,7 +346,7 @@ def render_post_page(post):
     tags = post.get("tags") or []
     json_ld = json.dumps({
         "@context": "https://schema.org",
-        "@type": "Article",
+        "@type": "BlogPosting",
         "headline": title,
         "description": meta_desc,
         "image": og_image,
@@ -216,6 +356,18 @@ def render_post_page(post):
         "publisher": {"@type": "Person", "name": "Chaitanya Vaddi", "url": f"{SITE_URL}/"},
         "mainEntityOfPage": canonical,
     }, indent=2)
+    faq_script = ""
+    faqs = post.get("faqs") or []
+    if faqs:
+        faq_ld = json.dumps({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                for q, a in faqs
+            ],
+        }, indent=2, ensure_ascii=False).replace("<" + "/", "<" + "\\/")
+        faq_script = f'  <script type="application/ld+json">\n{faq_ld}\n  </script>\n'
     tags_html = "".join(f'<span class="pill">{html.escape(str(t))}</span>' for t in tags)
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -241,12 +393,12 @@ def render_post_page(post):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261220d">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261220e">
 {GA4_SNIPPET}
   <script type="application/ld+json">
 {json_ld}
   </script>
-</head>
+{faq_script}</head>
 <body class="page-glow">
 {HEADER_HTML}
 <main>
@@ -281,15 +433,31 @@ def render_post_page(post):
 </body>
 </html>"""
 
+def thumbnail_src(post):
+    """Return a site-relative thumbnail path from the image or og_image frontmatter, if any."""
+    src = str(post.get("image") or post.get("og_image") or "").strip()
+    if src.startswith(SITE_URL + "/"):
+        src = src[len(SITE_URL):]
+    return src
+
+
 def render_blog_index(posts):
     if posts:
         cards = []
         for p in posts:
+            thumb = thumbnail_src(p)
+            thumb_html = ""
+            if thumb:
+                thumb_html = (f'<span class="blog-card-thumb"><img src="{html.escape(thumb, quote=True)}" '
+                              f'alt="{html.escape(p["title"], quote=True)}" width="1200" height="630" loading="lazy" decoding="async"></span>')
             cards.append(f"""<a class="blog-card" href="/blog/{html.escape(p['slug'])}/">
+          {thumb_html}
+          <span class="blog-card-body">
           <span class="section-eyebrow" style="margin-bottom:0;">{html.escape(p.get('category') or 'Engineering')} · {html.escape(str(p.get('published_at') or TODAY))}</span>
           <h2 style="margin:0;font-size:21px;font-weight:600;letter-spacing:-0.02em;">{html.escape(p['title'])}</h2>
           <p style="margin:0;font-size:14.5px;color:var(--ink-secondary);">{html.escape(p.get('meta_description') or '')}</p>
           <span class="service-link">Read article &rarr;</span>
+          </span>
         </a>""")
         body_section = f'<div class="blog-grid">{"".join(cards)}</div>'
     else:
@@ -321,7 +489,7 @@ def render_blog_index(posts):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261220d">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261220e">
 {GA4_SNIPPET}
 </head>
 <body class="page-glow">
@@ -381,6 +549,7 @@ def main():
         post["slug"] = slug
         post["title"] = meta.get("title") or slug.replace("-", " ").title()
         post["body_html"] = markdown_to_html(body)
+        post["faqs"] = extract_faq(body)
         posts.append(post)
     posts.sort(key=lambda p: str(p.get("published_at") or ""), reverse=True)
     for p in posts:
