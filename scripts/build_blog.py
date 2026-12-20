@@ -30,13 +30,12 @@ HEADER_HTML = """<header class="site-header">
       <span>Chaitanya Vaddi</span>
     </a>
     <nav class="nav-links" aria-label="Primary">
-      <a href="/#projects">Projects</a>
-      <a href="/#offers">Ways to work</a>
-      <a href="/services.html">Services</a>
+      <a href="/work/">Work</a>
+      <a href="/services">Services</a>
       <a href="/industries/">Industries</a>
-      <a href="/about.html">About</a>
+      <a href="/about">About</a>
       <a href="/blog/" class="active">Blog</a>
-      <a href="/contact.html">Contact</a>
+      <a href="/contact">Contact</a>
     </nav>
     <div class="header-actions">
       <a class="header-email" href="mailto:hellochaitanyavaddi@gmail.com">Email</a>
@@ -47,13 +46,12 @@ HEADER_HTML = """<header class="site-header">
     </div>
   </div>
   <div class="mobile-drawer" data-mobile-drawer>
-    <a href="/#projects">Projects</a>
-    <a href="/#offers">Ways to work</a>
-    <a href="/services.html">Services</a>
+    <a href="/work/">Work</a>
+    <a href="/services">Services</a>
     <a href="/industries/">Industries</a>
-    <a href="/about.html">About</a>
+    <a href="/about">About</a>
     <a href="/blog/">Blog</a>
-    <a href="/contact.html">Contact</a>
+    <a href="/contact">Contact</a>
     <a class="btn btn-primary" href="https://cal.com/chaitanyavaddi/project-enquiry" target="_blank" rel="noopener" style="width:100%;text-align:center;">Get a build plan</a>
   </div>
 </header>"""
@@ -71,12 +69,13 @@ FOOTER_HTML = """<footer class="site-footer">
       <div class="footer-cols">
         <div class="footer-col">
           <h4>Site</h4>
-          <a href="/#projects">Shipped Projects</a>
-          <a href="/services.html">Services</a>
+          <a href="/work/">Work</a>
+          <a href="/services">Services</a>
+          <a href="/hire-freelance-ai-developer-india/">Hire AI Developer</a>
           <a href="/industries/">Industries</a>
-          <a href="/about.html">About</a>
+          <a href="/about">About</a>
           <a href="/blog/">Blog</a>
-          <a href="/contact.html">Contact</a>
+          <a href="/contact">Contact</a>
         </div>
         <div class="footer-col">
           <h4>Connect</h4>
@@ -87,10 +86,10 @@ FOOTER_HTML = """<footer class="site-footer">
         </div>
         <div class="footer-col">
           <h4>Policies</h4>
-          <a href="/privacy.html">Privacy</a>
-          <a href="/terms.html">Terms</a>
-          <a href="/refunds.html">Refunds</a>
-          <a href="/delivery.html">Delivery</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+          <a href="/refunds">Refunds</a>
+          <a href="/delivery">Delivery</a>
           <a href="/llms.txt">llms.txt</a>
         </div>
       </div>
@@ -431,7 +430,7 @@ def render_post_page(post):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261220h">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261220i">
 {GA4_SNIPPET}
   <script type="application/ld+json">
 {json_ld}
@@ -527,7 +526,7 @@ def render_blog_index(posts):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261220h">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261220i">
 {GA4_SNIPPET}
 </head>
 <body class="page-glow">
@@ -574,21 +573,41 @@ def industry_sitemap_entries():
     return hub + verticals
 
 
+WORK_SLUGS = [
+    "medha-lms",
+    "certa-ai-agents",
+    "tunnilo",
+    "miller",
+    "align-technology-emit",
+    "nescent-seafood",
+    "hymnote",
+    "ultimate-fencing-academy",
+    "rocketlane",
+    "telenet-belgium",
+    "scopy",
+    "fasterry",
+]
+
+
 def write_sitemap(posts):
     static_urls = [
         (f"{SITE_URL}/", TODAY, "1.0"),
-        (f"{SITE_URL}/services.html", TODAY, "0.9"),
-        (f"{SITE_URL}/about.html", TODAY, "0.8"),
+        (f"{SITE_URL}/work/", TODAY, "0.9"),
+        (f"{SITE_URL}/hire-freelance-ai-developer-india/", TODAY, "0.9"),
+        (f"{SITE_URL}/services", TODAY, "0.9"),
+        (f"{SITE_URL}/about", TODAY, "0.8"),
         (f"{SITE_URL}/blog/", TODAY, "0.8"),
-        (f"{SITE_URL}/contact.html", TODAY, "0.8"),
-        (f"{SITE_URL}/privacy.html", TODAY, "0.3"),
-        (f"{SITE_URL}/terms.html", TODAY, "0.3"),
-        (f"{SITE_URL}/refunds.html", TODAY, "0.3"),
-        (f"{SITE_URL}/delivery.html", TODAY, "0.3"),
+        (f"{SITE_URL}/contact", TODAY, "0.8"),
+        (f"{SITE_URL}/privacy", TODAY, "0.3"),
+        (f"{SITE_URL}/terms", TODAY, "0.3"),
+        (f"{SITE_URL}/refunds", TODAY, "0.3"),
+        (f"{SITE_URL}/delivery", TODAY, "0.3"),
     ]
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for loc, lastmod, prio in static_urls:
         lines.append(f"  <url><loc>{loc}</loc><lastmod>{lastmod}</lastmod><priority>{prio}</priority></url>")
+    for slug in WORK_SLUGS:
+        lines.append(f"  <url><loc>{SITE_URL}/work/{slug}/</loc><lastmod>{TODAY}</lastmod><priority>0.8</priority></url>")
     for loc, lastmod in industry_sitemap_entries():
         lines.append(f"  <url><loc>{loc}</loc><lastmod>{lastmod}</lastmod><priority>0.8</priority></url>")
     for p in posts:

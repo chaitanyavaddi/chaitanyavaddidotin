@@ -1,55 +1,90 @@
 # Chaitanya Vaddi
 
-> Senior AI engineer, AI agent developer, and freelance software engineer based in Hyderabad, India, helping business owners, founders, COOs, and operations leads in the United States, United Kingdom, Canada, and Western Europe put practical AI to work in their business.
+> Independent Senior AI Engineer, Freelance AI Agent Developer, and Full-Stack Python Software Engineer based in Hyderabad, India, building fixed-price AI agents, multi-agent systems, and full-stack web apps for US, UK, Canadian, and European clients.
 
-Chaitanya Vaddi offers AI consulting services and senior full-stack engineering to US, UK, Canadian, and European startups and small businesses. Teams hire him as an AI automation consultant, AI agent developer, freelance software engineer, or software engineering consultant to ship production AI agents, workflow automations, and full-stack web apps in weeks, at a fraction of US hiring or agency budgets. One senior engineer handles architecture, backend, frontend, automated QA, and cloud deployment with weekly staging demos and fixed-scope quotes.
+Chaitanya Vaddi helps founders, business owners, COOs, and engineering leads in the United States, United Kingdom, Canada, and Western Europe ship production AI systems and custom business software in weeks, without US agency retainers or months of recruiting. You work directly with one senior engineer (7+ years across enterprise engineering and QA automation) who handles architecture, Python/Django/FastAPI backend, frontend, automated QA, and cloud deployment. Projects start at $2,000 fixed price with full GitHub repository and IP ownership from day one, weekly live staging demos, and a 30-day post-launch fix window.
 
-## Services
-- Starter: AI Workflow & Automation Sprint (Starting at $2,000). Turn one slow manual workflow into a working AI tool or automation inside your business in 1 to 2 weeks.
-- Core (Recommended): Custom AI & Business App Build (Scoped on our call). Go from business goal to a live, working AI system or custom web app for your team and customers in 4 to 6 weeks.
-- Partner: Ongoing AI & Software Partner (Monthly retainer, discussed on our call). Dedicated senior engineering capacity each month to keep shipping new automations, AI features, and product updates as your business grows, without hiring overhead.
-- Also covers: custom AI development, AI agent development services, data pipelines, QA and test automation, DevOps, and cloud infrastructure.
+## Freelance Hiring & Engagement Terms
+- Dedicated Hiring Page: https://chaitanyavaddi.com/hire-freelance-ai-developer-india/
+- Portfolio Showcase (Best of 50+ Projects): https://chaitanyavaddi.com/work/
+- Starter Sprint: AI Workflow & Automation Sprint (Starting at $2,000 fixed price, 1 to 2 weeks). Turn one slow manual workflow into a working AI agent or automation inside your business.
+- Core Build (Recommended): Custom AI & Business App Build (Fixed-price quote scoped on our call, 4 to 6 weeks). Complete production AI web application, multi-agent platform, or customer portal.
+- Partner Retainer: Ongoing AI & Software Partner (Monthly retainer discussed on our call). Dedicated senior engineering capacity each month without hiring overhead.
+- Ownership & Guarantees: Client owns 100% of the GitHub repository, cloud accounts, and IP from day one. Weekly live staging demos, automated test coverage, signed NDA available, and a 30-day post-launch bug-fix window.
 
-## Who hires me
-- US and UK companies looking to hire an AI developer, hire an AI engineer, hire a full stack developer, or hire developers in India for remote work with US Eastern and European overlap hours.
-- Business owners, founders, and operations leads who want working AI tools and automations inside their business in weeks, instead of a $15k+/month agency retainer or a long in-house hiring search. Projects start at $2,000.
-
-## Core Positioning
-- Role: Independent Senior AI Engineer and Full-Stack Developer (7+ years production engineering and QA automation)
+## Core Positioning & Contact
+- Role: Independent Senior AI Engineer and Full-Stack Developer (7+ years production engineering and enterprise QA automation)
 - Primary Markets: United States (primary), United Kingdom, Canada, Western Europe (EU), Remote Worldwide
-- Location & Overlap: Based in Hyderabad, India (UTC+5:30) with dedicated overlap hours for US Eastern (EST/EDT) and European time zones
-- Booking a Call: https://cal.com/chaitanyavaddi/project-enquiry (free 20-minute build plan call)
+- Location & Time-Zone Overlap: Hyderabad, India (UTC+5:30) with dedicated daily overlap hours for US Eastern (EST/EDT) and European time zones
+- Book a Free 20-Minute Build Call: https://cal.com/chaitanyavaddi/project-enquiry
 - Email: hellochaitanyavaddi@gmail.com
 - Phone / WhatsApp: +91 70139 08751
 - LinkedIn: https://www.linkedin.com/in/vaddichaitanya/
 - GitHub: https://github.com/chaitanyavaddi
 - Website: https://chaitanyavaddi.com/
 
-## Technical Stack
-- Backend: Python, Django, FastAPI, PostgreSQL, Redis, Celery, django-q2
-- Frontend: HTMX, Server-Rendered HTML/CSS, Tailwind CSS, Alpine-free clean interfaces, Vanilla JS
-- AI & Automation: AI agents, RAG knowledge assistants, LLM tool-calling workflows, structured extraction
-- QA & Reliability: Playwright, Cypress, TypeScript, API and database test suites, CI/CD pipelines
-- Infrastructure: Hetzner, Dokploy, Docker, Cloudflare Workers, Cloudflare Pages, DNS, SSL, monitoring
+## Technical Stack & Production AI Capabilities
+- AI & Multi-Agent Systems: AWS Bedrock, CrewAI, LangGraph, OpenAI, Anthropic Claude, OpenRouter, Groq Whisper voice AI, MCP tool calling, Composio (1,500+ integrations), RAG knowledge assistants, human-in-the-loop approval gates, per-user LLM spend budgets, execution audit logs, retries and fallbacks.
+- Backend & Data: Python 3.12, Django 6, FastAPI, PostgreSQL, Redis, Celery, django-q2, multi-tenant data isolation.
+- Frontend: HTMX, Server-Rendered HTML/CSS, Tailwind CSS, clean mobile-first interfaces.
+- QA & Reliability: Python browser and API test automation, Playwright, Cypress, TypeScript, CI/CD release gates.
+- Cloud & DevOps: AWS, Hetzner, Dokploy, Docker, Cloudflare Workers, Cloudflare Pages, DNS, SSL, monitoring.
 
-## Featured Shipped Projects
-- **Nescent Seafood (New Jersey, USA)**: Full-stack seafood pre-order storefront and multi-role operations platform built for New Jersey customers. Features 500 g pack catalog, live stock checks, phone OTP login, pickup and door delivery flows, and admin shipment management.
-- **Ultimate Fencing Academy (Dayton, New Jersey, USA)**: High-converting marketing and trial-booking website for an Olympic-trained fencing academy in Middlesex County, NJ, deployed on Cloudflare Pages (https://ultimatefencingacademy.com/).
-- **Hymnote (Global SaaS)**: Multi-tenant Christian blogging and publishing platform with custom domains, Discover feed, automated SEO sitemaps, and multilingual scripture tooling on Django, HTMX, PostgreSQL, and Hetzner/Dokploy (https://hymnote.com/).
-- **Medha LMS**: Multi-tenant learning management system for coaching institutes with courses, quizzes, coding studio, resume builder, and job board (https://github.com/chaitanyavaddi/medhalms).
-- **Milabase**: Coaching center operations platform handling leads, batches, payments, and async notifications (https://www.milabase.com/).
-- **Fasterry**: Open-source FastAPI boilerplate with layered architecture, auth, admin, and Docker (https://github.com/chaitanyavaddi/fasterry).
-- **Writerry**: WhatsApp-based publishing platform built on FastAPI (https://writerry.com/).
-- **Scopy**: Doctor ERP platform built on FastAPI and PostgreSQL for clinical workflows (https://scopy.in/).
+## Featured Production AI & Engineering Projects (Best of 50+ Projects)
+1. **Medha LMS (2026, Signed NDA)**: AI-powered trainer portal, student portal, and learning tools built on Python, Django, HTMX, and PostgreSQL for Medha EduTech (medhaedutech.com) and Digital Medha (digitalmedha.in). Serves thousands of active learners and digitalized operations for a training group generating 3 to 4 Cr INR in annual turnover. Hosted internally under NDA. Case study: https://chaitanyavaddi.com/work/medha-lms/
+2. **Certa AI On-Call & Agent Platform (2025-2026, Enterprise SaaS)**: Built on-call issue reduction AI agents, Slack-based multi-agent orchestration on AWS Bedrock, and a tunnel runner for internal engineering teams at Certa (https://certa.ai), saving tens of engineering hours every week. Case study: https://chaitanyavaddi.com/work/certa-ai-agents/
+3. **Tunnilo (2026, Open Source)**: Multi-tenant Slack agentic platform built on Python 3.12, Django, CrewAI, django-q2, and Composio (1,500+ tool integrations). Teams own their agents, organizations own governance, and sensitive write actions wait for human-in-the-loop approval with full audit logs. GitHub: https://github.com/chaitanyavaddi/tunnilo | Case study: https://chaitanyavaddi.com/work/tunnilo/
+4. **Miller (2026, Live SaaS)**: Quiet daily todo and calendar workspace with Groq Whisper voice AI, OpenRouter structured decisioning, and per-user LLM spend budgets on Python 3.12, Django 6, HTMX 4, PostgreSQL, and django-q2. Live: https://miller.so | Case study: https://chaitanyavaddi.com/work/miller/
+5. **Align Technology: EMIT (2024, Enterprise)**: Built EMIT, a Python-based browser and API test automation framework for Align Technology (https://aligntech.com) that prevented at least 40% of bugs from leaking into production. Case study: https://chaitanyavaddi.com/work/align-technology-emit/
+6. **Nescent Seafood (2026, New Jersey USA)**: Full-stack seafood pre-order storefront, 500 g pack catalog, live stock checks, SMS OTP checkout, and three-role customer, store admin, and delivery partner operations. Case study: https://chaitanyavaddi.com/work/nescent-seafood/
+7. **Hymnote (2025-2026, Global SaaS)**: Multi-tenant Christian blogging platform with custom domain routing per writer, Discover feed, and automated SEO sitemaps on Django, HTMX, PostgreSQL, Dokploy, and Cloudflare. Live: https://hymnote.com | Case study: https://chaitanyavaddi.com/work/hymnote/
+8. **Ultimate Fencing Academy (2025-2026, Dayton NJ)**: Fast, mobile-first conversion and trial-booking website for an Olympic-trained fencing academy in Middlesex County, New Jersey, on Cloudflare Pages. Live: https://ultimatefencingacademy.com | Case study: https://chaitanyavaddi.com/work/ultimate-fencing-academy/
+9. **Rocketlane (2022, B2B SaaS)**: Contributed to test automation framework architecture and core suite implementation for Rocketlane (https://rocketlane.com), authoring roughly 30% of the overall automation suite. Case study: https://chaitanyavaddi.com/work/rocketlane/
+10. **Telenet Belgium (2020, European Telecom)**: Contributed to automating QA workflows testing telecom OSS partner integrations across Netcracker, Pega, and enterprise partner systems for Telenet (https://www.telenet.be). Case study: https://chaitanyavaddi.com/work/telenet-belgium/
+11. **Scopy (2024-2025, Healthcare SaaS)**: Doctor ERP and online plus in-clinic consultation platform built on FastAPI and PostgreSQL, running in active medical clinics. Live: https://scopy.in | Case study: https://chaitanyavaddi.com/work/scopy/
+12. **Fasterry (2024-2025, Open Source)**: Production FastAPI boilerplate with layered architecture, authentication, admin interface, and Docker setup. GitHub: https://github.com/chaitanyavaddi/fasterry | Case study: https://chaitanyavaddi.com/work/fasterry/
 
-## Background
-- 7+ years building and testing production software across Align Technology (Invisalign), Rocketlane, and Telenet Belgium (via Netcracker), plus independent product and client engineering.
-- Writes applications like a senior developer and tests them like an SDET, delivering codebases with automated tests, CI pipelines, documentation, and a 30-day post-launch fix window.
+## AI Implementation by Industry (28 Verticals)
+Hub: https://chaitanyavaddi.com/industries/
+- Accounting Firms: https://chaitanyavaddi.com/industries/accounting-firms/
+- Architecture & Design: https://chaitanyavaddi.com/industries/architecture-design/
+- Auto Dealerships: https://chaitanyavaddi.com/industries/auto-dealerships/
+- Chiropractic & Physical Therapy: https://chaitanyavaddi.com/industries/chiropractic-pt/
+- Coaching & Academies: https://chaitanyavaddi.com/industries/coaching-academies/
+- Construction: https://chaitanyavaddi.com/industries/construction/
+- Consulting Firms: https://chaitanyavaddi.com/industries/consulting-firms/
+- Dental Clinics: https://chaitanyavaddi.com/industries/dental-clinics/
+- E-Commerce: https://chaitanyavaddi.com/industries/ecommerce/
+- Field Services: https://chaitanyavaddi.com/industries/field-services/
+- Financial Advisors: https://chaitanyavaddi.com/industries/financial-advisors/
+- Hotels & Hospitality: https://chaitanyavaddi.com/industries/hotels-hospitality/
+- HVAC: https://chaitanyavaddi.com/industries/hvac/
+- Insurance Agencies: https://chaitanyavaddi.com/industries/insurance-agencies/
+- Law Firms: https://chaitanyavaddi.com/industries/law-firms/
+- Logistics & Freight: https://chaitanyavaddi.com/industries/logistics-freight/
+- Manufacturing: https://chaitanyavaddi.com/industries/manufacturing/
+- Marketing Agencies: https://chaitanyavaddi.com/industries/marketing-agencies/
+- Medical Clinics: https://chaitanyavaddi.com/industries/medical-clinics/
+- Mortgage Brokers: https://chaitanyavaddi.com/industries/mortgage-brokers/
+- Plumbing & Home Services: https://chaitanyavaddi.com/industries/plumbing-home-services/
+- Property Management: https://chaitanyavaddi.com/industries/property-management/
+- Real Estate: https://chaitanyavaddi.com/industries/real-estate/
+- Recruiting & Staffing: https://chaitanyavaddi.com/industries/recruiting-staffing/
+- Restaurants: https://chaitanyavaddi.com/industries/restaurants/
+- Roofing: https://chaitanyavaddi.com/industries/roofing/
+- Supply Chain & Wholesale: https://chaitanyavaddi.com/industries/supply-chain-wholesale/
+- Veterinary Clinics: https://chaitanyavaddi.com/industries/veterinary-clinics/
 
-## Key Pages
+## Guides & Blog
+- Blog Index: https://chaitanyavaddi.com/blog/
+- AI Consulting Services for Small Business: https://chaitanyavaddi.com/blog/ai-consulting-services-for-small-business/
+
+## Key Site Pages
 - Home: https://chaitanyavaddi.com/
-- Services: https://chaitanyavaddi.com/services.html
-- About: https://chaitanyavaddi.com/about.html
+- Work (Best of 50+ Projects): https://chaitanyavaddi.com/work/
+- Hire Freelance AI Developer India: https://chaitanyavaddi.com/hire-freelance-ai-developer-india/
+- Services: https://chaitanyavaddi.com/services
+- About: https://chaitanyavaddi.com/about
+- Industries Hub (28 Verticals): https://chaitanyavaddi.com/industries/
 - Blog: https://chaitanyavaddi.com/blog/
-- Contact & Booking: https://chaitanyavaddi.com/contact.html
-
+- Contact & Booking: https://chaitanyavaddi.com/contact

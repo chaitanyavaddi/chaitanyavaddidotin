@@ -14,3 +14,6 @@
 /assets/blog/*
   ! X-Frame-Options
   X-Frame-Options: SAMEORIGIN
+
+/63a39dbec6e2f7e0dc5a38b7f807f2a9.txt
+  Content-Type: text/plain; charset=utf-8
