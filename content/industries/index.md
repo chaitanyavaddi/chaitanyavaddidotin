@@ -1,7 +1,7 @@
 ---
 slug: "industries"
 title: "Industry-Specific AI Automation & Custom Software (2026)"
-meta_description: "Custom AI receptionists, workflow automation, and software built for HVAC, law firms, dental clinics, property management, e-commerce, insurance, plumbing, and financial advisors. Starting at $2,000."
+meta_description: "Custom AI receptionists, workflow automation, and business software tailored for 28 service and B2B industries including HVAC, law, dental, property management, e-commerce, medical, roofing, and more. Starting at $2,000."
 primary_keyword: "industry ai automation services"
 secondary_keywords:
   - "custom ai workflows for service businesses"
@@ -23,10 +23,10 @@ last_updated: "2026-12-20"
 related_industries:
   - "/industries/hvac/"
   - "/industries/law-firms/"
-  - "/industries/dental-clinics/"
   - "/industries/property-management/"
   - "/industries/ecommerce/"
   - "/industries/insurance-agencies/"
+  - "/industries/dental-clinics/"
   - "/industries/plumbing-home-services/"
   - "/industries/financial-advisors/"
   - "/industries/medical-clinics/"
@@ -44,6 +44,11 @@ related_industries:
   - "/industries/auto-dealerships/"
   - "/industries/marketing-agencies/"
   - "/industries/consulting-firms/"
+  - "/industries/mortgage-brokers/"
+  - "/industries/veterinary-clinics/"
+  - "/industries/coaching-academies/"
+  - "/industries/chiropractic-pt/"
+  - "/industries/roofing/"
 related_blog_url: "/blog/ai-consulting-services-for-small-business/"
 service_schema:
   name: "Industry-Specific AI Automation & Software Implementation"
@@ -77,7 +82,7 @@ Every week those leaks stay open, you pay for them twice: once in lost revenue f
 
 ---
 
-## Live Industry Playbooks (23 Industries Live)
+## All 28 Industries Live
 
 Choose your industry below to see the exact software integrations, 3 concrete $2,000+ workflows, transparent ROI math, and compliance details tailored to how your team actually operates.
 
@@ -221,20 +226,36 @@ Built for advisory, strategy, and B2B consulting practices running **HubSpot, Pi
 - Discovery-call transcript to tailored SOW, scope-boundary, and project-plan drafting ready for partner review
 - Automated Friday client status briefs and real-time Harvest/Accelo billable-utilization and scope-creep alerts
 
----
 
-## Next Industries Launching in Batch 3B (Final 5 Verticals)
+### [Mortgage AI: Borrower Intake, Document Chase & Loan Ops Automation](/industries/mortgage-brokers/)
+Built for mortgage brokerages and lending teams running **Encompass, Arive, Jungo, Total Expert, Blend, Floify, and Salesforce**.
+- Automated borrower document collection, paystub and W-2 completeness checks, and underwriting condition tracking
+- 24/7 AI rate-inquiry and pre-qualification intake assistant synced straight to licensed loan officers
+- Automated realtor-partner milestone updates and past-client rate-drop refinance alert drafts
 
-We roll out vertical playbooks in focused batches so every guide reflects real software stacks and real operational rules rather than thin filler pages. Next up in our final Batch 3B:
+### [Veterinary AI: 24/7 Triage Reception, SOAP Notes & Recall Automation](/industries/veterinary-clinics/)
+Built for companion-animal and multi-doctor veterinary clinics running **Cornerstone, ezyVet, Avimark, Shepherd, PetDesk, and Covetrus**.
+- 24/7 AI phone and SMS triage receptionist for wellness bookings with instant emergency red-flag escalation
+- Voice-to-SOAP clinical note drafting and plain-English client discharge summaries ready for DVM sign-off
+- Automated vaccination reminders, prescription-refill intake, and lapsed-patient reactivation outreach
 
-- **Mortgage Brokers & Lending** (Encompass, Arive, Jungo, Total Expert, Blend, Floify): Automated borrower document collection, paystub/W-2 verification, 24/7 rate-inquiry intake, and realtor milestone updates.
-- **Veterinary Clinics** (Cornerstone, eVetPractice, AviMark, Shepherd, Covetrus): 24/7 AI reception for urgent vs. wellness triage, vaccine and dental recall reactivation, and soap-note/discharge summary automation.
-- **Coaching, Academies & Training Businesses** (Kajabi, Mindbody, Pike13, GoHighLevel, Stripe): 24/7 trial-class and enrollment booking, parent/student SMS scheduling reminders, and churn-prevention follow-up.
-- **Chiropractic & Physical Therapy Clinics** (Jane App, WebPT, ChiroTouch, SimplePractice): 24/7 new-patient intake and insurance benefits checks, plan-of-care drop-off reactivation, and waitlist backfill.
-- **Roofing Companies** (AccuLynx, JobNimbus, Roofr, CompanyCam, QuickBooks Online): 24/7 storm-damage and inspection booking, insurance supplement documentation prep, and unsold estimate follow-up.
+### [AI Enrollment, Onboarding & Retention Automation for Coaches & Academies](/industries/coaching-academies/)
+Built for coaching businesses, academies, and training companies running **Kajabi, Teachable, Thinkific, Skool, Circle, Mindbody, Stripe, and HubSpot**.
+- Custom AI student and member onboarding with a 24/7 curriculum Q&A assistant grounded strictly in your own material
+- 60-second enrollment inquiry qualification and trial-session booking with smart no-show reminders
+- Proactive attendance monitoring, progress nudges, and membership renewal automation
 
-If your business falls into an upcoming vertical, you do not need to wait for the guide to go live. Book a call below and we will map your exact workflow live.
+### [AI Booking, Care-Plan & SOAP Automation for Chiropractic & Physical Therapy Clinics](/industries/chiropractic-pt/)
+Built for outpatient rehab and chiropractic practices running **WebPT, ChiroTouch, Jane App, SimplePractice, Prompt EMR, and Weave**.
+- 24/7 HIPAA-conscious AI new-patient booking and pre-visit insurance-benefits verification prep
+- Automated care-plan drop-off detection, same-day cancellation waitlist backfill, and patient re-booking outreach
+- Voice-to-SOAP clinical note drafting and between-visit home-exercise plan check-ins
 
+### [AI Storm Intake, Inspection Booking & Estimate Automation for Roofing Companies](/industries/roofing/)
+Built for residential and commercial roofing contractors running **AccuLynx, JobNimbus, Roofr, CompanyCam, EagleView, and QuickBooks**.
+- Instant 24/7 storm-surge AI voice and SMS receptionist that qualifies leads and books roof inspections
+- Automated CompanyCam and EagleView insurance-claim supplement documentation prep and adjuster follow-ups
+- Open-estimate SMS nurture, financing-option follow-up, and post-job 5-star review automation
 ---
 
 ## How Pricing & Engagements Work
