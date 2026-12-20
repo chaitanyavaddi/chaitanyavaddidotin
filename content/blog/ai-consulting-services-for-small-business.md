@@ -31,6 +31,8 @@ In this 2026 definitive guide, you will learn exactly what **AI consulting servi
 
 > **Quick Answer (TL;DR):** AI consulting services for small and mid-sized businesses help owners and operations leaders identify repetitive bottlenecks, connect AI models to their existing software (email, CRM, spreadsheets, accounting, and customer portals), and launch reliable automations with human safety checks. In 2026, focused starter sprints start at **$2,000** and go live in **1 to 2 weeks**, full custom AI systems are scoped to the project in **4 to 6 weeks**, and ongoing monthly partners remove the need for a **$156,000+ full-time US AI hire**. The fastest path to ROI is automating one measurable workflow first, proving hours saved, and expanding only after the first tool pays for itself.
 
+{{video: /assets/blog/ai-consulting-services-for-small-business/explainer.mp4 | /assets/blog/ai-consulting-services-for-small-business/explainer-poster.png | 50-Second Visual Explainer: How Small Businesses Implement AI}}
+
 ## Table of Contents
 
 1. Chapter 1: Why Small Businesses Are Investing in AI Consulting Services Right Now (2026 Data)
@@ -160,6 +162,10 @@ When we build systems at [chaitanyavaddi.com](/services.html), every delivery in
 
 ---
 
+![Slide 2 of the visual walkthrough: The 3 Paths to AI Implementation, comparing a $156k+ per year full-time US AI hire, a $15k to $30k per month traditional AI agency, and a focused senior AI partner starting at $2,000](/assets/blog/ai-consulting-services-for-small-business/slide-02-paths.png)
+
+---
+
 ## Chapter 3: How Much Do AI Consulting Services Cost in 2026?
 
 Let's talk real numbers.
@@ -228,6 +234,10 @@ If a **$2,500 Starter Sprint** automates 85% of that workflow in two weeks, it p
 Bottom line?
 
 You should never treat AI consulting as a sunk IT cost. Treat it like buying a piece of equipment that pays back its purchase price in 60 to 90 days.
+
+---
+
+![Slide 4 of the visual walkthrough: The 30-Second ROI Test, showing 10 hours saved per week times $35 per hour times 52 weeks equals $18,200 per year in unlocked value](/assets/blog/ai-consulting-services-for-small-business/slide-04-roi.png)
 
 ---
 
@@ -413,6 +423,10 @@ Here is exactly what happens week by week when you work with a focused senior AI
 
 ---
 
+![Slide 5 of the visual walkthrough: Your 30-Day AI Rollout, from Week 1 scope and ROI math to Week 2 build and demo, Week 3 team testing, and Week 4 live launch and fix window](/assets/blog/ai-consulting-services-for-small-business/slide-05-timeline.png)
+
+---
+
 ## Chapter 7: How to Choose the Right AI Partner (and 6 Red Flags to Avoid)
 
 Hiring the right **AI workflow automation consultant** or senior AI engineer is the single biggest factor in whether your project prints ROI or joins the 50% failure statistic.
@@ -440,6 +454,10 @@ Here is a practical vetting checklist built specifically for semi-technical busi
 - **Red Flag 4: Refusing to show real shipped production work.** Look for live sites, working apps, and real client outcomes (like our work for Ultimate Fencing Academy, Nescent Seafood, and Hymnote).
 - **Red Flag 5: Vendor lock-in on your automations.** If cancelling your retainer shuts down your workflows, you do not own an asset; you are renting a liability.
 - **Red Flag 6: Promising 100% hands-off magic with zero human oversight.** Honest engineers tell you where AI excels (90% of the heavy lifting) and where a 5-second human check protects your reputation.
+
+---
+
+![Slide 6 of the visual walkthrough: Start With One Workflow, with the Starter Sprint starting at $2,000, the Core Build scoped on our call, and the Ongoing Partner monthly retainer](/assets/blog/ai-consulting-services-for-small-business/slide-06-next-steps.png)
 
 ---
 

@@ -2014,3 +2014,38 @@ body {
     padding: 10px 14px;
   }
 }
+
+/* ===== Blog: embedded explainer video ===== */
+.prose .video-embed {
+  margin: 32px 0;
+  border: 1px solid #e9e7e4;
+  border-radius: 16px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.prose .video-embed video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px 14px 0 0;
+  display: block;
+  background: #fbfaf6;
+}
+
+.video-caption {
+  padding: 10px 16px;
+  border-top: 1px solid #e9e7e4;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: #5e5c59;
+}
+
+@media (max-width: 680px) {
+  .prose .video-embed {
+    margin: 24px 0;
+  }
+  .video-caption {
+    padding: 10px 14px;
+  }
+}

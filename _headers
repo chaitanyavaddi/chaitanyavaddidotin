@@ -9,3 +9,8 @@
 
 /llms.txt
   Content-Type: text/plain; charset=utf-8
+
+# Let blog walkthrough pages render inside same-origin iframes (overrides the site-wide DENY).
+/assets/blog/*
+  ! X-Frame-Options
+  X-Frame-Options: SAMEORIGIN

@@ -255,6 +255,17 @@ def extract_faq(md):
     return faqs
 
 
+def render_video(src, poster, title):
+    """Render a {{video: <src> | <poster> | <title>}} directive as a native video player with a caption."""
+    src_attr = html.escape(src, quote=True)
+    poster_attr = html.escape(poster, quote=True)
+    title_attr = html.escape(title, quote=True)
+    return (
+        f'<figure class="video-embed"><video controls preload="none" playsinline poster="{poster_attr}" '
+        f'aria-label="{title_attr}" width="1280" height="720"><source src="{src_attr}" type="video/mp4"></video>'
+        f'<figcaption class="video-caption">{html.escape(title)}</figcaption></figure>'
+    )
+
 def render_walkthrough(src, title):
     """Render a {{walkthrough: <src> | <title>}} directive as a responsive iframe embed with a caption bar."""
     src_attr = html.escape(src, quote=True)
@@ -323,6 +334,11 @@ def markdown_to_html(md):
         if m_wt:
             close_lists()
             out.append(render_walkthrough(m_wt.group(1), m_wt.group(2)))
+            continue
+        m_vid = re.match(r"^\{\{\s*video:\s*([^|}]+?)\s*\|\s*([^|}]+?)\s*\|\s*(.+?)\s*\}\}$", stripped)
+        if m_vid:
+            close_lists()
+            out.append(render_video(m_vid.group(1), m_vid.group(2), m_vid.group(3)))
             continue
         m_h = re.match(r"^(#{1,4})\s+(.*)$", stripped)
         if m_h:
@@ -412,7 +428,7 @@ def render_post_page(post):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261220f">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261220g">
 {GA4_SNIPPET}
   <script type="application/ld+json">
 {json_ld}
@@ -508,7 +524,7 @@ def render_blog_index(posts):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261220f">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261220g">
 {GA4_SNIPPET}
 </head>
 <body class="page-glow">
