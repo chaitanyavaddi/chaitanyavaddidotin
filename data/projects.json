@@ -1,0 +1,76 @@
+[
+  {
+    "id": "hymnote",
+    "name": "Hymnote",
+    "badge": "Global Multi-Tenant SaaS",
+    "tagline": "Multi-tenant Christian publishing platform with custom domains and automated SEO.",
+    "summary": "Designed, built, and run end-to-end on Django, HTMX, and PostgreSQL. Writers get personal blogs, custom domains, a Discover feed, multilingual scripture tooling, and fast server-rendered pages deployed on Hetzner with Dokploy.",
+    "liveUrl": "https://hymnote.com/",
+    "stack": [
+      "Django",
+      "HTMX",
+      "PostgreSQL",
+      "Hetzner + Dokploy",
+      "Cloudflare"
+    ],
+    "screenshot": "/assets/media/hymnote-home.png",
+    "secondaryScreenshots": [
+      "/assets/media/hymnote-discover.png",
+      "/assets/media/hymnote-blog.png"
+    ],
+    "video": "/assets/media/hymnote-demo.mp4",
+    "poster": "/assets/media/hymnote-poster.jpg",
+    "outcomes": [
+      "Multi-tenant subdomain and custom domain routing",
+      "Automated sitemap, JSON-LD, and clean editorial blog pipeline",
+      "Sub-second server-rendered pages without SPA bloat"
+    ]
+  },
+  {
+    "id": "nescent",
+    "name": "Nescent Seafood",
+    "badge": "New Jersey, USA",
+    "tagline": "Pre-order seafood storefront and multi-role operations platform for New Jersey.",
+    "summary": "Built a complete customer storefront, phone-OTP checkout, pickup and door-delivery scheduling, and staff shipment-tracking portal for a New Jersey seafood business. Live stock verification keeps every 500 g pack order accurate.",
+    "liveUrl": null,
+    "stack": [
+      "Django",
+      "HTMX",
+      "PostgreSQL",
+      "SMS OTP",
+      "Hetzner + Dokploy"
+    ],
+    "screenshot": "/assets/media/nescent-screen.jpg",
+    "secondaryScreenshots": [],
+    "video": "/assets/media/nescent-demo.mp4",
+    "poster": "/assets/media/nescent-poster.jpg",
+    "outcomes": [
+      "Mobile-first storefront with real-time pack stock checks",
+      "Frictionless phone OTP sign-in and automated SMS invoices",
+      "Dedicated staff and admin panels for shipment tracking"
+    ]
+  },
+  {
+    "id": "ufa",
+    "name": "Ultimate Fencing Academy",
+    "badge": "Dayton, New Jersey, USA",
+    "tagline": "Conversion-focused academy site turning local parent searches into booked trial classes.",
+    "summary": "Built and deployed a fast, mobile-first site on Cloudflare Pages for an Olympic-trained fencing academy in Middlesex County, NJ. Structured around clear programs for ages 6+, camp dates, and instant free-class booking CTAs.",
+    "liveUrl": "https://ultimatefencingacademy.com/",
+    "stack": [
+      "Static HTML/CSS",
+      "Cloudflare Pages",
+      "Local SEO",
+      "Conversion UX"
+    ],
+    "screenshot": "/assets/media/ufa-home.png",
+    "secondaryScreenshots": [],
+    "video": "/assets/media/ufa-demo.mp4",
+    "poster": "/assets/media/ufa-poster.jpg",
+    "outcomes": [
+      "Sub-second global edge delivery on Cloudflare Pages",
+      "Clear program breakdown for group classes, private lessons, and camps",
+      "Focused trial-class funnel built for New Jersey parents"
+    ]
+  }
+]

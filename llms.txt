@@ -1,0 +1,44 @@
+# Chaitanya Vaddi
+
+> Senior full-stack Python, Django, FastAPI, HTMX, and AI Systems Engineer based in Hyderabad, India, working directly with founders and businesses in the United States, United Kingdom, Canada, and Western Europe.
+
+Chaitanya Vaddi helps US, UK, Canadian, and European startups and small businesses ship production web applications, SaaS products, and AI agent workflows faster and at a fraction of US agency or full-time US hiring budgets. One senior engineer handles architecture, backend, frontend, automated QA, and cloud deployment with weekly staging demos and fixed-scope quotes.
+
+## Core Positioning
+- Role: Independent Senior Software Engineer & Consulting Developer (7+ years production engineering and QA automation)
+- Primary Markets: United States (primary), United Kingdom, Canada, Western Europe (EU), Remote Worldwide
+- Location & Overlap: Based in Hyderabad, India (UTC+5:30) with dedicated overlap hours for US Eastern (EST/EDT) and European time zones
+- Booking a Call: https://cal.com/chaitanyavaddi/project-enquiry
+- Email: hellochaitanyavaddi@gmail.com
+- Phone / WhatsApp: +91 70139 08751
+- LinkedIn: https://www.linkedin.com/in/vaddichaitanya/
+- GitHub: https://github.com/chaitanyavaddi
+- Website: https://chaitanyavaddi.com/
+
+## Technical Stack
+- Backend: Python, Django, FastAPI, PostgreSQL, Redis, Celery, django-q2
+- Frontend: HTMX, Server-Rendered HTML/CSS, Tailwind CSS, Alpine-free clean interfaces, Vanilla JS
+- AI & Automation: AI agents, RAG knowledge assistants, LLM tool-calling workflows, structured extraction
+- QA & Reliability: Playwright, Cypress, TypeScript, API and database test suites, CI/CD pipelines
+- Infrastructure: Hetzner, Dokploy, Docker, Cloudflare Workers, Cloudflare Pages, DNS, SSL, monitoring
+
+## Featured Shipped Projects
+- **Nescent Seafood (New Jersey, USA)**: Full-stack seafood pre-order storefront and multi-role operations platform built for New Jersey customers. Features 500 g pack catalog, live stock checks, phone OTP login, pickup and door delivery flows, and admin shipment management.
+- **Ultimate Fencing Academy (Dayton, New Jersey, USA)**: High-converting marketing and trial-booking website for an Olympic-trained fencing academy in Middlesex County, NJ, deployed on Cloudflare Pages (https://ultimatefencingacademy.com/).
+- **Hymnote (Global SaaS)**: Multi-tenant Christian blogging and publishing platform with custom domains, Discover feed, automated SEO sitemaps, and multilingual scripture tooling on Django, HTMX, PostgreSQL, and Hetzner/Dokploy (https://hymnote.com/).
+- **Medha LMS**: Multi-tenant learning management system for coaching institutes with courses, quizzes, coding studio, resume builder, and job board (https://github.com/chaitanyavaddi/medhalms).
+- **Milabase**: Coaching center operations platform handling leads, batches, payments, and async notifications (https://www.milabase.com/).
+- **Fasterry**: Open-source FastAPI boilerplate with layered architecture, auth, admin, and Docker (https://github.com/chaitanyavaddi/fasterry).
+- **Writerry**: WhatsApp-based publishing platform built on FastAPI (https://writerry.com/).
+- **Scopy**: Doctor ERP platform built on FastAPI and PostgreSQL for clinical workflows (https://scopy.in/).
+
+## Background
+- 7+ years building and testing production software across Align Technology (Invisalign), Rocketlane, and Telenet Belgium (via Netcracker), plus independent product and client engineering.
+- Writes applications like a senior developer and tests them like an SDET, delivering codebases with automated tests, CI pipelines, documentation, and a 30-day post-launch fix window.
+
+## Key Pages
+- Home: https://chaitanyavaddi.com/
+- Services: https://chaitanyavaddi.com/services.html
+- About: https://chaitanyavaddi.com/about.html
+- Blog: https://chaitanyavaddi.com/blog/
+- Contact & Booking: https://chaitanyavaddi.com/contact.html
