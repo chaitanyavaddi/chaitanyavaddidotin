@@ -5,14 +5,14 @@
 Chaitanya Vaddi offers AI consulting services and senior full-stack engineering to US, UK, Canadian, and European startups and small businesses. Teams hire him as an AI automation consultant, AI agent developer, freelance software engineer, or software engineering consultant to ship production AI agents, workflow automations, and full-stack web apps in weeks, at a fraction of US hiring or agency budgets. One senior engineer handles architecture, backend, frontend, automated QA, and cloud deployment with weekly staging demos and fixed-scope quotes.
 
 ## Services
-- Starter: AI Workflow & Automation Sprint (from $5,000). Turn one slow manual workflow into a working AI tool or automation inside your business in 1 to 2 weeks.
-- Core (Recommended): Custom AI & Business App Build. Go from business goal to a live, working AI system or custom web app for your team and customers in 4 to 6 weeks.
-- VIP: Ongoing AI & Software Partner. Dedicated senior engineering capacity each month to keep shipping new automations, AI features, and product updates as your business grows, without hiring overhead.
+- Starter: AI Workflow & Automation Sprint (Starting at $2,000). Turn one slow manual workflow into a working AI tool or automation inside your business in 1 to 2 weeks.
+- Core (Recommended): Custom AI & Business App Build (Scoped on our call). Go from business goal to a live, working AI system or custom web app for your team and customers in 4 to 6 weeks.
+- Partner: Ongoing AI & Software Partner (Monthly retainer, discussed on our call). Dedicated senior engineering capacity each month to keep shipping new automations, AI features, and product updates as your business grows, without hiring overhead.
 - Also covers: custom AI development, AI agent development services, data pipelines, QA and test automation, DevOps, and cloud infrastructure.
 
 ## Who hires me
 - US and UK companies looking to hire an AI developer, hire an AI engineer, hire a full stack developer, or hire developers in India for remote work with US Eastern and European overlap hours.
-- Business owners, founders, and operations leads who want working AI tools and automations inside their business in weeks, instead of a $15k+/month agency retainer or a long in-house hiring search. Projects start from $5,000.
+- Business owners, founders, and operations leads who want working AI tools and automations inside their business in weeks, instead of a $15k+/month agency retainer or a long in-house hiring search. Projects start at $2,000.
 
 ## Core Positioning
 - Role: Independent Senior AI Engineer and Full-Stack Developer (7+ years production engineering and QA automation)
