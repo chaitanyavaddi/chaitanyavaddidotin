@@ -64,7 +64,7 @@ FOOTER_HTML = """<footer class="site-footer">
           <img class="brand-avatar" src="/assets/img/avatar.webp" alt="Chaitanya Vaddi" width="30" height="30">
           <span>Chaitanya Vaddi</span>
         </a>
-        <p>Senior Python, Django, FastAPI, and AI Systems Engineer based in Hyderabad, India. Working directly with founders and teams across the United States, United Kingdom, Canada, and Western Europe.</p>
+        <p>AI engineer and full-stack builder based in Hyderabad, India, building RAG assistants, AI agents, MCP integrations, and voice AI for businesses. Working directly with founders and teams across the United States, United Kingdom, Canada, and Western Europe.</p>
       </div>
       <div class="footer-cols">
         <div class="footer-col">
@@ -430,7 +430,7 @@ def render_post_page(post):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261220j">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261220k">
 {GA4_SNIPPET}
   <script type="application/ld+json">
 {json_ld}
@@ -526,7 +526,7 @@ def render_blog_index(posts):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261220j">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261220k">
 {GA4_SNIPPET}
 </head>
 <body class="page-glow">

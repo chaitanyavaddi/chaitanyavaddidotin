@@ -13,7 +13,7 @@ ROOT = blog.ROOT
 SITE_URL = blog.SITE_URL
 WORK_OUT = ROOT / "work"
 HIRE_OUT = ROOT / "hire-freelance-ai-developer-india"
-CSS_VERSION = "20261220j"
+CSS_VERSION = "20261220k"
 CAL_URL = "https://cal.com/chaitanyavaddi/project-enquiry"
 MILLER_VIDEO_URL = "https://pz-miller.b-cdn.net/miller-commercial.mp4"
 GALLERY_MANIFEST = Path("/workspace/cg19/gallery-manifest.json")
@@ -23,6 +23,7 @@ PROJECTS = [
     {
         "num": "01",
         "slug": "medha-lms",
+        "ai_terms": ['LLM Integration', 'GPT-4o mini', 'AI Learning Tools'],
         "name": "Medha LMS",
         "client": "Medha EduTech & Digital Medha",
         "year": "2026",
@@ -47,6 +48,7 @@ PROJECTS = [
     {
         "num": "02",
         "slug": "certa-ai-agents",
+        "ai_terms": ['AI Agents', 'Multi-Agent Orchestration', 'LLM Orchestration', 'AWS Bedrock', 'Slack Agents'],
         "name": "Certa AI On-Call & Agent Platform",
         "client": "Certa (certa.ai)",
         "year": "2025-2026",
@@ -70,6 +72,7 @@ PROJECTS = [
     {
         "num": "03",
         "slug": "tunnilo",
+        "ai_terms": ['AI Agents', 'Multi-Agent Orchestration', 'CrewAI', 'Tool Calling', 'MCP Integrations', 'Knowledge Retrieval', 'Human-in-the-Loop', 'Structured Workflows'],
         "name": "Tunnilo",
         "client": "Open-Source Product",
         "year": "2026",
@@ -93,6 +96,7 @@ PROJECTS = [
     {
         "num": "04",
         "slug": "miller",
+        "ai_terms": ['Voice AI', 'Speech-to-Text', 'LLM Integration', 'Structured Outputs', 'LLM Cost Optimization'],
         "name": "Miller",
         "client": "Live SaaS Product",
         "year": "2026",
@@ -315,7 +319,7 @@ HIRE_FAQS = [
     ),
     (
         "How do you make sure AI agents are reliable in production?",
-        "I build production guardrails into every agent: human-in-the-loop approval gates for sensitive write actions, structured tool-call schemas, automatic retries and fallbacks, full execution audit logs, automated test suites, and per-user LLM spend budgets so API bills never spike unexpectedly.",
+        "I build production guardrails into every agent: human-in-the-loop approval gates for sensitive write actions, structured tool-call schemas and structured outputs, automatic retries and fallbacks, full execution audit logs, automated test suites, LLM evals and regression checks on prompts and agent behavior, and per-user LLM spend budgets so API bills never spike unexpectedly.",
     ),
     (
         "Can you work under an NDA?",
@@ -324,6 +328,18 @@ HIRE_FAQS = [
     (
         "How do we get started?",
         "Book a free 20-minute build plan call at https://cal.com/chaitanyavaddi/project-enquiry or email hellochaitanyavaddi@gmail.com with a short note on what you want to build. You will receive a clear written scope, timeline, and fixed-price quote within 24 hours.",
+    ),
+    (
+        "Can you build a RAG knowledge assistant on our company documents?",
+        "Yes. I build production RAG (retrieval-augmented generation) assistants that ingest your PDFs, docs, and knowledge bases, split them into chunks, and retrieve the right passages with hybrid keyword and vector search on vector databases such as pgvector, Pinecone, or Qdrant. Answers are grounded in your sources with citations, which reduces hallucinations, and access rules keep each user or organization limited to the documents they are allowed to see.",
+    ),
+    (
+        "Do you build AI agents with tool calling and MCP integrations?",
+        "Yes. I build AI agents and multi-agent workflows that use tool calling and function calling to act across Slack, email, CRMs, ERPs, and internal APIs, including MCP (Model Context Protocol) servers and tool integrations. Sensitive actions pause for human-in-the-loop approval, and every run is logged for audit.",
+    ),
+    (
+        "Which LLMs and AI models do you work with?",
+        "I integrate OpenAI models (GPT-4o, GPT-4o mini, and the o-series), Anthropic Claude, and Google Gemini, often routed through OpenRouter or AWS Bedrock so you can switch models without a rewrite. I pick the model per task, then use evals, structured outputs, and token cost optimization to keep quality high and costs predictable.",
     ),
 ]
 
@@ -482,7 +498,7 @@ def render_work_index():
     canonical = f"{SITE_URL}/work/"
     og_image = f"{SITE_URL}/assets/work/01-medha-lms.png"
     title = "Best of 50+ Projects | AI Agents, Full-Stack SaaS & QA | Chaitanya Vaddi"
-    desc = "12 featured case studies from 50+ shipped projects: AI agents, AWS Bedrock orchestration, multi-tenant Django and FastAPI SaaS, and enterprise QA frameworks."
+    desc = "12 featured case studies from 50+ shipped projects: AI engineering work such as AI agents, multi-agent platforms, voice AI, and LLM-powered products, plus full-stack SaaS on Django and FastAPI, and enterprise QA frameworks."
 
     item_list = []
     for i, p in enumerate(PROJECTS, start=1):
@@ -585,7 +601,7 @@ def render_work_index():
       </div>
       <h1>Best of 50+ Projects</h1>
       <div class="work-hero-bottom">
-        <p class="work-hero-lead">Real AI systems, multi-agent platforms, full-stack web apps, and enterprise QA frameworks shipped for US, European, and Indian teams.</p>
+        <p class="work-hero-lead">Real AI engineering work: AI agents, multi-agent platforms, voice AI, and LLM-powered products, plus full-stack web apps and enterprise QA frameworks shipped for US, European, and Indian teams.</p>
         <div class="work-filter-bar" role="group" aria-label="Filter projects by category">
           <button class="work-filter-btn is-active" type="button" data-work-filter="all" aria-pressed="true">All (12)</button>
           <button class="work-filter-btn" type="button" data-work-filter="ai" aria-pressed="false">AI Agents &amp; Systems</button>
@@ -637,9 +653,11 @@ def render_case_study(idx, p):
         "url": canonical,
         "image": og_image,
         "dateCreated": p["year"],
-        "author": {"@type": "Person", "name": "Chaitanya Vaddi", "url": f"{SITE_URL}/"},
-        "keywords": ", ".join(p["stack_pills"]),
+        "author": {"@type": "Person", "@id": f"{SITE_URL}/#person", "name": "Chaitanya Vaddi", "url": f"{SITE_URL}/"},
+        "keywords": ", ".join(p["stack_pills"] + p.get("ai_terms", [])),
     }
+    if p.get("ai_terms"):
+        creative_ld["about"] = [{"@type": "Thing", "name": t} for t in p["ai_terms"]]
     if p["external_url"]:
         creative_ld["sameAs"] = p["external_url"]
         if p["schema_type"] == "SoftwareSourceCode":
@@ -661,6 +679,15 @@ def render_case_study(idx, p):
         ext_badge = f'<span class="case-ext-badge">{html.escape(p["external_label"])}</span>'
 
     tags_html = "".join(f"<span>[{html.escape(t)}]</span>" for t in p["tags"])
+    ai_terms_html = ""
+    if p.get("ai_terms"):
+        ai_pills = "".join(f'<span class="pill">{html.escape(t)}</span>' for t in p["ai_terms"])
+        ai_terms_html = (
+            '        <div class="case-ai-terms">\n'
+            '          <span class="hairline-tag">AI engineering</span>\n'
+            f'          <div class="pill-list">{ai_pills}</div>\n'
+            "        </div>"
+        )
     pills_html = "".join(f'<span class="case-stack-pill">{html.escape(s)}</span>' for s in p["stack_pills"])
 
     if p.get("video"):
@@ -758,6 +785,7 @@ def render_case_study(idx, p):
         <div class="case-stack-pills">
           {pills_html}
         </div>
+{ai_terms_html}
       </div>
     </div>
   </div>
@@ -820,7 +848,9 @@ def render_hire_page():
     service_ld = {
         "@context": "https://schema.org",
         "@type": "Service",
-        "name": "Freelance AI Engineer & Fixed-Price AI Development",
+        "name": "Freelance AI Engineer: RAG, AI Agents, MCP, and LLM Integration",
+        "serviceType": ["AI Engineering", "RAG Development", "AI Agent Development", "MCP Development", "LLM Integration", "Voice AI Development", "AI Automation", "Full-Stack AI Application Development"],
+        "knowsAbout": ["RAG (Retrieval-Augmented Generation)", "Vector Databases", "AI Agents", "Multi-Agent Orchestration", "MCP (Model Context Protocol)", "Tool Calling", "LLM Evals", "Voice AI"],
         "description": desc,
         "url": canonical,
         "provider": {
@@ -850,7 +880,7 @@ def render_hire_page():
                 "priceCurrency": "USD",
             },
             "priceCurrency": "USD",
-            "description": "Fixed-price AI workflow sprints starting at $2,000 and scoped custom AI application builds with full GitHub repository and IP ownership from day one.",
+            "description": "Fixed-price AI engineering sprints (RAG assistants, AI agents, MCP and tool-calling integrations, voice AI, workflow automation) starting at $2,000, and scoped custom AI application builds with full GitHub repository and IP ownership from day one.",
             "url": CAL_URL,
         },
     }
@@ -884,8 +914,8 @@ def render_hire_page():
   <section class="subpage-hero">
     <div class="container">
       <nav class="industry-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <span aria-current="page">Hire Freelance AI Developer India</span></nav>
-      <span class="section-eyebrow">Fixed-Price AI Development · Hyderabad, India (UTC+5:30)</span>
-      <h1>Hire a Freelance AI Developer in India for Fixed-Price Projects</h1>
+      <span class="section-eyebrow">Freelance AI Engineer · Fixed-Price AI Development · Hyderabad, India (UTC+5:30)</span>
+      <h1>Hire a Freelance AI Engineer in India for RAG, AI Agents, and Fixed-Price AI Projects</h1>
       <p>{html.escape(desc)}</p>
       <div class="hero-cta-row" style="margin-top:20px;">
         <a class="btn btn-primary btn-lg" href="{CAL_URL}" target="_blank" rel="noopener">Book a free 20-minute build call</a>
