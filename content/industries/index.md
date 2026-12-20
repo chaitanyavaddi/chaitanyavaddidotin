@@ -29,6 +29,21 @@ related_industries:
   - "/industries/insurance-agencies/"
   - "/industries/plumbing-home-services/"
   - "/industries/financial-advisors/"
+  - "/industries/medical-clinics/"
+  - "/industries/accounting-firms/"
+  - "/industries/supply-chain-wholesale/"
+  - "/industries/logistics-freight/"
+  - "/industries/construction/"
+  - "/industries/real-estate/"
+  - "/industries/recruiting-staffing/"
+  - "/industries/hotels-hospitality/"
+  - "/industries/restaurants/"
+  - "/industries/manufacturing/"
+  - "/industries/architecture-design/"
+  - "/industries/field-services/"
+  - "/industries/auto-dealerships/"
+  - "/industries/marketing-agencies/"
+  - "/industries/consulting-firms/"
 related_blog_url: "/blog/ai-consulting-services-for-small-business/"
 service_schema:
   name: "Industry-Specific AI Automation & Software Implementation"
@@ -62,7 +77,7 @@ Every week those leaks stay open, you pay for them twice: once in lost revenue f
 
 ---
 
-## Live Industry Playbooks (18 Industries Live)
+## Live Industry Playbooks (23 Industries Live)
 
 Choose your industry below to see the exact software integrations, 3 concrete $2,000+ workflows, transparent ROI math, and compliance details tailored to how your team actually operates.
 
@@ -175,17 +190,48 @@ Built for contract manufacturers, fabricators, and industrial plants running **E
 - Voice-to-NCR shop-floor quality defect logging and private OEM manual troubleshooting copilots
 - Proactive supplier order-confirmation parsing and production schedule exception alerts
 
+
+### [AI Code Research, FF&E & Project Automation for Architecture & Interior Design Firms](/industries/architecture-design/)
+Built for architecture and interior design studios running **Revit, AutoCAD, ArchiCAD, Monograph, Houzz Pro, Studio Designer, and Asana**.
+- Source-cited municipal zoning, building-code, and permit-checklist research ready for licensed architect review
+- Automated FF&E specification extraction, vendor quote comparison, and client presentation tear sheets
+- Design-meeting transcripts turned into tracked Monograph and Asana revisions plus Additional Service Request flags
+
+### [AI Booking, Route Backfill & Proposal Automation for Field Service, Pest Control & Landscaping](/industries/field-services/)
+Built for pest control, lawn care, and recurring route operators running **FieldRoutes, Aspire, Jobber, ServiceM8, GorillaDesk, and QuickBooks Online**.
+- 24/7 AI lead intake and density-aware recurring service-plan booking matched to your neighborhood route days
+- Automated SMS route-gap and cancellation backfill targeting nearby flexible or overdue accounts
+- Field inspection photo-to-proposal drafting and seasonal renewal follow-up with zero chemical-advice liability
+
+### [AI BDC, Service-Bay & CRM Automation for Auto Dealerships](/industries/auto-dealerships/)
+Built for franchise and independent dealerships running **CDK Global, Reynolds & Reynolds, VinSolutions, DealerSocket, Tekion, and Xtime**.
+- 60-second FTC-safe AI BDC response for AutoTrader, CarGurus, OEM, and web leads with test-drive booking
+- 24/7 fixed-ops service-bay scheduling, recall outreach, and declined-service follow-up synced to Xtime and your DMS
+- TCPA-compliant dormant CRM lead reactivation and financing pre-qualification intake logged straight into your CRM
+
+### [AI Reporting, Onboarding & Campaign QA Automation for Marketing & Digital Agencies](/industries/marketing-agencies/)
+Built for PPC, SEO, paid-social, and full-service agencies running **GoHighLevel, HubSpot, ClickUp, Asana, Looker Studio, Slack, and Notion**.
+- Automated monthly client reporting narratives backed by deterministic GA4, Ads, and CRM API math
+- Closed-Won client onboarding portals, asset chasing, and instant ClickUp/Asana task provisioning
+- Fast prospect audits, tailored proposal drafts, and pre-launch campaign QA checks with strict multi-client isolation
+
+### [AI Knowledge Search, SOW & Utilization Automation for Management & B2B Consulting Firms](/industries/consulting-firms/)
+Built for advisory, strategy, and B2B consulting practices running **HubSpot, Pipedrive, Notion, Harvest, Accelo, Google Workspace, and Microsoft 365**.
+- Private NDA-safe internal knowledge search across past deliverables, SOWs, and sanitized frameworks
+- Discovery-call transcript to tailored SOW, scope-boundary, and project-plan drafting ready for partner review
+- Automated Friday client status briefs and real-time Harvest/Accelo billable-utilization and scope-creep alerts
+
 ---
 
-## Next Industries Launching in Batch 3A
+## Next Industries Launching in Batch 3B (Final 5 Verticals)
 
-We roll out vertical playbooks in focused batches so every guide reflects real software stacks and real operational rules rather than thin filler pages. Next up in Batch 3A:
+We roll out vertical playbooks in focused batches so every guide reflects real software stacks and real operational rules rather than thin filler pages. Next up in our final Batch 3B:
 
-- **Architecture & Interior Design Firms** (Revit, AutoCAD, Houzz Pro, Harvest, Monograph): Automated client brief intake, spec-book compilation, and RFI/submittal tracking.
-- **Field Service, Pest Control & Landscaping** (Jobber, ServiceTitan, FieldRoutes, Aspire): 24/7 recurring-service booking, route-density scheduling, and seasonal renewal follow-up.
-- **Auto Dealerships** (CDK Global, Reynolds & Reynolds, VinSolutions, DealerSocket): 60-second internet lead qualification, test-drive booking, and service-bay recall outreach.
-- **Marketing & Digital Agencies** (HubSpot, GoHighLevel, ClickUp, Asana, Looker Studio): Automated client reporting narratives, onboarding workflows, and speed-to-lead systems.
-- **Management & B2B Consulting Firms** (HubSpot, Salesforce, Notion, Harvest, Slack): Proposal and SOW drafting from discovery calls, research synthesis, and client status reporting.
+- **Mortgage Brokers & Lending** (Encompass, Arive, Jungo, Total Expert, Blend, Floify): Automated borrower document collection, paystub/W-2 verification, 24/7 rate-inquiry intake, and realtor milestone updates.
+- **Veterinary Clinics** (Cornerstone, eVetPractice, AviMark, Shepherd, Covetrus): 24/7 AI reception for urgent vs. wellness triage, vaccine and dental recall reactivation, and soap-note/discharge summary automation.
+- **Coaching, Academies & Training Businesses** (Kajabi, Mindbody, Pike13, GoHighLevel, Stripe): 24/7 trial-class and enrollment booking, parent/student SMS scheduling reminders, and churn-prevention follow-up.
+- **Chiropractic & Physical Therapy Clinics** (Jane App, WebPT, ChiroTouch, SimplePractice): 24/7 new-patient intake and insurance benefits checks, plan-of-care drop-off reactivation, and waitlist backfill.
+- **Roofing Companies** (AccuLynx, JobNimbus, Roofr, CompanyCam, QuickBooks Online): 24/7 storm-damage and inspection booking, insurance supplement documentation prep, and unsold estimate follow-up.
 
 If your business falls into an upcoming vertical, you do not need to wait for the guide to go live. Book a call below and we will map your exact workflow live.
 
