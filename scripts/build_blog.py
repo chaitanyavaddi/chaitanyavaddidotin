@@ -33,6 +33,7 @@ HEADER_HTML = """<header class="site-header">
       <a href="/#projects">Projects</a>
       <a href="/#offers">Ways to work</a>
       <a href="/services.html">Services</a>
+      <a href="/industries/">Industries</a>
       <a href="/about.html">About</a>
       <a href="/blog/" class="active">Blog</a>
       <a href="/contact.html">Contact</a>
@@ -49,6 +50,7 @@ HEADER_HTML = """<header class="site-header">
     <a href="/#projects">Projects</a>
     <a href="/#offers">Ways to work</a>
     <a href="/services.html">Services</a>
+    <a href="/industries/">Industries</a>
     <a href="/about.html">About</a>
     <a href="/blog/">Blog</a>
     <a href="/contact.html">Contact</a>
@@ -71,6 +73,7 @@ FOOTER_HTML = """<footer class="site-footer">
           <h4>Site</h4>
           <a href="/#projects">Shipped Projects</a>
           <a href="/services.html">Services</a>
+          <a href="/industries/">Industries</a>
           <a href="/about.html">About</a>
           <a href="/blog/">Blog</a>
           <a href="/contact.html">Contact</a>
@@ -428,7 +431,7 @@ def render_post_page(post):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261220g">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261220h">
 {GA4_SNIPPET}
   <script type="application/ld+json">
 {json_ld}
@@ -524,7 +527,7 @@ def render_blog_index(posts):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261220g">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261220h">
 {GA4_SNIPPET}
 </head>
 <body class="page-glow">
@@ -548,6 +551,29 @@ def render_blog_index(posts):
 </body>
 </html>"""
 
+def industry_sitemap_entries():
+    """Return (loc, lastmod) for /industries/ and each vertical.
+
+    Both build_blog.py and build_industries.py call write_sitemap, so reading the
+    industry content here keeps either build from dropping the other's URLs.
+    """
+    content = ROOT / "content" / "industries"
+    if not content.exists():
+        return []
+    hub, verticals = [], []
+    for md_path in sorted(content.glob("*.md")):
+        meta, _ = parse_frontmatter(md_path.read_text(encoding="utf-8"))
+        if meta.get("draft") is True:
+            continue
+        slug = meta.get("slug") or md_path.stem
+        lastmod = str(meta.get("last_updated") or TODAY)
+        if md_path.stem == "index" or slug == "industries":
+            hub.append((f"{SITE_URL}/industries/", lastmod))
+        else:
+            verticals.append((f"{SITE_URL}/industries/{slug}/", lastmod))
+    return hub + verticals
+
+
 def write_sitemap(posts):
     static_urls = [
         (f"{SITE_URL}/", TODAY, "1.0"),
@@ -563,6 +589,8 @@ def write_sitemap(posts):
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for loc, lastmod, prio in static_urls:
         lines.append(f"  <url><loc>{loc}</loc><lastmod>{lastmod}</lastmod><priority>{prio}</priority></url>")
+    for loc, lastmod in industry_sitemap_entries():
+        lines.append(f"  <url><loc>{loc}</loc><lastmod>{lastmod}</lastmod><priority>0.8</priority></url>")
     for p in posts:
         loc = f"{SITE_URL}/blog/{p['slug']}/"
         lastmod = str(p.get("updated_at") or p.get("published_at") or TODAY)
