@@ -241,7 +241,7 @@ def render_post_page(post):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261220c">
 {GA4_SNIPPET}
   <script type="application/ld+json">
 {json_ld}
@@ -277,7 +277,7 @@ def render_post_page(post):
   </section>
 </main>
 {FOOTER_HTML}
-<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/main.js?v=20261220c" defer></script>
 </body>
 </html>"""
 
@@ -321,7 +321,7 @@ def render_blog_index(posts):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261220c">
 {GA4_SNIPPET}
 </head>
 <body class="page-glow">
@@ -341,7 +341,7 @@ def render_blog_index(posts):
   </section>
 </main>
 {FOOTER_HTML}
-<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/main.js?v=20261220c" defer></script>
 </body>
 </html>"""
 

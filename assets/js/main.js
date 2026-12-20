@@ -1,42 +1,22 @@
 (() => {
-  // Hero stack logo rotator: a clipped vertical reel that slides through the core stack
-  const rotator = document.querySelector("[data-stack-rotator]");
-  const track = rotator && rotator.querySelector("[data-stack-track]");
-  if (rotator && track) {
-    const logos = Array.from(track.querySelectorAll("[data-stack-logo]"));
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (logos.length > 1) {
-      const firstClone = logos[0].cloneNode(true);
-      firstClone.setAttribute("aria-hidden", "true");
-      track.appendChild(firstClone);
-      let index = 0;
-      // Step by the exact visible height so neighbouring logos never peek in
-      const step = () => rotator.clientHeight;
-      const allLogos = Array.from(track.querySelectorAll("[data-stack-logo]"));
-      const sizeLogos = () => allLogos.forEach((el) => { el.style.height = step() + "px"; });
-      sizeLogos();
-      window.addEventListener("resize", () => {
-        sizeLogos();
-        track.classList.add("no-anim");
-        track.style.transform = "translateY(-" + index * step() + "px)";
-        void track.offsetHeight;
-        track.classList.remove("no-anim");
-      });
-      if (!reduceMotion) window.setInterval(() => {
-        index += 1;
-        track.style.transform = "translateY(-" + index * step() + "px)";
-        if (index === logos.length) {
-          window.setTimeout(() => {
-            track.classList.add("no-anim");
-            track.style.transform = "translateY(0px)";
-            index = 0;
-            void track.offsetHeight;
-            track.classList.remove("no-anim");
-          }, reduceMotion ? 0 : 680);
-        }
-      }, 2300);
-    }
-  }
+  // Hero logo slots: three icon-only tiles inline in the headline, each cross-fading through its own logos
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll("[data-logo-slot]").forEach((slot) => {
+    const logos = Array.from(slot.querySelectorAll(".slot-logo"));
+    if (logos.length < 2 || reduceMotion) return;
+    const interval = parseInt(slot.dataset.interval || "2600", 10);
+    let index = Math.max(0, logos.findIndex((el) => el.classList.contains("is-active")));
+    window.setInterval(() => {
+      const current = logos[index];
+      index = (index + 1) % logos.length;
+      const next = logos[index];
+      current.classList.remove("is-active");
+      current.classList.add("is-exit");
+      next.classList.remove("is-exit");
+      next.classList.add("is-active");
+      window.setTimeout(() => current.classList.remove("is-exit"), 700);
+    }, interval);
+  });
 
   // Solid header background once the page is scrolled
   const header = document.querySelector(".site-header");

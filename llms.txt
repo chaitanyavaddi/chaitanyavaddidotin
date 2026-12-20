@@ -52,3 +52,4 @@ Chaitanya Vaddi offers AI consulting services and senior full-stack engineering 
 - About: https://chaitanyavaddi.com/about.html
 - Blog: https://chaitanyavaddi.com/blog/
 - Contact & Booking: https://chaitanyavaddi.com/contact.html
+
