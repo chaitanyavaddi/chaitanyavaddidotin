@@ -62,7 +62,7 @@ Every week those leaks stay open, you pay for them twice: once in lost revenue f
 
 ---
 
-## Live Industry Playbooks (Batch 1 Complete)
+## Live Industry Playbooks (13 Industries Live)
 
 Choose your industry below to see the exact software integrations, 3 concrete $2,000+ workflows, transparent ROI math, and compliance details tailored to how your team actually operates.
 
@@ -114,17 +114,47 @@ Built for RIAs, wealth managers, and financial planning practices running **Weal
 - New-household onboarding document chase and NIGO prevention for faster asset transfers
 - Quarterly client check-in and life-event outreach drafts ready for 1-click advisor approval
 
+### [AI Receptionist & Clinic Workflow Automation for Medical Clinics](/industries/medical-clinics/)
+Built for primary care, specialty, and multi-provider medical practices running **Athenahealth, DrChrono, Kareo/Tebra, NextGen, Jane App, and Phreesia**.
+- HIPAA-conscious 24/7 AI front-desk phone triage and direct EHR appointment booking
+- Automated prior-authorization and specialist referral packet assembly for fast MA review
+- Patient intake PDF and insurance-card extraction plus automated same-day cancellation waitlist backfill
+
+### [AI Tax, Bookkeeping & Close Automation for Accounting & CPA Firms](/industries/accounting-firms/)
+Built for CPA, tax, and Client Accounting Services (CAS) practices running **QuickBooks Online, Xero, Karbon, Canopy, UltraTax, Drake Tax, and Dext**.
+- Automated client tax-document chasing, PDF classification, and clean workpaper naming
+- Context-aware bookkeeping transaction categorization, receipt matching, and client charge queries
+- Month-end close variance analysis and plain-English client advisory draft reports
+
+### [AI Purchase Order & Inventory Automation for Supply Chain & Wholesale Distributors](/industries/supply-chain-wholesale/)
+Built for B2B wholesalers, importers, and distributors running **NetSuite, SAP Business One, Cin7, Fishbowl, Epicor Prophet 21, and EDI**.
+- Automated email and PDF purchase-order extraction validated straight against live ERP SKUs and contract pricing
+- Dynamic inventory demand forecasting and supplier reorder alerts that prevent stockouts and dead stock
+- Multi-vendor quote normalization and proactive shipment-exception monitoring
+
+### [AI BOL, Track-and-Trace & RFQ Automation for Logistics, Freight & 3PLs](/industries/logistics-freight/)
+Built for freight brokers, forwarders, and 3PLs running **McLeod, Tai TMS, CargoWise, Descartes, Rose Rocket, DAT, and Truckstop**.
+- Vision-powered BOL, signed POD, rate-confirmation, and customs-document data extraction synced to your TMS
+- 24/7 AI carrier check-call and track-and-trace agent with instant exception escalation
+- Sub-2-minute freight quote estimation from email RFQs backed by live lane benchmarks
+
+### [AI Bid Leveling, Procore & AP Automation for Construction & General Contractors](/industries/construction/)
+Built for commercial GCs, design-build firms, and custom builders running **Procore, Buildertrend, CoConstruct, Autodesk Construction Cloud, and Sage 300 CRE**.
+- Automated subcontractor PDF bid leveling and CSI scope-gap detection with source-linked cells
+- 60-second truck-cab voice notes turned into structured Procore and Buildertrend daily field logs and OAC briefs
+- Change-order radar and 3-way AP invoice-to-PO and COI/lien-waiver matching
+
 ---
 
-## Next Industries Launching in Batch 2
+## Next Industries Launching in Batch 2B
 
-We roll out vertical playbooks in focused batches so every guide reflects real software stacks and real operational rules rather than thin filler pages. Next up in Batch 2:
+We roll out vertical playbooks in focused batches so every guide reflects real software stacks and real operational rules rather than thin filler pages. Next up in Batch 2B:
 
-- **Medical Clinics & Healthcare Practices** (Athenahealth, DrChrono, Kareo/Tebra, Jane App): HIPAA-conscious front-desk triage, prior-authorization prep, and waitlist backfill.
-- **Accounting & CPA Firms** (QuickBooks Online, Xero, Karbon, Canopy): Tax-document chasing, transaction categorization, and month-end variance briefs.
 - **Real Estate Brokerages & Teams** (Follow Up Boss, kvCORE, Lofty, Dotloop): 24/7 buyer/seller lead qualification, showing coordination, and transaction checklist automation.
-- **Construction & General Contractors** (Procore, Buildertrend, JobTread, QuickBooks): Bid/takeoff prep, daily field voice logs, and subcontractor COI compliance tracking.
 - **Auto Repair & Service Shops** (Tekmetric, Shop-Ware, Mitchell 1, AutoLeap): 24/7 service bay booking, estimate approval follow-up, and deferred-maintenance reminders.
+- **Recruiting & Staffing Agencies** (Bullhorn, Greenhouse, Lever, Ashby): Candidate screening, resume parsing, and interview scheduling automation.
+- **Marketing & Digital Agencies** (HubSpot, GoHighLevel, ClickUp, Asana): Client reporting automation, onboarding workflows, and lead-response systems.
+- **Manufacturing & Precision Fabrication** (JobBOSS, Epicor, NetSuite, Katana): RFQ quoting from CAD/BOM specs, production scheduling, and quality-log automation.
 
 If your business falls into an upcoming vertical, you do not need to wait for the guide to go live. Book a call below and we will map your exact workflow live.
 
@@ -158,15 +188,3 @@ Want to see how to choose your first AI workflow without wasting budget? Read ou
 Generic AI tools do not understand your dispatch rules, conflict checks, insurance verification steps, Fair Housing guardrails, or the exact database fields inside ServiceTitan, Clio, Dentrix, AppFolio, or Wealthbox. A custom workflow connects directly to the software your team already uses so staff stop copying data between tabs.
 
 ### How much does an industry AI implementation cost?
-A focused Starter AI Workflow & Automation Sprint starts at $2,000 and ships in 1 to 2 weeks on one high-impact bottleneck. Larger multi-workflow systems and custom client portals are scoped on a free 20-minute call, with optional monthly partner retainers for ongoing improvements.
-
-### Do we have to replace our existing software to use AI?
-No. Every automation is built around your current system of record, whether that is ServiceTitan, Housecall Pro, Clio, Dentrix, AppFolio, Shopify, Applied Epic, Wealthbox, or QuickBooks Online. Your team keeps the tools they already know.
-
----
-
-## Get Your Free 30-Day AI Build Plan
-
-Book a free 20-minute call to walk through your current software stack and pick the single highest-ROI workflow to automate first. You will leave with a concrete 30-day build plan you can run with or without me.
-
-**[Book your free 20-minute build plan call](https://cal.com/chaitanyavaddi/project-enquiry)**
