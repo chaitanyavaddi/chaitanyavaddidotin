@@ -62,7 +62,7 @@ Every week those leaks stay open, you pay for them twice: once in lost revenue f
 
 ---
 
-## Live Industry Playbooks (13 Industries Live)
+## Live Industry Playbooks (18 Industries Live)
 
 Choose your industry below to see the exact software integrations, 3 concrete $2,000+ workflows, transparent ROI math, and compliance details tailored to how your team actually operates.
 
@@ -144,17 +144,48 @@ Built for commercial GCs, design-build firms, and custom builders running **Proc
 - 60-second truck-cab voice notes turned into structured Procore and Buildertrend daily field logs and OAC briefs
 - Change-order radar and 3-way AP invoice-to-PO and COI/lien-waiver matching
 
+
+### [AI Agents & Lead Speed Automation for Real Estate Agencies & Brokerages](/industries/real-estate/)
+Built for residential and commercial brokerages running **Follow Up Boss, kvCORE, Lofty, Dotloop, SkySlope, and MLS/IDX**.
+- 60-second Fair-Housing-safe AI SMS and voice lead qualification and showing booking from Zillow Premier and IDX
+- Automated transaction-coordinator contract parsing and deadline tracking inside Dotloop and SkySlope
+- Listing description, CMA brief, and dormant sphere-of-influence follow-up drafts ready for 1-click agent approval
+
+### [AI Screening, Scheduling & Submittal Automation for Recruiting & Staffing Agencies](/industries/recruiting-staffing/)
+Built for direct-hire and contract staffing firms running **Bullhorn, Greenhouse, Lever, Loxo, Crelate, and Vincere**.
+- Objective resume screening, ATS skill enrichment, and dormant silver-medalist rediscovery with human-in-the-loop control
+- Automated SMS interview scheduling, credential and license chasing, and rapid shift-fill outreach
+- Branded client submittal packet and anonymized blind-profile generation in under 30 seconds
+
+### [AI Guest Concierge & Direct-Booking Automation for Hotels & Hospitality](/industries/hotels-hospitality/)
+Built for independent hotels, resorts, and multi-unit hospitality groups running **Cloudbeds, Mews, Opera PMS, Guesty, Hospitable, and Revinate**.
+- 24/7 multilingual WhatsApp, SMS, and web guest concierge connected to live PMS availability and direct checkout links
+- Fast group-booking and wedding RFP draft proposals plus automated pre-arrival upgrade and upsell offers
+- Real-time housekeeping and maintenance dispatch plus cross-channel TripAdvisor and Google review triage
+
+### [AI Phone Receptionist, Catering & Food-Cost Automation for Restaurants & Food Service](/industries/restaurants/)
+Built for independent restaurants, catering kitchens, and multi-unit groups running **Toast POS, Square for Restaurants, OpenTable, SevenRooms, 7shifts, and MarginEdge**.
+- 24/7 AI phone and SMS receptionist booking tables, answering menu and allergen questions safely, and capturing catering leads
+- Automated supplier invoice scanning with same-day food-cost variance alerts for owners and chefs
+- Rapid catering quote drafting and daily Google, Yelp, and OpenTable review response workflows
+
+### [AI RFQ Quoting, Quality & ERP Automation for Manufacturing & Industrial Firms](/industries/manufacturing/)
+Built for contract manufacturers, fabricators, and industrial plants running **ERPNext, Odoo, Katana, SAP, Microsoft Dynamics 365, Tulip, and Salesforce**.
+- Automated RFQ-to-quote estimating from customer BOMs, emails, and specification PDFs with source-linked line items
+- Voice-to-NCR shop-floor quality defect logging and private OEM manual troubleshooting copilots
+- Proactive supplier order-confirmation parsing and production schedule exception alerts
+
 ---
 
-## Next Industries Launching in Batch 2B
+## Next Industries Launching in Batch 3A
 
-We roll out vertical playbooks in focused batches so every guide reflects real software stacks and real operational rules rather than thin filler pages. Next up in Batch 2B:
+We roll out vertical playbooks in focused batches so every guide reflects real software stacks and real operational rules rather than thin filler pages. Next up in Batch 3A:
 
-- **Real Estate Brokerages & Teams** (Follow Up Boss, kvCORE, Lofty, Dotloop): 24/7 buyer/seller lead qualification, showing coordination, and transaction checklist automation.
-- **Auto Repair & Service Shops** (Tekmetric, Shop-Ware, Mitchell 1, AutoLeap): 24/7 service bay booking, estimate approval follow-up, and deferred-maintenance reminders.
-- **Recruiting & Staffing Agencies** (Bullhorn, Greenhouse, Lever, Ashby): Candidate screening, resume parsing, and interview scheduling automation.
-- **Marketing & Digital Agencies** (HubSpot, GoHighLevel, ClickUp, Asana): Client reporting automation, onboarding workflows, and lead-response systems.
-- **Manufacturing & Precision Fabrication** (JobBOSS, Epicor, NetSuite, Katana): RFQ quoting from CAD/BOM specs, production scheduling, and quality-log automation.
+- **Architecture & Interior Design Firms** (Revit, AutoCAD, Houzz Pro, Harvest, Monograph): Automated client brief intake, spec-book compilation, and RFI/submittal tracking.
+- **Field Service, Pest Control & Landscaping** (Jobber, ServiceTitan, FieldRoutes, Aspire): 24/7 recurring-service booking, route-density scheduling, and seasonal renewal follow-up.
+- **Auto Dealerships** (CDK Global, Reynolds & Reynolds, VinSolutions, DealerSocket): 60-second internet lead qualification, test-drive booking, and service-bay recall outreach.
+- **Marketing & Digital Agencies** (HubSpot, GoHighLevel, ClickUp, Asana, Looker Studio): Automated client reporting narratives, onboarding workflows, and speed-to-lead systems.
+- **Management & B2B Consulting Firms** (HubSpot, Salesforce, Notion, Harvest, Slack): Proposal and SOW drafting from discovery calls, research synthesis, and client status reporting.
 
 If your business falls into an upcoming vertical, you do not need to wait for the guide to go live. Book a call below and we will map your exact workflow live.
 
