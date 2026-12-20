@@ -21,8 +21,8 @@
   <meta name="twitter:image" content="https://chaitanyavaddi.com/assets/work/12-fasterry.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261220i">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261220j">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-C2661CSNGT"></script>
   <script>
@@ -78,7 +78,7 @@
 }
   </script>
 </head>
-<body class="work-case-page">
+<body class="page-glow">
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="/">
@@ -154,8 +154,34 @@
 
     <div class="case-canvases">
         <div class="case-canvas-card">
-          <img src="/assets/work/12-fasterry.png" alt="Fasterry open-source FastAPI starter repository on a MacBook" width="1152" height="864" loading="eager" decoding="async">
+          <img src="/assets/work/12-fasterry.png" alt="Fasterry open-source FastAPI starter repository on a MacBook" width="1600" height="1067" loading="eager" decoding="async">
         </div>
+        <section class="case-gallery" aria-label="Fasterry screenshots">
+          <div class="case-gallery-head">
+            <h3>Screenshots</h3>
+            <span class="case-gallery-hint">Click to enlarge</span>
+          </div>
+          <div class="case-gallery-grid">
+          <figure class="case-gallery-item">
+            <button class="case-gallery-btn" type="button" data-zoom-src="/assets/work/gallery/fasterry/01-repo-overview.png" data-zoom-alt="Fasterry GitHub repository overview" aria-label="Enlarge: Open-source Fasterry FastAPI boilerplate repository on GitHub.">
+              <img src="/assets/work/gallery/fasterry/01-repo-overview.png" alt="Fasterry GitHub repository overview" width="2880" height="1800" loading="lazy" decoding="async">
+            </button>
+            <figcaption>Open-source Fasterry FastAPI boilerplate repository on GitHub.</figcaption>
+          </figure>
+          <figure class="case-gallery-item">
+            <button class="case-gallery-btn" type="button" data-zoom-src="/assets/work/gallery/fasterry/02-fastapi-entrypoint.png" data-zoom-alt="Fasterry main.py FastAPI entrypoint source code on GitHub" aria-label="Enlarge: Clean FastAPI application entrypoint with modular routers and static mounts.">
+              <img src="/assets/work/gallery/fasterry/02-fastapi-entrypoint.png" alt="Fasterry main.py FastAPI entrypoint source code on GitHub" width="2880" height="1800" loading="lazy" decoding="async">
+            </button>
+            <figcaption>Clean FastAPI application entrypoint with modular routers and static mounts.</figcaption>
+          </figure>
+          <figure class="case-gallery-item">
+            <button class="case-gallery-btn" type="button" data-zoom-src="/assets/work/gallery/fasterry/03-docker-deployment.png" data-zoom-alt="Fasterry docker-compose.yml deployment configuration on GitHub" aria-label="Enlarge: Docker Compose setup for one-command local and production Python deployments.">
+              <img src="/assets/work/gallery/fasterry/03-docker-deployment.png" alt="Fasterry docker-compose.yml deployment configuration on GitHub" width="2880" height="1800" loading="lazy" decoding="async">
+            </button>
+            <figcaption>Docker Compose setup for one-command local and production Python deployments.</figcaption>
+          </figure>
+          </div>
+        </section>
       <div class="case-spec-card">
         <h3>System Overview &amp; Delivery</h3>
         <div class="case-spec-grid">
@@ -252,6 +278,10 @@
     </div>
   </div>
 </footer>
+<div class="lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <button class="lightbox-close" type="button" data-lightbox-close>Close</button>
+  <img data-lightbox-img src="" alt="Screenshot preview">
+</div>
 <script src="/assets/js/main.js?v=20261220d" defer></script>
 </body>
 </html>

@@ -9,3 +9,4 @@ vibe/
 cv-half-folded.png
 cv-half-folded-trans.png
 walkthroughs/
+__pycache__/

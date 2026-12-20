@@ -13,9 +13,11 @@ ROOT = blog.ROOT
 SITE_URL = blog.SITE_URL
 WORK_OUT = ROOT / "work"
 HIRE_OUT = ROOT / "hire-freelance-ai-developer-india"
-CSS_VERSION = "20261220i"
+CSS_VERSION = "20261220j"
 CAL_URL = "https://cal.com/chaitanyavaddi/project-enquiry"
 MILLER_VIDEO_URL = "https://pz-miller.b-cdn.net/miller-commercial.mp4"
+GALLERY_MANIFEST = Path("/workspace/cg19/gallery-manifest.json")
+GALLERY_DIR = ROOT / "assets" / "work" / "gallery"
 
 PROJECTS = [
     {
@@ -380,11 +382,70 @@ def header_html(active=""):
 </header>"""
 
 
-def render_head(title, desc, canonical, og_image, ld_blocks, include_serif=False):
+def load_galleries():
+    """Map slug -> gallery items with site-relative paths, dimensions, captions, and alt text."""
+    if not GALLERY_MANIFEST.exists():
+        return {}
+    manifest = json.loads(GALLERY_MANIFEST.read_text(encoding="utf-8"))
+    out = {}
+    for slug, entry in manifest.items():
+        items = []
+        for g in entry.get("gallery", []):
+            name = Path(g["file"]).name
+            local = GALLERY_DIR / slug / name
+            if not local.exists():
+                raise SystemExit(f"Missing gallery image: {local}")
+            caption = g.get("caption", "").replace("\u2014", ", ").replace("\u2013", "-")
+            alt = g.get("alt", "").replace("\u2014", ", ").replace("\u2013", "-")
+            w, h = image_size(local)
+            items.append({"src": f"/assets/work/gallery/{slug}/{name}", "caption": caption, "alt": alt, "w": w, "h": h})
+        out[slug] = items
+    return out
+
+
+def image_size(path):
+    """Read PNG width/height from the IHDR chunk so the builder needs no image library."""
+    data = path.read_bytes()[:24]
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
+        return 1600, 1000
+    return int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+
+
+GALLERIES = {}
+
+
+def render_gallery(p):
+    items = GALLERIES.get(p["slug"]) or []
+    if not items:
+        return ""
+    figs = []
+    for it in items:
+        figs.append(f"""          <figure class="case-gallery-item">
+            <button class="case-gallery-btn" type="button" data-zoom-src="{html.escape(it['src'])}" data-zoom-alt="{html.escape(it['alt'])}" aria-label="Enlarge: {html.escape(it['caption'])}">
+              <img src="{html.escape(it['src'])}" alt="{html.escape(it['alt'])}" width="{it['w']}" height="{it['h']}" loading="lazy" decoding="async">
+            </button>
+            <figcaption>{html.escape(it['caption'])}</figcaption>
+          </figure>""")
+    return f"""        <section class="case-gallery" aria-label="{html.escape(p['name'])} screenshots">
+          <div class="case-gallery-head">
+            <h3>Screenshots</h3>
+            <span class="case-gallery-hint">Click to enlarge</span>
+          </div>
+          <div class="case-gallery-grid">
+{chr(10).join(figs)}
+          </div>
+        </section>"""
+
+
+LIGHTBOX_HTML = """<div class="lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <button class="lightbox-close" type="button" data-lightbox-close>Close</button>
+  <img data-lightbox-img src="" alt="Screenshot preview">
+</div>"""
+
+
+def render_head(title, desc, canonical, og_image, ld_blocks):
     fonts = (
-        "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
-        if include_serif
-        else "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
     )
     ld_html = "\n".join(ld_script(b) for b in ld_blocks)
     return f"""<!DOCTYPE html>
@@ -463,13 +524,13 @@ def render_work_index():
         tags_html = "".join(f"<span>[{html.escape(t)}]</span>" for t in p["tags"])
         cats = " ".join(p["categories"])
         if p.get("video"):
-            media_html = f"""<video class="work-card-video" autoplay muted loop playsinline poster="{html.escape(p['image'])}" width="1152" height="864" aria-label="{html.escape(p['image_alt'])}">
+            media_html = f"""<video class="work-card-video" autoplay muted loop playsinline poster="{html.escape(p['image'])}" width="1600" height="1067" aria-label="{html.escape(p['image_alt'])}">
               <source src="{html.escape(p['video'])}" type="video/mp4">
             </video>
-            <img class="work-video-fallback" src="{html.escape(p['image'])}" alt="{html.escape(p['image_alt'])}" width="1152" height="864" loading="lazy" decoding="async">"""
+            <img class="work-video-fallback" src="{html.escape(p['image'])}" alt="{html.escape(p['image_alt'])}" width="1600" height="1067" loading="lazy" decoding="async">"""
         else:
             loading = "eager" if p["num"] in ("01", "02") else "lazy"
-            media_html = f'<img src="{html.escape(p["image"])}" alt="{html.escape(p["image_alt"])}" width="1152" height="864" loading="{loading}" decoding="async">'
+            media_html = f'<img src="{html.escape(p["image"])}" alt="{html.escape(p["image_alt"])}" width="1600" height="1067" loading="{loading}" decoding="async">'
 
         cards.append(f"""      <article class="work-card" data-categories="{html.escape(cats)}">
         <a class="work-card-media-link" href="{slug_url}" aria-label="Read {html.escape(p['name'])} case study">
@@ -509,12 +570,12 @@ def render_work_index():
 })();
 </script>"""
 
-    return f"""{render_head(title, desc, canonical, og_image, ld_blocks, include_serif=True)}
-<body class="work-dark-header">
+    return f"""{render_head(title, desc, canonical, og_image, ld_blocks)}
+<body class="page-glow">
 {header_html("work")}
 <main>
   <section class="work-hero">
-    <div class="work-hero-inner">
+    <div class="work-wrap">
       <div class="work-hero-top">
         <span class="work-hero-kicker">Selected Case Studies / 2020 to 2026</span>
         <a class="work-call-pill" href="{CAL_URL}" target="_blank" rel="noopener">
@@ -536,7 +597,7 @@ def render_work_index():
   </section>
 
   <section class="work-grid-section">
-    <div class="work-grid-wrap">
+    <div class="work-wrap">
       <div class="work-grid">
 {chr(10).join(cards)}
       </div>
@@ -547,8 +608,8 @@ def render_work_index():
           <p>Work directly with one senior engineer. Fixed-scope AI workflow sprints start at $2,000 with full GitHub repository and IP ownership from day one.</p>
         </div>
         <div class="work-bottom-cta-actions">
-          <a class="work-btn-light" href="{CAL_URL}" target="_blank" rel="noopener">Book a 20-minute build call</a>
-          <a class="work-btn-outline-dark" href="/hire-freelance-ai-developer-india/">Fixed-price AI hiring guide</a>
+          <a class="btn btn-primary btn-lg" href="{CAL_URL}" target="_blank" rel="noopener">Book a 20-minute build call</a>
+          <a class="btn btn-secondary btn-lg" href="/hire-freelance-ai-developer-india/">Fixed-price AI hiring guide</a>
         </div>
       </div>
     </div>
@@ -604,17 +665,17 @@ def render_case_study(idx, p):
 
     if p.get("video"):
         primary_canvas = f"""        <div class="case-canvas-card">
-          <video class="case-hero-video" autoplay muted loop playsinline controls poster="{html.escape(p['image'])}" width="1152" height="864" aria-label="{html.escape(p['name'])} official product video">
+          <video class="case-hero-video" autoplay muted loop playsinline controls poster="{html.escape(p['image'])}" width="1600" height="1067" aria-label="{html.escape(p['name'])} official product video">
             <source src="{html.escape(p['video'])}" type="video/mp4">
           </video>
-          <img class="work-video-fallback" src="{html.escape(p['image'])}" alt="{html.escape(p['image_alt'])}" width="1152" height="864">
+          <img class="work-video-fallback" src="{html.escape(p['image'])}" alt="{html.escape(p['image_alt'])}" width="1600" height="1067">
         </div>
         <div class="case-canvas-card">
-          <img src="{html.escape(p['image'])}" alt="{html.escape(p['image_alt'])}" width="1152" height="864" loading="lazy" decoding="async">
+          <img src="{html.escape(p['image'])}" alt="{html.escape(p['image_alt'])}" width="1600" height="1067" loading="lazy" decoding="async">
         </div>"""
     else:
         primary_canvas = f"""        <div class="case-canvas-card">
-          <img src="{html.escape(p['image'])}" alt="{html.escape(p['image_alt'])}" width="1152" height="864" loading="eager" decoding="async">
+          <img src="{html.escape(p['image'])}" alt="{html.escape(p['image_alt'])}" width="1600" height="1067" loading="eager" decoding="async">
         </div>"""
 
     # Two adjacent projects + hire guide
@@ -626,8 +687,8 @@ def render_case_study(idx, p):
         else ""
     )
 
-    return f"""{render_head(title, desc, canonical, og_image, ld_blocks, include_serif=True)}
-<body class="work-case-page">
+    return f"""{render_head(title, desc, canonical, og_image, ld_blocks)}
+<body class="page-glow">
 {header_html("work")}
 <main class="case-shell">
   <div class="case-split">
@@ -672,6 +733,7 @@ def render_case_study(idx, p):
 
     <div class="case-canvases">
 {primary_canvas}
+{render_gallery(p)}
       <div class="case-spec-card">
         <h3>System Overview &amp; Delivery</h3>
         <div class="case-spec-grid">
@@ -725,6 +787,7 @@ def render_case_study(idx, p):
   </section>
 </main>
 {blog.FOOTER_HTML}
+{LIGHTBOX_HTML}
 <script src="/assets/js/main.js?v=20261220d" defer></script>
 </body>
 </html>
@@ -814,7 +877,7 @@ def render_hire_page():
         ]),
     ]
 
-    return f"""{render_head(title, desc, canonical, og_image, ld_blocks, include_serif=False)}
+    return f"""{render_head(title, desc, canonical, og_image, ld_blocks)}
 <body class="page-glow">
 {header_html("services")}
 <main>
@@ -856,6 +919,8 @@ def render_hire_page():
 
 
 def main():
+    global GALLERIES
+    GALLERIES = load_galleries()
     WORK_OUT.mkdir(parents=True, exist_ok=True)
     (WORK_OUT / "index.html").write_text(render_work_index(), encoding="utf-8")
 

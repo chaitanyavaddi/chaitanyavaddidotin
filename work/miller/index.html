@@ -21,8 +21,8 @@
   <meta name="twitter:image" content="https://chaitanyavaddi.com/assets/work/04-miller.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261220i">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261220j">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-C2661CSNGT"></script>
   <script>
@@ -76,7 +76,7 @@
 }
   </script>
 </head>
-<body class="work-case-page">
+<body class="page-glow">
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="/">
@@ -152,14 +152,46 @@
 
     <div class="case-canvases">
         <div class="case-canvas-card">
-          <video class="case-hero-video" autoplay muted loop playsinline controls poster="/assets/work/04-miller.png" width="1152" height="864" aria-label="Miller official product video">
+          <video class="case-hero-video" autoplay muted loop playsinline controls poster="/assets/work/04-miller.png" width="1600" height="1067" aria-label="Miller official product video">
             <source src="https://pz-miller.b-cdn.net/miller-commercial.mp4" type="video/mp4">
           </video>
-          <img class="work-video-fallback" src="/assets/work/04-miller.png" alt="Miller voice AI workspace on a dark studio display" width="1152" height="864">
+          <img class="work-video-fallback" src="/assets/work/04-miller.png" alt="Miller voice AI workspace on a dark studio display" width="1600" height="1067">
         </div>
         <div class="case-canvas-card">
-          <img src="/assets/work/04-miller.png" alt="Miller voice AI workspace on a dark studio display" width="1152" height="864" loading="lazy" decoding="async">
+          <img src="/assets/work/04-miller.png" alt="Miller voice AI workspace on a dark studio display" width="1600" height="1067" loading="lazy" decoding="async">
         </div>
+        <section class="case-gallery" aria-label="Miller screenshots">
+          <div class="case-gallery-head">
+            <h3>Screenshots</h3>
+            <span class="case-gallery-hint">Click to enlarge</span>
+          </div>
+          <div class="case-gallery-grid">
+          <figure class="case-gallery-item">
+            <button class="case-gallery-btn" type="button" data-zoom-src="/assets/work/gallery/miller/01-workspace-hero.png" data-zoom-alt="Miller minimalist daily todo and calendar landing page" aria-label="Enlarge: Miller quiet daily todo and calendar workspace landing page.">
+              <img src="/assets/work/gallery/miller/01-workspace-hero.png" alt="Miller minimalist daily todo and calendar landing page" width="2880" height="1800" loading="lazy" decoding="async">
+            </button>
+            <figcaption>Miller quiet daily todo and calendar workspace landing page.</figcaption>
+          </figure>
+          <figure class="case-gallery-item">
+            <button class="case-gallery-btn" type="button" data-zoom-src="/assets/work/gallery/miller/02-daily-task-list.png" data-zoom-alt="Miller daily task list interface with item detail panel" aria-label="Enlarge: Distraction-free daily task list with quick inspection and calendar scheduling.">
+              <img src="/assets/work/gallery/miller/02-daily-task-list.png" alt="Miller daily task list interface with item detail panel" width="1920" height="1080" loading="lazy" decoding="async">
+            </button>
+            <figcaption>Distraction-free daily task list with quick inspection and calendar scheduling.</figcaption>
+          </figure>
+          <figure class="case-gallery-item">
+            <button class="case-gallery-btn" type="button" data-zoom-src="/assets/work/gallery/miller/03-voice-capture-ui.png" data-zoom-alt="Miller voice capture interface running on a tablet display" aria-label="Enlarge: Groq Whisper voice capture turning spoken notes directly into structured tasks.">
+              <img src="/assets/work/gallery/miller/03-voice-capture-ui.png" alt="Miller voice capture interface running on a tablet display" width="1920" height="1080" loading="lazy" decoding="async">
+            </button>
+            <figcaption>Groq Whisper voice capture turning spoken notes directly into structured tasks.</figcaption>
+          </figure>
+          <figure class="case-gallery-item">
+            <button class="case-gallery-btn" type="button" data-zoom-src="/assets/work/gallery/miller/04-miller-film-frame.png" data-zoom-alt="Miller commercial product film title frame" aria-label="Enlarge: Scene from the Miller product film highlighting calm, fast daily planning.">
+              <img src="/assets/work/gallery/miller/04-miller-film-frame.png" alt="Miller commercial product film title frame" width="1920" height="1080" loading="lazy" decoding="async">
+            </button>
+            <figcaption>Scene from the Miller product film highlighting calm, fast daily planning.</figcaption>
+          </figure>
+          </div>
+        </section>
       <div class="case-spec-card">
         <h3>System Overview &amp; Delivery</h3>
         <div class="case-spec-grid">
@@ -256,6 +288,10 @@
     </div>
   </div>
 </footer>
+<div class="lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <button class="lightbox-close" type="button" data-lightbox-close>Close</button>
+  <img data-lightbox-img src="" alt="Screenshot preview">
+</div>
 <script src="/assets/js/main.js?v=20261220d" defer></script>
 </body>
 </html>

@@ -21,8 +21,8 @@
   <meta name="twitter:image" content="https://chaitanyavaddi.com/assets/work/11-scopy.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261220i">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261220j">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-C2661CSNGT"></script>
   <script>
@@ -76,7 +76,7 @@
 }
   </script>
 </head>
-<body class="work-case-page">
+<body class="page-glow">
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="/">
@@ -152,8 +152,34 @@
 
     <div class="case-canvases">
         <div class="case-canvas-card">
-          <img src="/assets/work/11-scopy.png" alt="Scopy healthcare ERP app displayed on an iPhone" width="1152" height="864" loading="eager" decoding="async">
+          <img src="/assets/work/11-scopy.png" alt="Scopy healthcare ERP app displayed on an iPhone" width="1600" height="1067" loading="eager" decoding="async">
         </div>
+        <section class="case-gallery" aria-label="Scopy screenshots">
+          <div class="case-gallery-head">
+            <h3>Screenshots</h3>
+            <span class="case-gallery-hint">Click to enlarge</span>
+          </div>
+          <div class="case-gallery-grid">
+          <figure class="case-gallery-item">
+            <button class="case-gallery-btn" type="button" data-zoom-src="/assets/work/gallery/scopy/01-booking-hero.png" data-zoom-alt="Scopy healthcare booking platform homepage hero" aria-label="Enlarge: Scopy desktop booking flow for instant online and in-clinic doctor consultations.">
+              <img src="/assets/work/gallery/scopy/01-booking-hero.png" alt="Scopy healthcare booking platform homepage hero" width="2880" height="1800" loading="lazy" decoding="async">
+            </button>
+            <figcaption>Scopy desktop booking flow for instant online and in-clinic doctor consultations.</figcaption>
+          </figure>
+          <figure class="case-gallery-item">
+            <button class="case-gallery-btn" type="button" data-zoom-src="/assets/work/gallery/scopy/02-consultations.png" data-zoom-alt="Scopy medical specialties and online consultation booking section" aria-label="Enlarge: Specialty directory and direct online consultation appointment scheduling.">
+              <img src="/assets/work/gallery/scopy/02-consultations.png" alt="Scopy medical specialties and online consultation booking section" width="2880" height="1800" loading="lazy" decoding="async">
+            </button>
+            <figcaption>Specialty directory and direct online consultation appointment scheduling.</figcaption>
+          </figure>
+          <figure class="case-gallery-item">
+            <button class="case-gallery-btn" type="button" data-zoom-src="/assets/work/gallery/scopy/03-specialties.png" data-zoom-alt="Scopy mobile app preview and feature highlights" aria-label="Enlarge: Mobile companion app experience for video visits, prescriptions, and tracking.">
+              <img src="/assets/work/gallery/scopy/03-specialties.png" alt="Scopy mobile app preview and feature highlights" width="2880" height="1800" loading="lazy" decoding="async">
+            </button>
+            <figcaption>Mobile companion app experience for video visits, prescriptions, and tracking.</figcaption>
+          </figure>
+          </div>
+        </section>
       <div class="case-spec-card">
         <h3>System Overview &amp; Delivery</h3>
         <div class="case-spec-grid">
@@ -250,6 +276,10 @@
     </div>
   </div>
 </footer>
+<div class="lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <button class="lightbox-close" type="button" data-lightbox-close>Close</button>
+  <img data-lightbox-img src="" alt="Screenshot preview">
+</div>
 <script src="/assets/js/main.js?v=20261220d" defer></script>
 </body>
 </html>

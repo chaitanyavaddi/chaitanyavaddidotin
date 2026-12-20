@@ -21,7 +21,7 @@ ROOT = blog.ROOT
 SITE_URL = blog.SITE_URL
 CONTENT_DIR = ROOT / "content" / "industries"
 OUT_DIR = ROOT / "industries"
-CSS_VERSION = "20261220i"
+CSS_VERSION = "20261220j"
 
 
 def _scalar(v):
