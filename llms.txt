@@ -1,14 +1,24 @@
 # Chaitanya Vaddi
 
-> Senior full-stack Python, Django, FastAPI, HTMX, and AI Systems Engineer based in Hyderabad, India, working directly with founders and businesses in the United States, United Kingdom, Canada, and Western Europe.
+> Senior AI engineer, AI agent developer, and full-stack developer based in Hyderabad, India, working directly with founders and businesses in the United States, United Kingdom, Canada, and Western Europe.
 
-Chaitanya Vaddi helps US, UK, Canadian, and European startups and small businesses ship production web applications, SaaS products, and AI agent workflows faster and at a fraction of US agency or full-time US hiring budgets. One senior engineer handles architecture, backend, frontend, automated QA, and cloud deployment with weekly staging demos and fixed-scope quotes.
+Chaitanya Vaddi offers AI consulting services and senior full-stack engineering to US, UK, Canadian, and European startups and small businesses. Teams hire him as an AI automation consultant, AI agent developer, freelance software engineer, or software engineering consultant to ship production AI agents, workflow automations, and full-stack web apps in weeks, at a fraction of US hiring or agency budgets. One senior engineer handles architecture, backend, frontend, automated QA, and cloud deployment with weekly staging demos and fixed-scope quotes.
+
+## Services
+- Starter: AI & Automation Sprint. Turn one manual workflow into a live production AI agent or automation in 1 to 2 weeks.
+- Core (Recommended): Production AI & Full-Stack Build. Go from technical spec to a live, production-ready AI product or full-stack web app in 4 to 6 weeks.
+- VIP: Embedded Senior AI & Full-Stack Engineer. Ongoing senior AI and full-stack engineering embedded in your Slack and repos each month.
+- Also covers: custom AI development, AI agent development services, data pipelines, QA and test automation, DevOps, and cloud infrastructure.
+
+## Who hires me
+- US and UK companies looking to hire an AI developer, hire an AI engineer, hire a full stack developer, or hire developers in India for remote work with US Eastern and European overlap hours.
+- Founders who want one senior engineer instead of an agency retainer or a long in-house hiring search.
 
 ## Core Positioning
-- Role: Independent Senior Software Engineer & Consulting Developer (7+ years production engineering and QA automation)
+- Role: Independent Senior AI Engineer and Full-Stack Developer (7+ years production engineering and QA automation)
 - Primary Markets: United States (primary), United Kingdom, Canada, Western Europe (EU), Remote Worldwide
 - Location & Overlap: Based in Hyderabad, India (UTC+5:30) with dedicated overlap hours for US Eastern (EST/EDT) and European time zones
-- Booking a Call: https://cal.com/chaitanyavaddi/project-enquiry
+- Booking a Call: https://cal.com/chaitanyavaddi/project-enquiry (free 20-minute architecture call)
 - Email: hellochaitanyavaddi@gmail.com
 - Phone / WhatsApp: +91 70139 08751
 - LinkedIn: https://www.linkedin.com/in/vaddichaitanya/

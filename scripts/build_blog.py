@@ -265,11 +265,11 @@ def render_post_page(post):
       </article>
       <div class="cta-box" style="margin-top:56px;">
         <div>
-          <h2>Want a free architecture review of your MVP?</h2>
-          <p>Send your spec, repo, or staging link and I will reply within 24 hours with a short written review of your architecture, stack, and next steps, because most MVPs stall on unclear architecture, not code. No pitch, no obligation.</p>
+          <h2>Need a senior AI and full-stack engineer to ship this in production?</h2>
+          <p>Most US and European teams lose months bouncing between junior freelancers and $15k/month agencies that hand off fragile prototypes. Book a free 20-minute architecture call to leave with a concrete 30-day build plan, because scoping the right stack upfront saves weeks of rework. Replies within 24 hours.</p>
         </div>
         <div class="cta-actions">
-          <a class="btn btn-primary btn-lg" href="https://cal.com/chaitanyavaddi/project-enquiry" target="_blank" rel="noopener">Get my free architecture review</a>
+          <a class="btn btn-primary btn-lg" href="https://cal.com/chaitanyavaddi/project-enquiry" target="_blank" rel="noopener">Book your free 20-minute architecture call</a>
           <a class="btn btn-secondary btn-lg" href="mailto:hellochaitanyavaddi@gmail.com">Email your spec</a>
         </div>
       </div>
@@ -307,8 +307,8 @@ def render_blog_index(posts):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Blog | Python, Django, FastAPI &amp; AI Engineering Notes | Chaitanya Vaddi</title>
-  <meta name="description" content="Practical engineering guides on building production web apps, SaaS MVPs, and AI agent workflows with Python, Django, FastAPI, HTMX, and Cloudflare.">
+  <title>Blog | AI Agent Development &amp; Full-Stack Engineering Notes | Chaitanya Vaddi</title>
+  <meta name="description" content="Practical guides on AI agent development, custom AI development, AI automation, and full-stack web apps with Python, Django, FastAPI, HTMX, and Cloudflare.">
   <link rel="canonical" href="{SITE_URL}/blog/">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
