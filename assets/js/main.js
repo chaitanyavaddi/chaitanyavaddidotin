@@ -166,4 +166,38 @@
       if (e.key === "Escape") close();
     });
   }
+
+  // Miller product video: attach the MP4 only when the card nears the viewport,
+  // so the multi-megabyte file never competes with the initial page load.
+  const lazyVideos = document.querySelectorAll("video.work-card-video, video.case-hero-video");
+  if (lazyVideos.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const startVideo = (video) => {
+      if (video.dataset.loaded) return;
+      video.dataset.loaded = "1";
+      video.querySelectorAll("source[data-src]").forEach((src) => {
+        src.src = src.dataset.src;
+        src.removeAttribute("data-src");
+      });
+      video.load();
+      const p = video.play();
+      if (p && p.catch) p.catch(() => {});
+    };
+    const armVideos = () => {
+      if (!("IntersectionObserver" in window)) {
+        lazyVideos.forEach(startVideo);
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            startVideo(entry.target);
+            io.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: "300px 0px" });
+      lazyVideos.forEach((v) => io.observe(v));
+    };
+    if (document.readyState === "complete") armVideos();
+    else window.addEventListener("load", armVideos, { once: true });
+  }
 })();

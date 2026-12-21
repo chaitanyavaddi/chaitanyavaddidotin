@@ -13,7 +13,7 @@ ROOT = blog.ROOT
 SITE_URL = blog.SITE_URL
 WORK_OUT = ROOT / "work"
 HIRE_OUT = ROOT / "hire-freelance-ai-developer-india"
-CSS_VERSION = "20261220k"
+CSS_VERSION = "20261221a"
 CAL_URL = "https://cal.com/chaitanyavaddi/project-enquiry"
 MILLER_VIDEO_URL = "https://pz-miller.b-cdn.net/miller-commercial.mp4"
 GALLERY_MANIFEST = Path("/workspace/cg19/gallery-manifest.json")
@@ -367,7 +367,7 @@ def header_html(active=""):
     return f"""<header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="/">
-      <img class="brand-avatar" src="/assets/img/avatar.webp" alt="Chaitanya Vaddi" width="30" height="30">
+      <img class="brand-avatar" src="/assets/img/avatar-96.webp" alt="" width="30" height="30">
       <span>Chaitanya Vaddi</span>
     </a>
     <nav class="nav-links" aria-label="Primary">
@@ -485,9 +485,8 @@ def render_head(title, desc, canonical, og_image, ld_blocks):
   <meta name="twitter:title" content="{html.escape(title)}">
   <meta name="twitter:description" content="{html.escape(desc)}">
   <meta name="twitter:image" content="{html.escape(og_image)}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="{fonts}" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/style.css?v={CSS_VERSION}">
 {blog.GA4_SNIPPET}
 {ld_html}
@@ -540,8 +539,8 @@ def render_work_index():
         tags_html = "".join(f"<span>[{html.escape(t)}]</span>" for t in p["tags"])
         cats = " ".join(p["categories"])
         if p.get("video"):
-            media_html = f"""<video class="work-card-video" autoplay muted loop playsinline poster="{html.escape(p['image'])}" width="1600" height="1067" aria-label="{html.escape(p['image_alt'])}">
-              <source src="{html.escape(p['video'])}" type="video/mp4">
+            media_html = f"""<video preload="none" class="work-card-video" autoplay muted loop playsinline poster="{html.escape(p['image'])}" width="1600" height="1067" aria-label="{html.escape(p['image_alt'])}">
+              <source data-src="{html.escape(p['video'])}" type="video/mp4">
             </video>
             <img class="work-video-fallback" src="{html.escape(p['image'])}" alt="{html.escape(p['image_alt'])}" width="1600" height="1067" loading="lazy" decoding="async">"""
         else:
@@ -632,7 +631,7 @@ def render_work_index():
   </section>
 </main>
 {blog.FOOTER_HTML}
-<script src="/assets/js/main.js?v=20261220d" defer></script>
+<script src="/assets/js/main.js?v=20261221a" defer></script>
 {filter_js}
 </body>
 </html>
@@ -692,8 +691,8 @@ def render_case_study(idx, p):
 
     if p.get("video"):
         primary_canvas = f"""        <div class="case-canvas-card">
-          <video class="case-hero-video" autoplay muted loop playsinline controls poster="{html.escape(p['image'])}" width="1600" height="1067" aria-label="{html.escape(p['name'])} official product video">
-            <source src="{html.escape(p['video'])}" type="video/mp4">
+          <video preload="none" class="case-hero-video" autoplay muted loop playsinline controls poster="{html.escape(p['image'])}" width="1600" height="1067" aria-label="{html.escape(p['name'])} official product video">
+            <source data-src="{html.escape(p['video'])}" type="video/mp4">
           </video>
           <img class="work-video-fallback" src="{html.escape(p['image'])}" alt="{html.escape(p['image_alt'])}" width="1600" height="1067">
         </div>
@@ -816,7 +815,7 @@ def render_case_study(idx, p):
 </main>
 {blog.FOOTER_HTML}
 {LIGHTBOX_HTML}
-<script src="/assets/js/main.js?v=20261220d" defer></script>
+<script src="/assets/js/main.js?v=20261221a" defer></script>
 </body>
 </html>
 """
@@ -942,7 +941,7 @@ def render_hire_page():
   </section>
 </main>
 {blog.FOOTER_HTML}
-<script src="/assets/js/main.js?v=20261220d" defer></script>
+<script src="/assets/js/main.js?v=20261221a" defer></script>
 </body>
 </html>
 """

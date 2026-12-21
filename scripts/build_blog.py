@@ -26,7 +26,7 @@ GA4_SNIPPET = """  <!-- Google tag (gtag.js) -->
 HEADER_HTML = """<header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="/">
-      <img class="brand-avatar" src="/assets/img/avatar.webp" alt="Chaitanya Vaddi" width="30" height="30">
+      <img class="brand-avatar" src="/assets/img/avatar-96.webp" alt="" width="30" height="30">
       <span>Chaitanya Vaddi</span>
     </a>
     <nav class="nav-links" aria-label="Primary">
@@ -61,14 +61,14 @@ FOOTER_HTML = """<footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-brand">
         <a class="brand" href="/">
-          <img class="brand-avatar" src="/assets/img/avatar.webp" alt="Chaitanya Vaddi" width="30" height="30">
+          <img class="brand-avatar" src="/assets/img/avatar-96.webp" alt="" width="30" height="30">
           <span>Chaitanya Vaddi</span>
         </a>
         <p>AI engineer and full-stack builder based in Hyderabad, India, building RAG assistants, AI agents, MCP integrations, and voice AI for businesses. Working directly with founders and teams across the United States, United Kingdom, Canada, and Western Europe.</p>
       </div>
       <div class="footer-cols">
         <div class="footer-col">
-          <h4>Site</h4>
+          <p class="footer-col-title">Site</p>
           <a href="/work/">Work</a>
           <a href="/services">Services</a>
           <a href="/hire-freelance-ai-developer-india/">Hire AI Developer</a>
@@ -78,14 +78,14 @@ FOOTER_HTML = """<footer class="site-footer">
           <a href="/contact">Contact</a>
         </div>
         <div class="footer-col">
-          <h4>Connect</h4>
+          <p class="footer-col-title">Connect</p>
           <a href="https://cal.com/chaitanyavaddi/project-enquiry" target="_blank" rel="noopener">Get a build plan</a>
           <a href="mailto:hellochaitanyavaddi@gmail.com">hellochaitanyavaddi@gmail.com</a>
           <a href="https://github.com/chaitanyavaddi" target="_blank" rel="noopener">GitHub</a>
           <a href="https://www.linkedin.com/in/vaddichaitanya/" target="_blank" rel="noopener">LinkedIn</a>
         </div>
         <div class="footer-col">
-          <h4>Policies</h4>
+          <p class="footer-col-title">Policies</p>
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
           <a href="/refunds">Refunds</a>
@@ -427,10 +427,9 @@ def render_post_page(post):
   <meta name="twitter:title" content="{html.escape(seo_title)}">
   <meta name="twitter:description" content="{html.escape(meta_desc)}">
   <meta name="twitter:image" content="{html.escape(og_image)}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261220k">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261221a">
 {GA4_SNIPPET}
   <script type="application/ld+json">
 {json_ld}
@@ -466,7 +465,7 @@ def render_post_page(post):
   </section>
 </main>
 {FOOTER_HTML}
-<script src="/assets/js/main.js?v=20261220d" defer></script>
+<script src="/assets/js/main.js?v=20261221a" defer></script>
 </body>
 </html>"""
 
@@ -523,10 +522,9 @@ def render_blog_index(posts):
   <meta property="og:url" content="{SITE_URL}/blog/">
   <meta property="og:title" content="Blog | Chaitanya Vaddi">
   <meta property="og:description" content="Practical engineering guides on shipping Python, Django, FastAPI, HTMX, and AI systems.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261220k">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261221a">
 {GA4_SNIPPET}
 </head>
 <body class="page-glow">
@@ -546,7 +544,7 @@ def render_blog_index(posts):
   </section>
 </main>
 {FOOTER_HTML}
-<script src="/assets/js/main.js?v=20261220d" defer></script>
+<script src="/assets/js/main.js?v=20261221a" defer></script>
 </body>
 </html>"""
 

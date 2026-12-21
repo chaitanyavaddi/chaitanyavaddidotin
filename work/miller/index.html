@@ -19,10 +19,9 @@
   <meta name="twitter:title" content="Miller Case Study (2026) | Chaitanya Vaddi">
   <meta name="twitter:description" content="Quiet daily todo and calendar workspace with Groq Whisper voice AI, OpenRouter structured decisioning, and per-user LLM spend budgets.">
   <meta name="twitter:image" content="https://chaitanyavaddi.com/assets/work/04-miller.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261220k">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261221a">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-C2661CSNGT"></script>
   <script>
@@ -103,7 +102,7 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="/">
-      <img class="brand-avatar" src="/assets/img/avatar.webp" alt="Chaitanya Vaddi" width="30" height="30">
+      <img class="brand-avatar" src="/assets/img/avatar-96.webp" alt="" width="30" height="30">
       <span>Chaitanya Vaddi</span>
     </a>
     <nav class="nav-links" aria-label="Primary">
@@ -175,13 +174,13 @@
 
     <div class="case-canvases">
         <div class="case-canvas-card">
-          <video class="case-hero-video" autoplay muted loop playsinline controls poster="/assets/work/04-miller.png" width="1600" height="1067" aria-label="Miller official product video">
-            <source src="https://pz-miller.b-cdn.net/miller-commercial.mp4" type="video/mp4">
+          <video preload="none" class="case-hero-video" autoplay muted loop playsinline controls poster="/assets/work/04-miller.webp" width="1600" height="1067" aria-label="Miller official product video">
+            <source data-src="https://pz-miller.b-cdn.net/miller-commercial.mp4" type="video/mp4">
           </video>
-          <img class="work-video-fallback" src="/assets/work/04-miller.png" alt="Miller voice AI workspace on a dark studio display" width="1600" height="1067">
+          <img class="work-video-fallback" src="/assets/work/04-miller.webp" alt="Miller voice AI workspace on a dark studio display" width="1600" height="1067" srcset="/assets/work/04-miller-800.webp 800w, /assets/work/04-miller.webp 1600w" sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) calc(50vw - 40px), 560px">
         </div>
         <div class="case-canvas-card">
-          <img src="/assets/work/04-miller.png" alt="Miller voice AI workspace on a dark studio display" width="1600" height="1067" loading="lazy" decoding="async">
+          <img src="/assets/work/04-miller.webp" alt="Miller voice AI workspace on a dark studio display" width="1600" height="1067" loading="lazy" decoding="async" srcset="/assets/work/04-miller-800.webp 800w, /assets/work/04-miller.webp 1600w" sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) calc(50vw - 40px), 560px">
         </div>
         <section class="case-gallery" aria-label="Miller screenshots">
           <div class="case-gallery-head">
@@ -276,14 +275,14 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <a class="brand" href="/">
-          <img class="brand-avatar" src="/assets/img/avatar.webp" alt="Chaitanya Vaddi" width="30" height="30">
+          <img class="brand-avatar" src="/assets/img/avatar-96.webp" alt="" width="30" height="30">
           <span>Chaitanya Vaddi</span>
         </a>
         <p>AI engineer and full-stack builder based in Hyderabad, India, building RAG assistants, AI agents, MCP integrations, and voice AI for businesses. Working directly with founders and teams across the United States, United Kingdom, Canada, and Western Europe.</p>
       </div>
       <div class="footer-cols">
         <div class="footer-col">
-          <h4>Site</h4>
+          <p class="footer-col-title">Site</p>
           <a href="/work/">Work</a>
           <a href="/services">Services</a>
           <a href="/hire-freelance-ai-developer-india/">Hire AI Developer</a>
@@ -293,14 +292,14 @@
           <a href="/contact">Contact</a>
         </div>
         <div class="footer-col">
-          <h4>Connect</h4>
+          <p class="footer-col-title">Connect</p>
           <a href="https://cal.com/chaitanyavaddi/project-enquiry" target="_blank" rel="noopener">Get a build plan</a>
           <a href="mailto:hellochaitanyavaddi@gmail.com">hellochaitanyavaddi@gmail.com</a>
           <a href="https://github.com/chaitanyavaddi" target="_blank" rel="noopener">GitHub</a>
           <a href="https://www.linkedin.com/in/vaddichaitanya/" target="_blank" rel="noopener">LinkedIn</a>
         </div>
         <div class="footer-col">
-          <h4>Policies</h4>
+          <p class="footer-col-title">Policies</p>
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
           <a href="/refunds">Refunds</a>
@@ -319,6 +318,6 @@
   <button class="lightbox-close" type="button" data-lightbox-close>Close</button>
   <img data-lightbox-img src="" alt="Screenshot preview">
 </div>
-<script src="/assets/js/main.js?v=20261220d" defer></script>
+<script src="/assets/js/main.js?v=20261221a" defer></script>
 </body>
 </html>

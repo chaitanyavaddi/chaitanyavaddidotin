@@ -19,10 +19,9 @@
   <meta name="twitter:title" content="Best of 50+ Projects | AI Agents, Full-Stack SaaS &amp; QA | Chaitanya Vaddi">
   <meta name="twitter:description" content="12 featured case studies from 50+ shipped projects: AI engineering work such as AI agents, multi-agent platforms, voice AI, and LLM-powered products, plus full-stack SaaS on Django and FastAPI, and enterprise QA frameworks.">
   <meta name="twitter:image" content="https://chaitanyavaddi.com/assets/work/01-medha-lms.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261220k">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261221a">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-C2661CSNGT"></script>
   <script>
@@ -280,7 +279,7 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="/">
-      <img class="brand-avatar" src="/assets/img/avatar.webp" alt="Chaitanya Vaddi" width="30" height="30">
+      <img class="brand-avatar" src="/assets/img/avatar-96.webp" alt="" width="30" height="30">
       <span>Chaitanya Vaddi</span>
     </a>
     <nav class="nav-links" aria-label="Primary">
@@ -337,7 +336,7 @@
       <div class="work-grid">
       <article class="work-card" data-categories="ai saas">
         <a class="work-card-media-link" href="/work/medha-lms/" aria-label="Read Medha LMS case study">
-          <img src="/assets/work/01-medha-lms.png" alt="Medha LMS Coding Labs IDE displayed on a studio monitor" width="1600" height="1067" loading="eager" decoding="async">
+          <img src="/assets/work/01-medha-lms.webp" alt="Medha LMS Coding Labs IDE displayed on a studio monitor" width="1600" height="1067" loading="eager" decoding="async" srcset="/assets/work/01-medha-lms-800.webp 800w, /assets/work/01-medha-lms.webp 1600w" sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) calc(50vw - 40px), 560px">
         </a>
         <div class="work-card-meta">
           <h2 class="work-card-title"><a href="/work/medha-lms/">Medha LMS</a><span class="work-card-year">2026</span></h2>
@@ -351,7 +350,7 @@
       </article>
       <article class="work-card" data-categories="ai">
         <a class="work-card-media-link" href="/work/certa-ai-agents/" aria-label="Read Certa AI On-Call &amp; Agent Platform case study">
-          <img src="/assets/work/02-certa-ai-agents.png" alt="Certa enterprise platform displayed on a dark studio monitor" width="1600" height="1067" loading="eager" decoding="async">
+          <img src="/assets/work/02-certa-ai-agents.webp" alt="Certa enterprise platform displayed on a dark studio monitor" width="1600" height="1067" loading="eager" decoding="async" srcset="/assets/work/02-certa-ai-agents-800.webp 800w, /assets/work/02-certa-ai-agents.webp 1600w" sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) calc(50vw - 40px), 560px">
         </a>
         <div class="work-card-meta">
           <h2 class="work-card-title"><a href="/work/certa-ai-agents/">Certa AI On-Call &amp; Agent Platform</a><span class="work-card-year">2025-2026</span></h2>
@@ -365,7 +364,7 @@
       </article>
       <article class="work-card" data-categories="ai saas">
         <a class="work-card-media-link" href="/work/tunnilo/" aria-label="Read Tunnilo case study">
-          <img src="/assets/work/03-tunnilo.png" alt="Tunnilo open-source multi-agent repository on a MacBook" width="1600" height="1067" loading="lazy" decoding="async">
+          <img src="/assets/work/03-tunnilo.webp" alt="Tunnilo open-source multi-agent repository on a MacBook" width="1600" height="1067" loading="lazy" decoding="async" srcset="/assets/work/03-tunnilo-800.webp 800w, /assets/work/03-tunnilo.webp 1600w" sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) calc(50vw - 40px), 560px">
         </a>
         <div class="work-card-meta">
           <h2 class="work-card-title"><a href="/work/tunnilo/">Tunnilo</a><span class="work-card-year">2026</span></h2>
@@ -379,10 +378,10 @@
       </article>
       <article class="work-card" data-categories="ai saas">
         <a class="work-card-media-link" href="/work/miller/" aria-label="Read Miller case study">
-          <video class="work-card-video" autoplay muted loop playsinline poster="/assets/work/04-miller.png" width="1600" height="1067" aria-label="Miller voice AI workspace on a dark studio display">
-              <source src="https://pz-miller.b-cdn.net/miller-commercial.mp4" type="video/mp4">
+          <video preload="none" class="work-card-video" autoplay muted loop playsinline poster="/assets/work/04-miller.webp" width="1600" height="1067" aria-label="Miller voice AI workspace on a dark studio display">
+              <source data-src="https://pz-miller.b-cdn.net/miller-commercial.mp4" type="video/mp4">
             </video>
-            <img class="work-video-fallback" src="/assets/work/04-miller.png" alt="Miller voice AI workspace on a dark studio display" width="1600" height="1067" loading="lazy" decoding="async">
+            <img class="work-video-fallback" src="/assets/work/04-miller.webp" alt="Miller voice AI workspace on a dark studio display" width="1600" height="1067" loading="lazy" decoding="async" srcset="/assets/work/04-miller-800.webp 800w, /assets/work/04-miller.webp 1600w" sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) calc(50vw - 40px), 560px">
         </a>
         <div class="work-card-meta">
           <h2 class="work-card-title"><a href="/work/miller/">Miller</a><span class="work-card-year">2026</span></h2>
@@ -396,7 +395,7 @@
       </article>
       <article class="work-card" data-categories="qa">
         <a class="work-card-media-link" href="/work/align-technology-emit/" aria-label="Read Align Technology: EMIT case study">
-          <img src="/assets/work/05-align-technology-emit.png" alt="Align Technology desktop platform on a MacBook" width="1600" height="1067" loading="lazy" decoding="async">
+          <img src="/assets/work/05-align-technology-emit.webp" alt="Align Technology desktop platform on a MacBook" width="1600" height="1067" loading="lazy" decoding="async" srcset="/assets/work/05-align-technology-emit-800.webp 800w, /assets/work/05-align-technology-emit.webp 1600w" sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) calc(50vw - 40px), 560px">
         </a>
         <div class="work-card-meta">
           <h2 class="work-card-title"><a href="/work/align-technology-emit/">Align Technology: EMIT</a><span class="work-card-year">2024</span></h2>
@@ -410,7 +409,7 @@
       </article>
       <article class="work-card" data-categories="saas">
         <a class="work-card-media-link" href="/work/nescent-seafood/" aria-label="Read Nescent Seafood case study">
-          <img src="/assets/work/06-nescent-seafood.png" alt="Nescent Seafood pre-order storefront displayed on a MacBook" width="1600" height="1067" loading="lazy" decoding="async">
+          <img src="/assets/work/06-nescent-seafood.webp" alt="Nescent Seafood pre-order storefront displayed on a MacBook" width="1600" height="1067" loading="lazy" decoding="async" srcset="/assets/work/06-nescent-seafood-800.webp 800w, /assets/work/06-nescent-seafood.webp 1600w" sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) calc(50vw - 40px), 560px">
         </a>
         <div class="work-card-meta">
           <h2 class="work-card-title"><a href="/work/nescent-seafood/">Nescent Seafood</a><span class="work-card-year">2026</span></h2>
@@ -424,7 +423,7 @@
       </article>
       <article class="work-card" data-categories="saas">
         <a class="work-card-media-link" href="/work/hymnote/" aria-label="Read Hymnote case study">
-          <img src="/assets/work/07-hymnote.png" alt="Hymnote multi-tenant publishing platform displayed on an iPhone" width="1600" height="1067" loading="lazy" decoding="async">
+          <img src="/assets/work/07-hymnote.webp" alt="Hymnote multi-tenant publishing platform displayed on an iPhone" width="1600" height="1067" loading="lazy" decoding="async" srcset="/assets/work/07-hymnote-800.webp 800w, /assets/work/07-hymnote.webp 1600w" sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) calc(50vw - 40px), 560px">
         </a>
         <div class="work-card-meta">
           <h2 class="work-card-title"><a href="/work/hymnote/">Hymnote</a><span class="work-card-year">2025-2026</span></h2>
@@ -438,7 +437,7 @@
       </article>
       <article class="work-card" data-categories="saas">
         <a class="work-card-media-link" href="/work/ultimate-fencing-academy/" aria-label="Read Ultimate Fencing Academy case study">
-          <img src="/assets/work/08-ultimate-fencing-academy.png" alt="Ultimate Fencing Academy website on a MacBook" width="1600" height="1067" loading="lazy" decoding="async">
+          <img src="/assets/work/08-ultimate-fencing-academy.webp" alt="Ultimate Fencing Academy website on a MacBook" width="1600" height="1067" loading="lazy" decoding="async" srcset="/assets/work/08-ultimate-fencing-academy-800.webp 800w, /assets/work/08-ultimate-fencing-academy.webp 1600w" sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) calc(50vw - 40px), 560px">
         </a>
         <div class="work-card-meta">
           <h2 class="work-card-title"><a href="/work/ultimate-fencing-academy/">Ultimate Fencing Academy</a><span class="work-card-year">2025-2026</span></h2>
@@ -452,7 +451,7 @@
       </article>
       <article class="work-card" data-categories="qa">
         <a class="work-card-media-link" href="/work/rocketlane/" aria-label="Read Rocketlane case study">
-          <img src="/assets/work/09-rocketlane.png" alt="Rocketlane customer onboarding platform on a studio display" width="1600" height="1067" loading="lazy" decoding="async">
+          <img src="/assets/work/09-rocketlane.webp" alt="Rocketlane customer onboarding platform on a studio display" width="1600" height="1067" loading="lazy" decoding="async" srcset="/assets/work/09-rocketlane-800.webp 800w, /assets/work/09-rocketlane.webp 1600w" sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) calc(50vw - 40px), 560px">
         </a>
         <div class="work-card-meta">
           <h2 class="work-card-title"><a href="/work/rocketlane/">Rocketlane</a><span class="work-card-year">2022</span></h2>
@@ -466,7 +465,7 @@
       </article>
       <article class="work-card" data-categories="qa">
         <a class="work-card-media-link" href="/work/telenet-belgium/" aria-label="Read Telenet Belgium case study">
-          <img src="/assets/work/10-telenet-belgium.png" alt="Telenet Belgium web platform on a dark studio display" width="1600" height="1067" loading="lazy" decoding="async">
+          <img src="/assets/work/10-telenet-belgium.webp" alt="Telenet Belgium web platform on a dark studio display" width="1600" height="1067" loading="lazy" decoding="async" srcset="/assets/work/10-telenet-belgium-800.webp 800w, /assets/work/10-telenet-belgium.webp 1600w" sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) calc(50vw - 40px), 560px">
         </a>
         <div class="work-card-meta">
           <h2 class="work-card-title"><a href="/work/telenet-belgium/">Telenet Belgium</a><span class="work-card-year">2020</span></h2>
@@ -480,7 +479,7 @@
       </article>
       <article class="work-card" data-categories="saas">
         <a class="work-card-media-link" href="/work/scopy/" aria-label="Read Scopy case study">
-          <img src="/assets/work/11-scopy.png" alt="Scopy healthcare ERP app displayed on an iPhone" width="1600" height="1067" loading="lazy" decoding="async">
+          <img src="/assets/work/11-scopy.webp" alt="Scopy healthcare ERP app displayed on an iPhone" width="1600" height="1067" loading="lazy" decoding="async" srcset="/assets/work/11-scopy-800.webp 800w, /assets/work/11-scopy.webp 1600w" sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) calc(50vw - 40px), 560px">
         </a>
         <div class="work-card-meta">
           <h2 class="work-card-title"><a href="/work/scopy/">Scopy</a><span class="work-card-year">2024-2025</span></h2>
@@ -494,7 +493,7 @@
       </article>
       <article class="work-card" data-categories="saas">
         <a class="work-card-media-link" href="/work/fasterry/" aria-label="Read Fasterry case study">
-          <img src="/assets/work/12-fasterry.png" alt="Fasterry open-source FastAPI starter repository on a MacBook" width="1600" height="1067" loading="lazy" decoding="async">
+          <img src="/assets/work/12-fasterry.webp" alt="Fasterry open-source FastAPI starter repository on a MacBook" width="1600" height="1067" loading="lazy" decoding="async" srcset="/assets/work/12-fasterry-800.webp 800w, /assets/work/12-fasterry.webp 1600w" sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) calc(50vw - 40px), 560px">
         </a>
         <div class="work-card-meta">
           <h2 class="work-card-title"><a href="/work/fasterry/">Fasterry</a><span class="work-card-year">2024-2025</span></h2>
@@ -526,14 +525,14 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <a class="brand" href="/">
-          <img class="brand-avatar" src="/assets/img/avatar.webp" alt="Chaitanya Vaddi" width="30" height="30">
+          <img class="brand-avatar" src="/assets/img/avatar-96.webp" alt="" width="30" height="30">
           <span>Chaitanya Vaddi</span>
         </a>
         <p>AI engineer and full-stack builder based in Hyderabad, India, building RAG assistants, AI agents, MCP integrations, and voice AI for businesses. Working directly with founders and teams across the United States, United Kingdom, Canada, and Western Europe.</p>
       </div>
       <div class="footer-cols">
         <div class="footer-col">
-          <h4>Site</h4>
+          <p class="footer-col-title">Site</p>
           <a href="/work/">Work</a>
           <a href="/services">Services</a>
           <a href="/hire-freelance-ai-developer-india/">Hire AI Developer</a>
@@ -543,14 +542,14 @@
           <a href="/contact">Contact</a>
         </div>
         <div class="footer-col">
-          <h4>Connect</h4>
+          <p class="footer-col-title">Connect</p>
           <a href="https://cal.com/chaitanyavaddi/project-enquiry" target="_blank" rel="noopener">Get a build plan</a>
           <a href="mailto:hellochaitanyavaddi@gmail.com">hellochaitanyavaddi@gmail.com</a>
           <a href="https://github.com/chaitanyavaddi" target="_blank" rel="noopener">GitHub</a>
           <a href="https://www.linkedin.com/in/vaddichaitanya/" target="_blank" rel="noopener">LinkedIn</a>
         </div>
         <div class="footer-col">
-          <h4>Policies</h4>
+          <p class="footer-col-title">Policies</p>
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
           <a href="/refunds">Refunds</a>
@@ -565,7 +564,7 @@
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=20261220d" defer></script>
+<script src="/assets/js/main.js?v=20261221a" defer></script>
 <script>
 (function () {
   var buttons = document.querySelectorAll("[data-work-filter]");

@@ -21,7 +21,7 @@ ROOT = blog.ROOT
 SITE_URL = blog.SITE_URL
 CONTENT_DIR = ROOT / "content" / "industries"
 OUT_DIR = ROOT / "industries"
-CSS_VERSION = "20261220k"
+CSS_VERSION = "20261221a"
 
 
 def _scalar(v):
@@ -220,9 +220,8 @@ def head_html(title, desc, canonical, image, og_type, ld_blocks):
   <meta name="twitter:title" content="{e(title)}">
   <meta name="twitter:description" content="{e(desc)}">
   <meta name="twitter:image" content="{e(image)}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/style.css?v={CSS_VERSION}">
 {blog.GA4_SNIPPET}
 {''.join(ld_script(b) for b in ld_blocks)}</head>
@@ -231,7 +230,7 @@ def head_html(title, desc, canonical, image, og_type, ld_blocks):
 
 
 FOOT_HTML = f"""{blog.FOOTER_HTML}
-<script src="/assets/js/main.js?v=20261220d" defer></script>
+<script src="/assets/js/main.js?v=20261221a" defer></script>
 </body>
 </html>
 """
