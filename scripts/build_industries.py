@@ -263,6 +263,8 @@ def render_cards(verticals):
     cards = []
     for v in verticals:
         thumb = site_relative(v.get("hero_image") or v.get("og_image") or "")
+        if thumb.endswith(".png") and (ROOT / (thumb[:-4] + ".webp").lstrip("/")).exists():
+            thumb = thumb[:-4] + ".webp"
         thumb_html = ""
         if thumb:
             thumb_html = (f'<span class="blog-card-thumb"><img src="{html.escape(thumb, quote=True)}" '

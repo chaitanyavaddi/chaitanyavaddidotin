@@ -520,10 +520,13 @@ def render_post_page(post):
   <meta name="twitter:image" content="{html.escape(og_image)}">
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/style.css?v={CSS_VERSION}">
+{hero_preload}  <link rel="stylesheet" href="/assets/css/style.css?v={CSS_VERSION}">
 {GA4_SNIPPET}
   <script type="application/ld+json">
 {json_ld}
+  </script>
+  <script type="application/ld+json">
+{bc_ld}
   </script>
 {faq_script}</head>
 <body class="page-glow">
@@ -776,7 +779,7 @@ def main():
         post = dict(meta)
         post["slug"] = slug
         post["title"] = meta.get("title") or slug.replace("-", " ").title()
-        post["body_html"] = markdown_to_html(body)
+        post["body_html"] = markdown_to_html(body, hero_eager=True)
         post["faqs"] = extract_faq(body)
         posts.append(post)
     posts.sort(key=lambda p: str(p.get("published_at") or ""), reverse=True)
