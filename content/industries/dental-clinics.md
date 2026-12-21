@@ -126,7 +126,7 @@ You own 100% of the custom workflow logic running on your clinic's accounts, wit
 - **Real production delivery:** Shipped live production software for US and global businesses including **Ultimate Fencing Academy** (Dayton, NJ), **Nescent Seafood** (New Jersey), and **Hymnote** (`hymnote.com`).
 - **Real monthly capacity limits:** Because every practice schedule and software bridge needs careful hands-on verification, I only take a few new clinic builds each month.
 
-See how we also build tailored AI systems for other local service businesses, including [AI dispatch and reception workflows for HVAC companies](/industries/hvac/) and [conflict-safe AI legal intake for law firms](/industries/law-firms/). You can also browse our [industry AI automation hub](/industries/), explore our [full AI and custom software services](/services.html), or read our [2026 guide to AI consulting services for small business](/blog/ai-consulting-services-for-small-business/).
+See how we also build tailored AI systems for other local service businesses, including [AI dispatch and reception workflows for HVAC companies](/industries/hvac/) and [conflict-safe AI legal intake for law firms](/industries/law-firms/). You can also browse our [industry AI automation hub](/industries/), explore our [full AI and custom software services](/services), or read our [2026 guide to AI consulting services for small business](/blog/ai-consulting-services-for-small-business/).
 
 ---
 

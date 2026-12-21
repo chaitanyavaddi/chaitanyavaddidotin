@@ -181,4 +181,4 @@ Book a free 20-minute workflow mapping call. We will review your PIMS, call over
 - [AI Receptionist & Recall Automation for Dental Clinics](/industries/dental-clinics/)
 - [AI Booking & Care-Plan Automation for Chiropractic & Physical Therapy](/industries/chiropractic-pt/)
 - [Small Business AI Consulting Services Guide (2026)](/blog/ai-consulting-services-for-small-business/)
-- [View All AI & Custom Software Services](/services.html)
+- [View All AI & Custom Software Services](/services)

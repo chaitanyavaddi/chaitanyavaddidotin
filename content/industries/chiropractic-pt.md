@@ -179,4 +179,4 @@ Book a free 20-minute workflow mapping call. We will look at your EMR, intake fl
 - [AI Receptionist & Recall Automation for Dental Clinics](/industries/dental-clinics/)
 - [AI Triage Reception & SOAP Automation for Veterinary Clinics](/industries/veterinary-clinics/)
 - [Small Business AI Consulting Services Guide (2026)](/blog/ai-consulting-services-for-small-business/)
-- [View All AI & Custom Software Services](/services.html)
+- [View All AI & Custom Software Services](/services)

@@ -276,7 +276,7 @@ I work directly with business owners and operations leaders across the US, UK, C
 - **Nescent Seafood (NJ):** Custom order operations and inventory workflows built for high-velocity daily fulfillment.
 - **Hymnote (hymnote.com):** Full production consumer software platform designed, built, and scaled end to end.
 
-Want to see how to choose your first AI workflow without wasting budget? Read our [Small Business AI Consulting Guide (2026)](/blog/ai-consulting-services-for-small-business/) or review all [AI & Custom Software Services](/services.html).
+Want to see how to choose your first AI workflow without wasting budget? Read our [Small Business AI Consulting Guide (2026)](/blog/ai-consulting-services-for-small-business/) or review all [AI & Custom Software Services](/services).
 
 ---
 

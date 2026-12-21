@@ -173,4 +173,4 @@ Book a free 20-minute call to walk through your Toast POS, Square, OpenTable, Se
 
 [Book Your 20-Minute AI Workflow Call](https://cal.com/chaitanyavaddi/project-enquiry)
 
-*Explore related playbooks: [Hotels & Hospitality AI Automation](/industries/hotels-hospitality/) | [E-commerce Brands AI Automation](/industries/ecommerce/) | [Supply Chain & Wholesale AI Automation](/industries/supply-chain-wholesale/) | [All Industry Playbooks](/industries/) | [Small Business AI Consulting Guide (2026)](/blog/ai-consulting-services-for-small-business/) | [All Services](/services.html)*
+*Explore related playbooks: [Hotels & Hospitality AI Automation](/industries/hotels-hospitality/) | [E-commerce Brands AI Automation](/industries/ecommerce/) | [Supply Chain & Wholesale AI Automation](/industries/supply-chain-wholesale/) | [All Industry Playbooks](/industries/) | [Small Business AI Consulting Guide (2026)](/blog/ai-consulting-services-for-small-business/) | [All Services](/services)*

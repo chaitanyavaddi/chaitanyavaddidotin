@@ -13,7 +13,7 @@ ROOT = blog.ROOT
 SITE_URL = blog.SITE_URL
 WORK_OUT = ROOT / "work"
 HIRE_OUT = ROOT / "hire-freelance-ai-developer-india"
-CSS_VERSION = "20261221a"
+CSS_VERSION = "20261221b"
 CAL_URL = "https://cal.com/chaitanyavaddi/project-enquiry"
 MILLER_VIDEO_URL = "https://pz-miller.b-cdn.net/miller-commercial.mp4"
 GALLERY_MANIFEST = Path("/workspace/cg19/gallery-manifest.json")
@@ -430,6 +430,25 @@ def image_size(path):
 GALLERIES = {}
 
 
+def work_webp(png_path):
+    """Return WebP path for a work mockup or gallery PNG if the .webp file exists on disk."""
+    if png_path.endswith(".png"):
+        cand = png_path[:-4] + ".webp"
+        if (ROOT / cand.lstrip("/")).exists():
+            return cand
+    return png_path
+
+
+def work_srcset(png_path):
+    """Return srcset + sizes attributes for a 1600w work card mockup."""
+    w = work_webp(png_path)
+    if png_path.endswith(".png"):
+        w800 = png_path[:-4] + "-800.webp"
+        if (ROOT / w800.lstrip("/")).exists():
+            return f' srcset="{w800} 800w, {w} 1600w" sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) calc(50vw - 40px), 560px"'
+    return ""
+
+
 def render_gallery(p):
     items = GALLERIES.get(p["slug"]) or []
     if not items:
@@ -437,8 +456,8 @@ def render_gallery(p):
     figs = []
     for it in items:
         figs.append(f"""          <figure class="case-gallery-item">
-            <button class="case-gallery-btn" type="button" data-zoom-src="{html.escape(it['src'])}" data-zoom-alt="{html.escape(it['alt'])}" aria-label="Enlarge: {html.escape(it['caption'])}">
-              <img src="{html.escape(it['src'])}" alt="{html.escape(it['alt'])}" width="{it['w']}" height="{it['h']}" loading="lazy" decoding="async">
+            <button class="case-gallery-btn" type="button" data-zoom-src="{html.escape(work_webp(it['src']))}" data-zoom-alt="{html.escape(it['alt'])}" aria-label="Enlarge: {html.escape(it['caption'])}">
+              <img src="{html.escape(work_webp(it['src']))}" alt="{html.escape(it['alt'])}" width="{it['w']}" height="{it['h']}" loading="lazy" decoding="async">
             </button>
             <figcaption>{html.escape(it['caption'])}</figcaption>
           </figure>""")
@@ -460,9 +479,6 @@ LIGHTBOX_HTML = """<div class="lightbox" data-lightbox role="dialog" aria-modal=
 
 
 def render_head(title, desc, canonical, og_image, ld_blocks):
-    fonts = (
-        "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
-    )
     ld_html = "\n".join(ld_script(b) for b in ld_blocks)
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -539,13 +555,13 @@ def render_work_index():
         tags_html = "".join(f"<span>[{html.escape(t)}]</span>" for t in p["tags"])
         cats = " ".join(p["categories"])
         if p.get("video"):
-            media_html = f"""<video preload="none" class="work-card-video" autoplay muted loop playsinline poster="{html.escape(p['image'])}" width="1600" height="1067" aria-label="{html.escape(p['image_alt'])}">
+            media_html = f"""<video preload="none" class="work-card-video" autoplay muted loop playsinline poster="{html.escape(work_webp(p['image']))}" width="1600" height="1067" aria-label="{html.escape(p['image_alt'])}">
               <source data-src="{html.escape(p['video'])}" type="video/mp4">
             </video>
-            <img class="work-video-fallback" src="{html.escape(p['image'])}" alt="{html.escape(p['image_alt'])}" width="1600" height="1067" loading="lazy" decoding="async">"""
+            <img class="work-video-fallback" src="{html.escape(work_webp(p['image']))}" alt="{html.escape(p['image_alt'])}" width="1600" height="1067" loading="lazy" decoding="async"{work_srcset(p['image'])}>"""
         else:
             loading = "eager" if p["num"] in ("01", "02") else "lazy"
-            media_html = f'<img src="{html.escape(p["image"])}" alt="{html.escape(p["image_alt"])}" width="1600" height="1067" loading="{loading}" decoding="async">'
+            media_html = f'<img src="{html.escape(work_webp(p["image"]))}" alt="{html.escape(p["image_alt"])}" width="1600" height="1067" loading="{loading}" decoding="async"{work_srcset(p["image"])}>'
 
         cards.append(f"""      <article class="work-card" data-categories="{html.escape(cats)}">
         <a class="work-card-media-link" href="{slug_url}" aria-label="Read {html.escape(p['name'])} case study">
@@ -691,17 +707,17 @@ def render_case_study(idx, p):
 
     if p.get("video"):
         primary_canvas = f"""        <div class="case-canvas-card">
-          <video preload="none" class="case-hero-video" autoplay muted loop playsinline controls poster="{html.escape(p['image'])}" width="1600" height="1067" aria-label="{html.escape(p['name'])} official product video">
+          <video preload="none" class="case-hero-video" autoplay muted loop playsinline controls poster="{html.escape(work_webp(p['image']))}" width="1600" height="1067" aria-label="{html.escape(p['name'])} official product video">
             <source data-src="{html.escape(p['video'])}" type="video/mp4">
           </video>
-          <img class="work-video-fallback" src="{html.escape(p['image'])}" alt="{html.escape(p['image_alt'])}" width="1600" height="1067">
+          <img class="work-video-fallback" src="{html.escape(work_webp(p['image']))}" alt="{html.escape(p['image_alt'])}" width="1600" height="1067"{work_srcset(p['image'])}>
         </div>
         <div class="case-canvas-card">
-          <img src="{html.escape(p['image'])}" alt="{html.escape(p['image_alt'])}" width="1600" height="1067" loading="lazy" decoding="async">
+          <img src="{html.escape(work_webp(p['image']))}" alt="{html.escape(p['image_alt'])}" width="1600" height="1067" loading="lazy" decoding="async"{work_srcset(p['image'])}>
         </div>"""
     else:
         primary_canvas = f"""        <div class="case-canvas-card">
-          <img src="{html.escape(p['image'])}" alt="{html.escape(p['image_alt'])}" width="1600" height="1067" loading="eager" decoding="async">
+          <img src="{html.escape(work_webp(p['image']))}" alt="{html.escape(p['image_alt'])}" width="1600" height="1067" loading="eager" fetchpriority="high" decoding="async"{work_srcset(p['image'])}>
         </div>"""
 
     # Two adjacent projects + hire guide

@@ -174,4 +174,4 @@ Book a free 20-minute call to walk through your Cloudbeds, Mews, Opera PMS, or G
 
 [Book Your 20-Minute AI Workflow Call](https://cal.com/chaitanyavaddi/project-enquiry)
 
-*Explore related playbooks: [Restaurants & Food Service AI Automation](/industries/restaurants/) | [Property Management AI Automation](/industries/property-management/) | [E-commerce Brands AI Automation](/industries/ecommerce/) | [All Industry Playbooks](/industries/) | [Small Business AI Consulting Guide (2026)](/blog/ai-consulting-services-for-small-business/) | [All Services](/services.html)*
+*Explore related playbooks: [Restaurants & Food Service AI Automation](/industries/restaurants/) | [Property Management AI Automation](/industries/property-management/) | [E-commerce Brands AI Automation](/industries/ecommerce/) | [All Industry Playbooks](/industries/) | [Small Business AI Consulting Guide (2026)](/blog/ai-consulting-services-for-small-business/) | [All Services](/services)*

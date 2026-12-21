@@ -130,7 +130,7 @@ You own 100% of the code, rules, and prompts running inside your firm's accounts
 - **Audit-ready accuracy and privacy:** Zero-data-retention AI endpoints, human-approval queues before ledger posting, and clean file logs designed around real CPA quality-control standards.
 - **Dedicated monthly build slots:** Because I build and verify every workflow hands-on, I take only a limited number of new firm builds each month so your workflows are tested thoroughly before tax season or month-end close.
 
-If your firm also advises or works closely with related professional practices, see our guides for [financial advisors automating meeting prep and onboarding](/industries/financial-advisors/), [law firms running conflict-safe legal intake](/industries/law-firms/), and [insurance agencies streamlining renewal and COI workflows](/industries/insurance-agencies/). You can also browse all verticals on our [industry AI automation hub](/industries/), explore our [full AI and custom software services](/services.html), or read our [2026 small business AI consulting guide](/blog/ai-consulting-services-for-small-business/).
+If your firm also advises or works closely with related professional practices, see our guides for [financial advisors automating meeting prep and onboarding](/industries/financial-advisors/), [law firms running conflict-safe legal intake](/industries/law-firms/), and [insurance agencies streamlining renewal and COI workflows](/industries/insurance-agencies/). You can also browse all verticals on our [industry AI automation hub](/industries/), explore our [full AI and custom software services](/services), or read our [2026 small business AI consulting guide](/blog/ai-consulting-services-for-small-business/).
 
 ---
 

@@ -173,4 +173,4 @@ Book a free 20-minute call to walk through your ERPNext, Odoo, Katana, SAP, or D
 
 [Book Your 20-Minute AI Workflow Call](https://cal.com/chaitanyavaddi/project-enquiry)
 
-*Explore related playbooks: [Supply Chain & Wholesale AI Automation](/industries/supply-chain-wholesale/) | [Logistics, Freight & 3PL AI Automation](/industries/logistics-freight/) | [Construction & General Contractors AI Automation](/industries/construction/) | [All Industry Playbooks](/industries/) | [Small Business AI Consulting Guide (2026)](/blog/ai-consulting-services-for-small-business/) | [All Services](/services.html)*
+*Explore related playbooks: [Supply Chain & Wholesale AI Automation](/industries/supply-chain-wholesale/) | [Logistics, Freight & 3PL AI Automation](/industries/logistics-freight/) | [Construction & General Contractors AI Automation](/industries/construction/) | [All Industry Playbooks](/industries/) | [Small Business AI Consulting Guide (2026)](/blog/ai-consulting-services-for-small-business/) | [All Services](/services)*

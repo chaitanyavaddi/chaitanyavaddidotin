@@ -126,7 +126,7 @@ You own 100% of the workflows, prompts, and code. Everything runs on your own ac
 - **Built for real office teams:** Every workflow includes clear human-approval guardrails for high-ticket quotes, live audit logs, and a plain-English walkthrough video for your dispatchers.
 - **Real capacity limits:** Because I build every system hands-on, I only take a few new client builds each month so every launch gets dedicated testing before going live on your phone lines.
 
-If you also run or advise other service businesses, see how we tailor workflows for [law firms needing conflict-safe legal intake](/industries/law-firms/) and [dental clinics automating front-desk bookings](/industries/dental-clinics/). You can also browse all verticals on our [industry AI automation hub](/industries/), explore our [full AI and custom software services](/services.html), or read our [2026 small business AI consulting guide](/blog/ai-consulting-services-for-small-business/).
+If you also run or advise other service businesses, see how we tailor workflows for [law firms needing conflict-safe legal intake](/industries/law-firms/) and [dental clinics automating front-desk bookings](/industries/dental-clinics/). You can also browse all verticals on our [industry AI automation hub](/industries/), explore our [full AI and custom software services](/services), or read our [2026 small business AI consulting guide](/blog/ai-consulting-services-for-small-business/).
 
 ---
 

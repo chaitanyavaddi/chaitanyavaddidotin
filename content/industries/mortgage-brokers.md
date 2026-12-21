@@ -184,4 +184,4 @@ Book a free 20-minute workflow mapping call. We will look at your Encompass, Ari
 - [AI Meeting Prep & Onboarding for Financial Advisors](/industries/financial-advisors/)
 - [AI Quote Intake & Renewal Automation for Insurance Agencies](/industries/insurance-agencies/)
 - [Small Business AI Consulting Services Guide (2026)](/blog/ai-consulting-services-for-small-business/)
-- [View All AI & Custom Software Services](/services.html)
+- [View All AI & Custom Software Services](/services)

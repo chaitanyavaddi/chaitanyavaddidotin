@@ -126,7 +126,7 @@ You own 100% of the code, prompts, and automation logic running inside your firm
 - **Real production track record:** Shipped live production systems for US and global businesses including **Ultimate Fencing Academy** (Dayton, NJ), **Nescent Seafood** (New Jersey), and **Hymnote** (`hymnote.com`).
 - **Real monthly capacity limits:** Because every firm's intake rules and conflict checks require careful hands-on testing, I only take a small number of new builds each month.
 
-Explore how we build specialized operational workflows for other service businesses, including [AI dispatch and reception workflows for HVAC companies](/industries/hvac/) and [AI front-desk and recall automation for dental clinics](/industries/dental-clinics/). You can also visit our [industry AI automation hub](/industries/), review our [AI and custom software services](/services.html), or read our [2026 guide to AI consulting services for small business](/blog/ai-consulting-services-for-small-business/).
+Explore how we build specialized operational workflows for other service businesses, including [AI dispatch and reception workflows for HVAC companies](/industries/hvac/) and [AI front-desk and recall automation for dental clinics](/industries/dental-clinics/). You can also visit our [industry AI automation hub](/industries/), review our [AI and custom software services](/services), or read our [2026 guide to AI consulting services for small business](/blog/ai-consulting-services-for-small-business/).
 
 ---
 

@@ -97,7 +97,7 @@ They redesign real workflows around AI instead of bolting generic chatbots onto 
 
 ---
 
-{{walkthrough: /assets/blog/ai-consulting-services-for-small-business/walkthrough.html | Interactive 6-Slide Walkthrough: Small Business AI Consulting}}
+{{walkthrough: /assets/blog/ai-consulting-services-for-small-business/walkthrough | Interactive 6-Slide Walkthrough: Small Business AI Consulting}}
 
 ## Chapter 2: What AI Consulting Services Actually Include (No Jargon Breakdown)
 
@@ -156,7 +156,7 @@ Shipping a demo takes an afternoon.
 
 Shipping a system your staff actually trusts on a busy Monday morning takes automated testing, clean error alerts, plain-English training videos, and full code ownership.
 
-When we build systems at [chaitanyavaddi.com](/services.html), every delivery includes automated QA checks, clear documentation, and a 30-day post-launch support window so nothing gets left half-finished.
+When we build systems at [chaitanyavaddi.com](/services), every delivery includes automated QA checks, clear documentation, and a 30-day post-launch support window so nothing gets left half-finished.
 
 > **Key Takeaway:** Never pay for "AI strategy" detached from working software. Good AI consulting combines plain-English ROI scoping, real tool integrations, custom build work, and hands-on team rollout.
 
@@ -207,7 +207,7 @@ This is why so many US, UK, Canadian, and European owners now work directly with
 
 You skip the agency markup, talk directly to the person building your system, and start small so the project proves its own ROI.
 
-Here is how transparent, milestone-based pricing looks in 2026 (including our exact structure on [chaitanyavaddi.com/services.html](/services.html)):
+Here is how transparent, milestone-based pricing looks in 2026 (including our exact structure on [chaitanyavaddi.com/services](/services)):
 
 | Engagement Tier | Typical 2026 Investment | Build Timeline | Best Fit For |
 | :--- | :--- | :--- | :--- |
@@ -313,7 +313,7 @@ For example, look at two real US client projects we built and shipped:
 - **Ultimate Fencing Academy (Dayton, New Jersey, USA):** Built a sub-second, conversion-focused website on Cloudflare Pages structured around local parent searches, clear program breakdowns, and instant free trial-class bookings.
 - **Hymnote ([hymnote.com](https://hymnote.com/)):** Designed, built, and run an entire multi-tenant publishing SaaS platform with custom domains, automated SEO sitemaps, and multilingual tooling on Django, PostgreSQL, and Cloudflare.
 
-You can see the full background and shipped work on the [About page](/about.html).
+You can see the full background and shipped work on the [About page](/about).
 
 | Workflow Type | Typical Time Saved | Starting Scope | Expected Payback Window |
 | :--- | :--- | :--- | :--- |
@@ -503,8 +503,8 @@ You need one high-leverage workflow automated cleanly, safely, and fast, because
 
 Projects start at **$2,000** for a focused 1 to 2 week Starter Sprint, with larger custom AI systems and ongoing partner retainers scoped transparently on our call.
 
-**[Book your free 20-minute build plan call here](https://cal.com/chaitanyavaddi/project-enquiry)** (or reach out directly on the [Contact page](/contact.html)).
+**[Book your free 20-minute build plan call here](https://cal.com/chaitanyavaddi/project-enquiry)** (or reach out directly on the [Contact page](/contact)).
 
 You will leave our 20-minute call with a plain-English 30-day rollout plan tailored to your exact business, whether we work together or not, and I reply to every inquiry within 24 hours.
 
-Want to explore more first? Review the full service breakdown on [Services](/services.html), see my background and shipped client systems on [About](/about.html), or browse upcoming guides on the [Blog](/blog/).
+Want to explore more first? Review the full service breakdown on [Services](/services), see my background and shipped client systems on [About](/about), or browse upcoming guides on the [Blog](/blog/).

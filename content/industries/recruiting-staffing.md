@@ -175,4 +175,4 @@ Book a free 20-minute call to review your Bullhorn, Greenhouse, Lever, Loxo, or 
 
 [Book Your 20-Minute AI Workflow Call](https://cal.com/chaitanyavaddi/project-enquiry)
 
-*Explore related playbooks: [Law Firms AI Automation](/industries/law-firms/) | [Medical Clinics AI Automation](/industries/medical-clinics/) | [Accounting & CPA Firms AI Automation](/industries/accounting-firms/) | [All Industry Playbooks](/industries/) | [Small Business AI Consulting Guide (2026)](/blog/ai-consulting-services-for-small-business/) | [All Services](/services.html)*
+*Explore related playbooks: [Law Firms AI Automation](/industries/law-firms/) | [Medical Clinics AI Automation](/industries/medical-clinics/) | [Accounting & CPA Firms AI Automation](/industries/accounting-firms/) | [All Industry Playbooks](/industries/) | [Small Business AI Consulting Guide (2026)](/blog/ai-consulting-services-for-small-business/) | [All Services](/services)*

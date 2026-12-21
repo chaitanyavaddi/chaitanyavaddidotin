@@ -180,4 +180,4 @@ Book a free 20-minute workflow mapping call. We will review your AccuLynx or Job
 - [AI Bid Leveling & Field Automation for Construction & General Contractors](/industries/construction/)
 - [AI Emergency Dispatch & Booking for Plumbing & Home Services](/industries/plumbing-home-services/)
 - [Small Business AI Consulting Services Guide (2026)](/blog/ai-consulting-services-for-small-business/)
-- [View All AI & Custom Software Services](/services.html)
+- [View All AI & Custom Software Services](/services)

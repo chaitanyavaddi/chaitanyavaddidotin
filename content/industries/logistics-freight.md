@@ -130,7 +130,7 @@ You own 100% of the code, connectors, and prompts running under your own account
 - **Built for real brokerage guardrails:** Carrier-fraud awareness, margin floor checks before quoting, OS&D exception flags, and clean audit logs for every driver call and document.
 - **Focused monthly build capacity:** Because I build and test every TMS integration hands-on, I only take a few new client builds each month so every workflow launches cleanly without disrupting active freight.
 
-If your business also supports wholesale distribution, DTC fulfillment, or jobsite material logistics, explore our related guides for [supply chain and wholesale distributors](/industries/supply-chain-wholesale/), [e-commerce and Shopify brands](/industries/ecommerce/), and [construction and general contractors](/industries/construction/). You can also browse all verticals on our [industry AI automation hub](/industries/), view our [full AI and custom software services](/services.html), or read our [2026 small business AI consulting guide](/blog/ai-consulting-services-for-small-business/).
+If your business also supports wholesale distribution, DTC fulfillment, or jobsite material logistics, explore our related guides for [supply chain and wholesale distributors](/industries/supply-chain-wholesale/), [e-commerce and Shopify brands](/industries/ecommerce/), and [construction and general contractors](/industries/construction/). You can also browse all verticals on our [industry AI automation hub](/industries/), view our [full AI and custom software services](/services), or read our [2026 small business AI consulting guide](/blog/ai-consulting-services-for-small-business/).
 
 ---
 

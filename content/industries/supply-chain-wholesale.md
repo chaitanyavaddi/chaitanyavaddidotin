@@ -128,7 +128,7 @@ You own 100% of the code, validation rules, and connectors running on your own a
 - **Deterministic ERP guardrails:** Every order workflow checks SKU existence, pack sizes, and customer pricing rules before writing to your ERP, with clean human-approval queues for exceptions.
 - **Focused build capacity:** Because every integration is tested hands-on against your real order formats, I only take a few new client builds each month so launches run smoothly from day one.
 
-If your operation also coordinates freight, DTC fulfillment, or commercial material supply, explore our related playbooks for [logistics, freight brokers, and 3PLs](/industries/logistics-freight/), [e-commerce and Shopify brands](/industries/ecommerce/), and [construction and general contractors](/industries/construction/). You can also browse all verticals on our [industry AI automation hub](/industries/), view our [full AI and custom software services](/services.html), or read our [2026 small business AI consulting guide](/blog/ai-consulting-services-for-small-business/).
+If your operation also coordinates freight, DTC fulfillment, or commercial material supply, explore our related playbooks for [logistics, freight brokers, and 3PLs](/industries/logistics-freight/), [e-commerce and Shopify brands](/industries/ecommerce/), and [construction and general contractors](/industries/construction/). You can also browse all verticals on our [industry AI automation hub](/industries/), view our [full AI and custom software services](/services), or read our [2026 small business AI consulting guide](/blog/ai-consulting-services-for-small-business/).
 
 ---
 

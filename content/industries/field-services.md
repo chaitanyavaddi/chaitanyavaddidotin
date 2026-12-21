@@ -134,7 +134,7 @@ I work directly with business owners and operations leaders across the US, UK, C
 - **Nescent Seafood (NJ):** Custom order operations and inventory workflows built for high-velocity daily fulfillment.
 - **Hymnote (hymnote.com):** Full production consumer software platform designed, built, and scaled end to end.
 
-Explore related playbooks for [HVAC Companies](/industries/hvac/), [Plumbing & Home Services](/industries/plumbing-home-services/), and [Property Management Companies](/industries/property-management/), browse all [Industry AI Playbooks](/industries/), view our [AI & Custom Software Services](/services.html), or read the [Small Business AI Consulting Guide (2026)](/blog/ai-consulting-services-for-small-business/).
+Explore related playbooks for [HVAC Companies](/industries/hvac/), [Plumbing & Home Services](/industries/plumbing-home-services/), and [Property Management Companies](/industries/property-management/), browse all [Industry AI Playbooks](/industries/), view our [AI & Custom Software Services](/services), or read the [Small Business AI Consulting Guide (2026)](/blog/ai-consulting-services-for-small-business/).
 
 ---
 

@@ -127,7 +127,7 @@ You own 100% of the code, checklists, and connectors running on your own account
 - **Built for real field & office teams:** Simple voice inputs for superintendents, source-linked spreadsheets for estimators, and strict human approval checkpoints before any change order or invoice is finalized.
 - **Focused monthly build slots:** Because I build and test every workflow hands-on against your actual documents and cost codes, I only take a few new client builds each month so launches work on real jobsites from week one.
 
-If your business also coordinates trade subcontractors or heavy material supply, explore our related guides for [HVAC contractors](/industries/hvac/), [plumbing and home service companies](/industries/plumbing-home-services/), and [supply chain and wholesale distributors](/industries/supply-chain-wholesale/). You can also browse all verticals on our [industry AI automation hub](/industries/), explore our [full AI and custom software services](/services.html), or read our [2026 small business AI consulting guide](/blog/ai-consulting-services-for-small-business/).
+If your business also coordinates trade subcontractors or heavy material supply, explore our related guides for [HVAC contractors](/industries/hvac/), [plumbing and home service companies](/industries/plumbing-home-services/), and [supply chain and wholesale distributors](/industries/supply-chain-wholesale/). You can also browse all verticals on our [industry AI automation hub](/industries/), explore our [full AI and custom software services](/services), or read our [2026 small business AI consulting guide](/blog/ai-consulting-services-for-small-business/).
 
 ---
 

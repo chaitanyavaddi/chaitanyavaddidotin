@@ -4,6 +4,7 @@
 import datetime
 import html
 import json
+import os
 import re
 from pathlib import Path
 
@@ -12,6 +13,50 @@ CONTENT_DIR = ROOT / "content" / "blog"
 BLOG_OUT = ROOT / "blog"
 SITE_URL = "https://chaitanyavaddi.com"
 TODAY = datetime.date.today().isoformat()
+CSS_VERSION = "20261221b"
+AUTHOR_SAME_AS = [
+    "https://github.com/chaitanyavaddi",
+    "https://www.linkedin.com/in/vaddichaitanya/",
+]
+
+
+def format_human_date(iso_str):
+    """Format YYYY-MM-DD as Month D, YYYY (e.g. December 20, 2026)."""
+    try:
+        d = datetime.date.fromisoformat(str(iso_str).strip()[:10])
+        return f"{d.strftime('%B')} {d.day}, {d.year}"
+    except Exception:
+        return str(iso_str)
+
+
+def resolve_media_webp(src):
+    """Return (webp_src, srcset, sizes, width, height) for a site-relative image if a WebP exists on disk."""
+    if not src.startswith("/"):
+        return src, "", "", None, None
+    base_no_ext, ext = os.path.splitext(src)
+    webp_rel = base_no_ext + ".webp" if ext.lower() in (".png", ".jpg", ".jpeg") else src
+    disk_webp = ROOT / webp_rel.lstrip("/")
+    disk_orig = ROOT / src.lstrip("/")
+    chosen_rel = webp_rel if disk_webp.exists() else src
+    chosen_disk = disk_webp if disk_webp.exists() else disk_orig
+    w = h = None
+    try:
+        from PIL import Image
+        if chosen_disk.exists():
+            with Image.open(chosen_disk) as im:
+                w, h = im.size
+    except Exception:
+        pass
+    # Check responsive variants (-800.webp, -1200.webp)
+    srcset_parts = []
+    for vw in (800, 1200):
+        var_rel = f"{base_no_ext}-{vw}.webp"
+        if (ROOT / var_rel.lstrip("/")).exists():
+            srcset_parts.append(f"{var_rel} {vw}w")
+    if srcset_parts and w:
+        srcset_parts.append(f"{chosen_rel} {w}w")
+        return chosen_rel, ", ".join(srcset_parts), "(max-width: 820px) calc(100vw - 48px), 740px", w, h
+    return chosen_rel, "", "", w, h
 BT = chr(96)
 
 GA4_SNIPPET = """  <!-- Google tag (gtag.js) -->
@@ -260,7 +305,8 @@ def extract_faq(md):
 def render_video(src, poster, title):
     """Render a {{video: <src> | <poster> | <title>}} directive as a native video player with a caption."""
     src_attr = html.escape(src, quote=True)
-    poster_attr = html.escape(poster, quote=True)
+    poster_webp, _, _, _, _ = resolve_media_webp(poster)
+    poster_attr = html.escape(poster_webp, quote=True)
     title_attr = html.escape(title, quote=True)
     return (
         f'<figure class="video-embed"><video controls preload="none" playsinline poster="{poster_attr}" '
@@ -282,13 +328,14 @@ def render_walkthrough(src, title):
     )
 
 
-def markdown_to_html(md):
+def markdown_to_html(md, hero_eager=False):
     lines = md.splitlines()
     out = []
     in_code = False
     code_buf = []
     in_ul = False
     in_ol = False
+    first_img_seen = False
     fence = BT * 3
     def close_lists():
         nonlocal in_ul, in_ol
@@ -328,9 +375,23 @@ def markdown_to_html(md):
         m_img = re.match(r"^!\[([^\]]*)\]\(([^)]+)\)$", stripped)
         if m_img:
             close_lists()
-            src = html.escape(m_img.group(2), quote=True)
+            raw_src = m_img.group(2)
+            webp_src, srcset, sizes, iw, ih = resolve_media_webp(raw_src)
+            src = html.escape(webp_src, quote=True)
             alt = html.escape(m_img.group(1), quote=True)
-            out.append(f'<figure class="post-figure"><img src="{src}" alt="{alt}" loading="lazy" decoding="async"></figure>')
+            attrs = [f'src="{src}"', f'alt="{alt}"']
+            if srcset:
+                attrs.append(f'srcset="{html.escape(srcset, quote=True)}"')
+                attrs.append(f'sizes="{html.escape(sizes, quote=True)}"')
+            if iw and ih:
+                attrs.append(f'width="{iw}" height="{ih}"')
+            if hero_eager and not first_img_seen:
+                first_img_seen = True
+                attrs.append('fetchpriority="high" decoding="async"')
+            else:
+                first_img_seen = True
+                attrs.append('loading="lazy" decoding="async"')
+            out.append(f'<figure class="post-figure"><img {" ".join(attrs)}></figure>')
             continue
         m_wt = re.match(r"^\{\{\s*walkthrough:\s*([^|}]+?)\s*\|\s*(.+?)\s*\}\}$", stripped)
         if m_wt:
@@ -389,10 +450,40 @@ def render_post_page(post):
         "image": og_image,
         "datePublished": pub,
         "dateModified": upd,
-        "author": {"@type": "Person", "name": author, "url": f"{SITE_URL}/"},
-        "publisher": {"@type": "Person", "name": "Chaitanya Vaddi", "url": f"{SITE_URL}/"},
+        "author": {
+            "@type": "Person",
+            "name": author,
+            "jobTitle": "AI Engineer & Full-Stack Builder",
+            "url": f"{SITE_URL}/about",
+            "sameAs": AUTHOR_SAME_AS,
+        },
+        "publisher": {
+            "@type": "Person",
+            "name": "Chaitanya Vaddi",
+            "url": f"{SITE_URL}/about",
+            "sameAs": AUTHOR_SAME_AS,
+        },
         "mainEntityOfPage": canonical,
     }, indent=2)
+    bc_ld = json.dumps({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE_URL}/"},
+            {"@type": "ListItem", "position": 2, "name": "Blog", "item": f"{SITE_URL}/blog/"},
+            {"@type": "ListItem", "position": 3, "name": title, "item": canonical},
+        ],
+    }, indent=2)
+    hero_preload = ""
+    thumb_rel = thumbnail_src(post)
+    if thumb_rel:
+        wsrc, wsrcset, wsizes, _, _ = resolve_media_webp(thumb_rel)
+        if wsrcset:
+            hero_preload = f'  <link rel="preload" as="image" type="image/webp" href="{html.escape(wsrc, quote=True)}" imagesrcset="{html.escape(wsrcset, quote=True)}" imagesizes="{html.escape(wsizes, quote=True)}" fetchpriority="high">\n'
+        else:
+            hero_preload = f'  <link rel="preload" as="image" type="image/webp" href="{html.escape(wsrc, quote=True)}" fetchpriority="high">\n'
+    pub_human = format_human_date(pub)
+    upd_human = format_human_date(upd)
     faq_script = ""
     faqs = post.get("faqs") or []
     if faqs:
@@ -429,7 +520,7 @@ def render_post_page(post):
   <meta name="twitter:image" content="{html.escape(og_image)}">
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261221a">
+  <link rel="stylesheet" href="/assets/css/style.css?v={CSS_VERSION}">
 {GA4_SNIPPET}
   <script type="application/ld+json">
 {json_ld}
@@ -440,9 +531,18 @@ def render_post_page(post):
 <main>
   <section class="subpage-hero">
     <div class="container">
-      <span class="section-eyebrow">{html.escape(category)} · {html.escape(pub)}</span>
+      <nav class="industry-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/blog/">Blog</a> <span>/</span> <span aria-current="page">{html.escape(category)}</span></nav>
+      <span class="section-eyebrow">{html.escape(category)}</span>
       <h1>{html.escape(title)}</h1>
       <p>{html.escape(meta_desc)}</p>
+      <div class="post-byline">
+        <img class="brand-avatar" src="/assets/img/avatar-96.webp" alt="" width="30" height="30">
+        <span>By <a href="/about">{html.escape(author)}</a></span>
+        <span aria-hidden="true">/</span>
+        <span>Published <time datetime="{html.escape(pub)}">{html.escape(pub_human)}</time></span>
+        <span aria-hidden="true">/</span>
+        <span>Updated <time datetime="{html.escape(upd)}">{html.escape(upd_human)}</time></span>
+      </div>
       <div class="pill-list" style="margin-top:16px;">{tags_html}</div>
     </div>
   </section>
@@ -451,6 +551,18 @@ def render_post_page(post):
       <article class="prose">
         {post["body_html"]}
       </article>
+      <aside class="author-bio-box" aria-label="About the author">
+        <img class="author-bio-avatar" src="/assets/img/avatar-96.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+        <div>
+          <p class="author-bio-name">Written by <a href="/about">{html.escape(author)}</a></p>
+          <p class="author-bio-desc">Senior AI engineer and full-stack builder based in Hyderabad, India, working directly with founders and operations leads across the US, UK, Canada, and Europe to ship production RAG systems, AI agents, and custom Python/Django software.</p>
+          <div class="author-bio-links">
+            <a href="/about">About Chaitanya</a>
+            <a href="https://github.com/chaitanyavaddi" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/vaddichaitanya/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </aside>
       <div class="cta-box" style="margin-top:56px;">
         <div>
           <h2>Want to put AI to work in your business without wasting months?</h2>
@@ -480,16 +592,18 @@ def thumbnail_src(post):
 def render_blog_index(posts):
     if posts:
         cards = []
-        for p in posts:
+        for idx_p, p in enumerate(posts):
             thumb = thumbnail_src(p)
             thumb_html = ""
             if thumb:
-                thumb_html = (f'<span class="blog-card-thumb"><img src="{html.escape(thumb, quote=True)}" '
-                              f'alt="{html.escape(p["title"], quote=True)}" width="1200" height="630" loading="lazy" decoding="async"></span>')
+                wthumb, _, _, _, _ = resolve_media_webp(thumb)
+                l_attr = 'fetchpriority="high"' if idx_p == 0 else 'loading="lazy"'
+                thumb_html = (f'<span class="blog-card-thumb"><img src="{html.escape(wthumb, quote=True)}" '
+                              f'alt="{html.escape(p["title"], quote=True)}" width="1200" height="630" {l_attr} decoding="async"></span>')
             cards.append(f"""<a class="blog-card" href="/blog/{html.escape(p['slug'])}/">
           {thumb_html}
           <span class="blog-card-body">
-          <span class="section-eyebrow" style="margin-bottom:0;">{html.escape(p.get('category') or 'Engineering')} · {html.escape(str(p.get('published_at') or TODAY))}</span>
+          <span class="section-eyebrow" style="margin-bottom:0;">{html.escape(p.get('category') or 'Engineering')} · {html.escape(format_human_date(p.get('published_at') or TODAY))}</span>
           <h2 style="margin:0;font-size:21px;font-weight:600;letter-spacing:-0.02em;">{html.escape(p['title'])}</h2>
           <p style="margin:0;font-size:14.5px;color:var(--ink-secondary);">{html.escape(p.get('meta_description') or '')}</p>
           <span class="service-link">Read article &rarr;</span>
@@ -522,16 +636,50 @@ def render_blog_index(posts):
   <meta property="og:url" content="{SITE_URL}/blog/">
   <meta property="og:title" content="Blog | Chaitanya Vaddi">
   <meta property="og:description" content="Practical engineering guides on shipping Python, Django, FastAPI, HTMX, and AI systems.">
+  <meta property="og:image" content="{SITE_URL}/assets/blog/ai-consulting-services-for-small-business/hero-ai-consulting-services.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blog | Chaitanya Vaddi">
+  <meta name="twitter:description" content="Practical engineering guides on shipping Python, Django, FastAPI, HTMX, and AI systems.">
+  <meta name="twitter:image" content="{SITE_URL}/assets/blog/ai-consulting-services-for-small-business/hero-ai-consulting-services.png">
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261221a">
+  <link rel="stylesheet" href="/assets/css/style.css?v={CSS_VERSION}">
 {GA4_SNIPPET}
+  <script type="application/ld+json">
+  {{
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "Chaitanya Vaddi Engineering & AI Blog",
+    "url": "{SITE_URL}/blog/",
+    "description": "Practical guides on AI agent development, custom AI development, AI automation, and full-stack web apps with Python, Django, FastAPI, HTMX, and Cloudflare.",
+    "author": {{
+      "@type": "Person",
+      "name": "Chaitanya Vaddi",
+      "url": "{SITE_URL}/about",
+      "sameAs": [
+        "https://github.com/chaitanyavaddi",
+        "https://www.linkedin.com/in/vaddichaitanya/"
+      ]
+    }}
+  }}
+  </script>
+  <script type="application/ld+json">
+  {{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {{"@type": "ListItem", "position": 1, "name": "Home", "item": "{SITE_URL}/"}},
+      {{"@type": "ListItem", "position": 2, "name": "Blog", "item": "{SITE_URL}/blog/"}}
+    ]
+  }}
+  </script>
 </head>
 <body class="page-glow">
 {HEADER_HTML}
 <main>
   <section class="subpage-hero">
     <div class="container">
+      <nav class="industry-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <span aria-current="page">Blog</span></nav>
       <span class="section-eyebrow">Blog</span>
       <h1>Field notes from shipping production software.</h1>
       <p>Architecture breakdowns, cost-effective infrastructure patterns, and honest lessons from building web apps and AI systems for founders.</p>

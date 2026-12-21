@@ -130,7 +130,7 @@ You own 100% of the code, routing protocols, and prompts running inside your cli
 - **Clinical guardrails first:** Every workflow is built around minimum-necessary PHI handling, strict non-clinical escalation rules, and human approval checkpoints for billing or prior-authorization submissions.
 - **Focused monthly build capacity:** Because I build and test every clinic system hands-on, I only take a few new client implementations each month so your launch never gets handed off to junior contractors.
 
-If you also oversee multi-specialty or adjacent practices, explore our dedicated guides for [dental clinics automating hygiene booking and insurance checks](/industries/dental-clinics/), [law firms running conflict-safe legal intake](/industries/law-firms/), and [insurance agencies streamlining quote and COI workflows](/industries/insurance-agencies/). You can also view all verticals on our [industry AI automation hub](/industries/), review our [full AI and custom software services](/services.html), or read our [2026 small business AI consulting guide](/blog/ai-consulting-services-for-small-business/).
+If you also oversee multi-specialty or adjacent practices, explore our dedicated guides for [dental clinics automating hygiene booking and insurance checks](/industries/dental-clinics/), [law firms running conflict-safe legal intake](/industries/law-firms/), and [insurance agencies streamlining quote and COI workflows](/industries/insurance-agencies/). You can also view all verticals on our [industry AI automation hub](/industries/), review our [full AI and custom software services](/services), or read our [2026 small business AI consulting guide](/blog/ai-consulting-services-for-small-business/).
 
 ---
 

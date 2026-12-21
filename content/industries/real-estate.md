@@ -175,4 +175,4 @@ Book a free 20-minute call to walk through your Follow Up Boss, kvCORE, Lofty, o
 
 [Book Your 20-Minute AI Workflow Call](https://cal.com/chaitanyavaddi/project-enquiry)
 
-*Explore related playbooks: [Property Management AI Automation](/industries/property-management/) | [Financial Advisors AI Automation](/industries/financial-advisors/) | [Insurance Agencies AI Automation](/industries/insurance-agencies/) | [All Industry Playbooks](/industries/) | [Small Business AI Consulting Guide (2026)](/blog/ai-consulting-services-for-small-business/) | [All Services](/services.html)*
+*Explore related playbooks: [Property Management AI Automation](/industries/property-management/) | [Financial Advisors AI Automation](/industries/financial-advisors/) | [Insurance Agencies AI Automation](/industries/insurance-agencies/) | [All Industry Playbooks](/industries/) | [Small Business AI Consulting Guide (2026)](/blog/ai-consulting-services-for-small-business/) | [All Services](/services)*
