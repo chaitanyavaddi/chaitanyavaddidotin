@@ -13,7 +13,7 @@ CONTENT_DIR = ROOT / "content" / "blog"
 BLOG_OUT = ROOT / "blog"
 SITE_URL = "https://chaitanyavaddi.com"
 TODAY = datetime.date.today().isoformat()
-CSS_VERSION = "20261221b"
+CSS_VERSION = "20261222a"
 AUTHOR_SAME_AS = [
     "https://github.com/chaitanyavaddi",
     "https://www.linkedin.com/in/vaddichaitanya/",
@@ -538,6 +538,7 @@ def render_post_page(post):
       <span class="section-eyebrow">{html.escape(category)}</span>
       <h1>{html.escape(title)}</h1>
       <p>{html.escape(meta_desc)}</p>
+      <div class="subpage-hero-cta"><a class="btn btn-primary" href="https://cal.com/chaitanyavaddi/project-enquiry" target="_blank" rel="noopener">Book your free 20-minute call</a></div>
       <div class="post-byline">
         <img class="brand-avatar" src="/assets/img/avatar-96.webp" alt="" width="30" height="30">
         <span>By <a href="/about">{html.escape(author)}</a></span>

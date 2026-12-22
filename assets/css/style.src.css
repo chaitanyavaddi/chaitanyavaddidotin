@@ -3160,3 +3160,18 @@ a.case-ext-badge:hover {
   line-height: 1.6;
   color: var(--ink-secondary);
 }
+
+/* Top booking button on blog posts and industry pages, so mobile readers (where the
+   header CTA sits inside the menu) can book without scrolling to the end. */
+.subpage-hero-cta {
+  margin-top: 22px;
+}
+.subpage-hero-cta + .post-byline,
+.subpage-hero-cta + .pill-list {
+  margin-top: 20px !important;
+}
+@media (max-width: 520px) {
+  .subpage-hero-cta .btn {
+    width: 100%;
+  }
+}

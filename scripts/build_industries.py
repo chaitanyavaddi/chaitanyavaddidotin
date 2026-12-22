@@ -21,7 +21,7 @@ ROOT = blog.ROOT
 SITE_URL = blog.SITE_URL
 CONTENT_DIR = ROOT / "content" / "industries"
 OUT_DIR = ROOT / "industries"
-CSS_VERSION = "20261221b"
+CSS_VERSION = "20261222a"
 
 
 def _scalar(v):
@@ -321,6 +321,7 @@ def render_page(meta, body_html, *, canonical, image, ld_blocks, eyebrow, breadc
       <span class="section-eyebrow">{html.escape(eyebrow)}</span>
       <h1>{html.escape(title)}</h1>
       <p>{html.escape(desc)}</p>
+      <div class="subpage-hero-cta"><a class="btn btn-primary" href="https://cal.com/chaitanyavaddi/project-enquiry" target="_blank" rel="noopener">Book your free 20-minute call</a></div>
       <div class="pill-list" style="margin-top:16px;">{pills}</div>
     </div>
   </section>
