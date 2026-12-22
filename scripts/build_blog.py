@@ -13,7 +13,7 @@ CONTENT_DIR = ROOT / "content" / "blog"
 BLOG_OUT = ROOT / "blog"
 SITE_URL = "https://chaitanyavaddi.com"
 TODAY = datetime.date.today().isoformat()
-CSS_VERSION = "20261222a"
+CSS_VERSION = "20261222b"
 AUTHOR_SAME_AS = [
     "https://github.com/chaitanyavaddi",
     "https://www.linkedin.com/in/vaddichaitanya/",
@@ -85,6 +85,7 @@ HEADER_HTML = """<header class="site-header">
     <div class="header-actions">
       <a class="header-email" href="mailto:hellochaitanyavaddi@gmail.com">Email</a>
       <a class="btn btn-primary" href="https://cal.com/chaitanyavaddi/project-enquiry" target="_blank" rel="noopener">Get a build plan</a>
+      <a class="btn btn-primary header-book-call" href="https://cal.com/chaitanyavaddi/project-enquiry" target="_blank" rel="noopener">Book call</a>
       <button class="mobile-menu-btn" type="button" data-menu-btn aria-label="Toggle menu" aria-expanded="false">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
       </button>
